@@ -1,0 +1,9 @@
+- Distinguish proved results from conjectures.
+- Never treat empirical evidence as a proof.
+- Check all quantifiers and assumptions in proofs.
+- Actively search for counterexamples.
+- Record unsuccessful proof attempts.
+- Do not repeat approaches already shown to fail.
+- Use computational experiments when appropriate.
+- Maintain a dependency structure between lemmas.
+- Record gaps in incomplete proofs explicitly.

@@ -138,22 +138,16 @@ Fakty są opisane tutaj, a konkretne dowody znajdują się w odpowiednich plikac
     ma ten sam indeks aproksymacji. Wynik nie obejmuje automatycznie
     aproksymantów Parikh; w cytowanej pracy wykazano ich stabilizację
     na poziomie \(\omega\) dla określonej podklasy.
-    \item \textbf{Nieograniczone zmiany strony Spoilera -- dowód wymaga poprawki.}
-    Plik \emph{Nieograniczona liczba zmian strony w słabej grze bisymulacyjnej BPP}
-    podaje rodzinę par i deklaruje dolne ograniczenie liczby zmian strony,
-    ale kluczowy krok w obecnym dowodzie jest błędny. Z reguł tej gramatyki
-    wynika
-    \[
-      B\xrightarrow{\tau}C\xrightarrow{c}C\xrightarrow{a}D,
-      \qquad\text{czyli}\qquad
-      B\mathrel{\stackrel{cac}{\Longrightarrow}}D.
+    \item \textbf{Nieograniczone zmiany strony Spoilera.}
+    W przykładzie
+    \emph{Nieograniczona liczba zmian strony w słabej grze bisymulacyjnej BPP}
+    krok \[
+      B\xrightarrow{\tau}C\xrightarrow{c}C\xrightarrow{a}D
     \]
-    Zatem z \(mB\) można odpowiedzieć na słowo \(cac\), zużywając tylko jedną
-    kopię \(B\) i kończąc w \((m-1)B+D\). To przeczy wpisowi w tabeli, że przy
-    pustej części \(C,D\) odpowiedź \(cac\) wymaga dwóch kopii \(B\).
-    W konsekwencji obecny argument nie dowodzi nieograniczonej liczby zmian
-    strony. Nie przesądza to, czy samo twierdzenie jest fałszywe; potrzebna
-    jest poprawiona konstrukcja lub dowód.
+    nie wystarcza do odpowiedzi na całe słowo \(cac\): \(D\) nie ma przejścia
+    \(c\). Z pustej części \(\gamma\) druga kopia \(B\) musi dostarczyć \(C\)
+    do ostatniego kroku \(c\), więc wpis \(2\) w tabeli zużycia jest poprawny.
+    Ten konkretny zarzut nie obala strategii ani jej ograniczenia dolnego.
 \end{itemize}
 \subsection{Podejścia}
 

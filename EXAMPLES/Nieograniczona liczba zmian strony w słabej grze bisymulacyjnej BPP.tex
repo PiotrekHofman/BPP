@@ -85,6 +85,12 @@ Spełniająca $U$ & $0$ & $0$\\
 Jeżeli wymaganych $B$ brakuje, słowo jest niewykonalne. Tabela wynika
 bezpośrednio z reguł; w słowach $ac,cac$ nie występuje $b$, więc nie można
 użyć jedynej reguły tworzącej $B$.
+W szczególności z jednego $B$ można wykonać
+$B\sto{\tau}C\sto{c}C\sto{a}D$, ale nie jest to jeszcze odpowiedź na $cac$:
+$D$ nie ma przejścia $c$. Do ostatniego $c$ potrzebna jest druga kopia $B$,
+która dostarczy kolejne $C$. Natomiast gdy $\gamma$ spełnia $U$, istnieje
+$C$ do obu kroków $c$ oraz drugi token ($C$ lub $D$) do kroku $a$, więc
+$cac$ można wykonać bez użycia kopii $B$.
 
 Na początku fazy wybrana strona ma $m$ kopii $B$, a druga mniej niż $m$.
 Spoiler po wybranej stronie usuwa wszystkie $C,D$, otrzymując $mB$.

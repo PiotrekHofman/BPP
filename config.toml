@@ -1,0 +1,19 @@
+personality = "pragmatic"
+model = "gpt-6.2-astra"
+model_reasoning_effort = "xhigh"
+model_reasoning_summary = "detailed"
+
+[plugins."github@openai-curated"]
+enabled = true
+
+[projects."/home/piotrek/Documents/GIT/Petri_Nets"]
+trust_level = "trusted"
+
+[projects."/home/piotrek/Documents/GIT/Transfer-Vasses"]
+trust_level = "trusted"
+
+[projects."/"]
+trust_level = "trusted"
+
+[projects."/home/piotrek/Documents/GIT/Concurency_lecture"]
+trust_level = "trusted"
