@@ -1,0 +1,102 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[polish]{babel}
+\usepackage[margin=18mm,top=16mm,bottom=16mm]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Gramatyka BPP bez dodatniej rangi liniowej},
+ pdfsubject={Norma zero, identyczność słabej bisymilarności i presburgerowska ranga Spoilera},
+ pdfauthor={},
+ pdfkeywords={BPP, słaba bisymulacja, Spoiler, ranga, arytmetyka Presburgera}
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlist[enumerate]{nosep,leftmargin=5mm,label=\arabic*.}
+\newcommand{\sect}[1]{\par\vspace{5pt}\textbf{#1}\par\nobreak}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\ind}{\mathbf{1}}
+\begin{document}
+\fontsize{10.5}{12.7}\selectfont
+{\centering\fontsize{16}{19}\selectfont\bfseries
+Gramatyka BPP bez dodatniej rangi liniowej\par}
+\vspace{5pt}
+Rozważamy grę o słabą bisymulację: Spoiler wykonuje jeden silny krok, a Duplikator odpowiada
+krokiem słabym. Rangę liczymy wraz z ostatnim atakiem bez odpowiedzi.
+
+\sect{1. Gramatyka}
+\[
+\begin{array}{lll}
+ A\xrightarrow{a}A+B, & A\xrightarrow{b}0, & A\xrightarrow{\tau}0,\\[2pt]
+ B\xrightarrow{a}B,   & B\xrightarrow{b}0, & B\xrightarrow{\tau}0.
+\end{array}
+\]
+Każda konfiguracja ma normę zero. Wszystkie ruchy ciche tylko usuwają tokeny, więc nie ma
+cichego generowania. Piszemy \(p=xA+yB\), \(q=uA+vB\) oraz \(N=x+y\), \(M=u+v\).
+
+\sect{2. Żadna nieujemna ranga afiniczna nie wystarcza}
+Z pozycji \((A,B)\) każdy atak poza \(A\xrightarrow{a}A+B\) ma odpowiedź prowadzącą do
+identycznych konfiguracji: ataki \(b\) i \(\tau\) można dopasować przejściem do \(0\), a
+\(B\xrightarrow{a}B\) przez \(A\xrightarrow{a}A+B\xrightarrow{\tau}B\).
+Każda wygrywająca strategia musi więc dopuścić rundę
+\[
+ (A,B)\ \longrightarrow\ (A+B,B),
+\]
+w której Duplikator wybiera \(B\xrightarrow{a}B\).
+Dla dowolnej funkcji
+\[
+ L(p,q)=c+\alpha x+\beta y+\gamma u+\delta v,
+ \qquad \alpha,\beta,\gamma,\delta\ge 0,
+\]
+zachodzi \(L(A+B,B)-L(A,B)=\beta\ge0\).
+Taka funkcja nie może ściśle maleć po każdej dopasowanej rundzie wygrywającej strategii.
+
+\sect{3. Globalna strategia i identyczność bisymilarności}
+Dla \(p\ne q\) zdefiniujmy presburgerowską funkcję
+\[
+ \boxed{\quad r(p,q)=\min(N,M)+1+\ind_{\{N=M\}}.\quad}
+\]
+Spoiler stosuje następującą strategię:
+\begin{enumerate}
+\item Jeśli \(N\ne M\), wykonuje \(b\) ze strony większej konfiguracji.
+\item Jeśli \(N=M\) i strona z mniejszą liczbą \(A\) zawiera jakieś \(A\),
+      usuwa z niej jeden \(A\) przez \(b\).
+\item Jeśli \(N=M\) i strona z mniejszą liczbą \(A\) nie zawiera żadnego \(A\),
+      wykonuje \(A\xrightarrow{a}A+B\) po drugiej stronie.
+\end{enumerate}
+W przypadkach 1 i 2 każda odpowiedź zmniejsza \(\min(N,M)\).
+W przypadku 1 rozmiary pozostają różne. W przypadku 2 dodatkowe usunięcia ciche dają
+różne rozmiary; bez nich pozostają różne liczby \(A\).
+W przypadku 3 minimum nie rośnie, a wskaźnik \(\ind_{\{N=M\}}\) spada z \(1\) do \(0\),
+ponieważ słaby ruch \(a\) z samych \(B\) nie zwiększa rozmiaru.
+Zatem pary pozostają nierówne, a \(r\) ściśle maleje. Strategia wygrywa ze wszystkich
+\(p\ne q\), skąd \(p\approx q\iff p=q\).
+
+\sect{4. Dokładna liczba rund}
+Funkcja \(r\) jest również optymalną liczbą rund do wygranej.
+Niech \(p\approx_k q\) oznacza, że Duplikator może przeżyć \(k\) rund.
+Indukcyjnie \(\min(N,M)\ge k\) implikuje \(p\approx_k q\): każdy silny krok usuwa
+najwyżej jeden token, a Duplikator może dopasować etykietę pojedynczą regułą.
+Ponadto \(N=M\) implikuje \(p\approx_{N+1}q\), przez indukcję po \(N\).
+Atak \(b\) lub \(\tau\) dopasowujemy usunięciem jednego tokena, otrzymując równe
+rozmiary \(N-1\); po ataku \(a\) i pojedynczej odpowiedzi \(a\) obie strony mają co
+najmniej \(N\) tokenów. Baza \(N=0\) to para \((0,0)\).
+Daje to dolne ograniczenie z powyższego wzoru, a strategia z punktu 3 daje górne.
+Na przekątnej ranga wynosi \(\infty\).
+W szczególności \(r(A,B)=3\), podczas gdy \(r(A+B,B)=2\).
+
+\vspace{3pt}
+{\small\textbf{Uwaga.} Wykluczamy liniową rangę malejącą podczas gry. Liniowe oszacowanie
+liczby rund z góry istnieje, np.\ \(r(p,q)\le \size{p}+\size{q}+1\) dla \(p\ne q\).}
+\end{document}

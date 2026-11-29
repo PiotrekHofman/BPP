@@ -1,0 +1,183 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm}
+\usepackage{booktabs}
+\usepackage[margin=19mm]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Nieograniczona liczba zmian strony w słabej bisymulacji BPP}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlist[enumerate]{nosep,leftmargin=*,label=\arabic*.}
+\newcommand{\sto}[1]{\xrightarrow{#1}}
+\newcommand{\wto}[1]{\mathrel{\stackrel{#1}{\Longrightarrow}}}
+\newcommand{\cnt}[2]{\lvert #1\rvert_{#2}}
+\newcommand{\sw}{\operatorname{sw}}
+\newcommand{\Top}{\operatorname{top}}
+\newtheorem*{twierdzenie}{Twierdzenie}
+\newtheorem*{lemat}{Lemat}
+\title{\vspace{-12mm}\large\bfseries
+Nieograniczona liczba zmian strony\\
+w słabej grze bisymulacyjnej BPP}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-9mm}
+
+Konfiguracje zapisujemy addytywnie jako multizbiory. W standardowej grze
+Spoiler wykonuje jeden silny krok, a Duplikator odpowiada krokiem słabym.
+Przez $\sw(p,q)$ rozumiemy najmniejszą, po strategiach wygrywających Spoilera,
+liczbę zmian atakowanej strony w najgorszym przypadku odpowiedzi Duplikatora.
+Początkowy wybór strony nie jest zmianą. Zapis $p\wto{w}q$ dopuszcza dowolne
+kroki $\tau$ przed, między i po literach słowa $w$.
+
+\section*{1. Gramatyka i wynik}
+Rozważmy jedną ustaloną gramatykę o nieterminalach $B,C,D$:
+\[
+\begin{array}{lll}
+ B\sto a C,\\[1pt]
+ C\sto a D,&C\sto b B,&C\sto c C,\\[1pt]
+ D\sto a D,&D\sto b C,
+\end{array}
+\qquad
+ B\sto\tau C,\quad C\sto\tau D,\quad
+ X\sto\tau0\quad(X\in\{B,C,D\}).
+\]
+Każda konfiguracja ma normę zero. Żadna reguła nie zwiększa liczby tokenów,
+a każdy krok cichy ściśle zmniejsza
+$\Phi(p)=3\cnt pB+2\cnt pC+\cnt pD$.
+Domknięcia ciche i zbiory słabych odpowiedzi są więc skończone.
+
+\begin{twierdzenie}
+W tej gramatyce słaba bisymilarność jest identycznością. Ponadto, dla każdego
+$n\ge1$,
+\[
+ \boxed{\qquad\sw\bigl(nB,(n-1)B+C\bigr)=n-1.\qquad}
+\]
+\end{twierdzenie}
+
+\section*{2. Ograniczenie górne: strategia Spoilera}
+Niech $\gamma$ będzie częścią konfiguracji złożoną z $C,D$.
+Piszemy $U(\gamma)$, gdy $\cnt\gamma C\ge1$ i $|\gamma|\ge2$.
+Wówczas $\gamma\wto\tau C+D$.
+Minimalne zużycie kopii $B$ przy wykonaniu słabych słów jest następujące:
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Część $\gamma$ & $ac$ & $cac$\\
+\midrule
+Pusta & $1$ & $2$\\
+Niepusta, niespełniająca $U$ & $1$ & $1$\\
+Spełniająca $U$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Jeżeli wymaganych $B$ brakuje, słowo jest niewykonalne. Tabela wynika
+bezpośrednio z reguł; w słowach $ac,cac$ nie występuje $b$, więc nie można
+użyć jedynej reguły tworzącej $B$.
+
+Na początku fazy wybrana strona ma $m$ kopii $B$, a druga mniej niż $m$.
+Spoiler po wybranej stronie usuwa wszystkie $C,D$, otrzymując $mB$.
+Następnie bada drugą konfigurację, już po odpowiedziach cichych:
+\begin{enumerate}
+\item Jeśli ma ona dokładnie $m-1$ kopii $B$ i część spełniającą $U$,
+Spoiler zmienia stronę i wykonuje $cac$ w tej części, zachowując $m-1$
+kopii $B$. Odpowiedź z $mB$ zużywa co najmniej dwa $B$.
+\item W przeciwnym razie pozostaje po stronie $mB$ i wykonuje $ac$.
+Zachowuje $m-1$ kopii $B$, a każda odpowiedź pozostawia najwyżej $m-2$.
+\end{enumerate}
+Powstaje faza z parametrem $m-1$; przy $m=1$ Duplikator nie dopasuje
+całego słowa. Każda faza dodaje najwyżej jedną zmianę strony.
+Dla $(nB,(n-1)B+C)$ pierwsza faza korzysta z przypadku~2, bez zmiany strony,
+więc $\sw(nB,(n-1)B+C)\le n-1$.
+Bloki słabe rozwijamy w silne kroki Spoilera bez dodatkowych zmian strony.
+
+\newpage
+\section*{3. Ograniczenie dolne}
+Uporządkujmy typy przez $B>C>D$ i oznaczmy przez $\Top_j(p)$ multizbiór
+$j$ największych tokenów konfiguracji $p$.
+
+\begin{lemat}
+Jeśli $|p|,|q|\ge k+2$ oraz $\Top_{k+1}(p)=\Top_{k+1}(q)$, Duplikator
+przetrwa każdą strategię z najwyżej $k$ zmianami strony.
+\end{lemat}
+
+\begin{proof}
+Stosujemy indukcję po $k$. Niech $H_k=kB+C+D$ i
+\[
+r_k(p)=
+\begin{cases}
+p,& |p|\le k+1,\\
+H_k,& |p|\ge k+2\ \text{i}\ \Top_{k+1}(p)=(k+1)B,\\
+\Top_{k+1}(p)+D,&\text{w pozostałych przypadkach}.
+\end{cases}
+\]
+Zawsze $p\wto\tau r_k(p)$, a konfiguracje z założenia mają wspólnego
+reprezentanta. Podczas jednego bloku ataków Spoilera po tej samej stronie
+Duplikator utrzymuje parę $(p,r_k(p))$, dopuszczając dodatkowo
+$((k+1)B,H_k)$, z atakami po lewej.
+
+Uzasadnijmy możliwość dopasowania kroku. Dla reprezentanta
+$\Top_{k+1}(p)+D$ różnego od $H_k$ zmianę prefiksu odtwarzamy na
+odpowiednim tokenie. Gdy prefiks się nie zmienia, dodatkowe $D$ zapewnia
+pętle $a$ oraz słabą pętlę $b$:
+$D\sto bC\sto\tau D$.
+Jeśli Spoiler wykonuje $c$, jego prefiks zawiera $C$, więc odpowiedź
+wykorzystuje $C\sto cC$.
+Przy cichym kasowaniu, jeśli Spoiler nadal ma co najmniej $k+2$ tokeny,
+obrońca obniża prefiks lub pozostaje w miejscu, zachowując swój rozmiar.
+Po zejściu Spoilera do najwyżej $k+1$ tokenów dopasowuje wynik dokładnie.
+Pozostałe kroki ciche dopasowuje obniżeniem prefiksu.
+Jeśli po ruchu powstaje prefiks $(k+1)B$, otrzymany reprezentant
+$(k+1)B+D$ sprowadzamy cicho do $H_k$.
+
+Stan $H_k$ ma słabe pętle $a,b,c$. Po dopasowaniu etykiety, jeśli nowa
+konfiguracja $p'$ ma najwyżej $k$ kopii $B$, można wykonać
+$H_k\wto\tau r_k(p')$. W przeciwnym razie Duplikator pozostaje w $H_k$.
+Jedynym wyjątkiem od postaci $(p',r_k(p'))$ jest wówczas
+$((k+1)B,H_k)$. Z $(k+1)B$ dostępne są silnie tylko $a$ i $\tau$;
+każdy taki ruch można dopasować z $H_k$ do identycznej konfiguracji.
+
+Wszystkie utrzymywane pary są zatem identyczne albo obie ich konfiguracje
+mają co najmniej $k+1$ tokenów i ten sam prefiks długości $k$.
+Jeśli Spoiler zmieni stronę, hipoteza indukcyjna obsługuje pozostałe
+$k-1$ zmian. Dla $k=0$ powyższe odpowiedzi wystarczają bez odwołania
+indukcyjnego.
+\end{proof}
+
+Dla $n\ge2$ konfiguracje $nB$ i $(n-1)B+C$ mają $n$ tokenów i wspólny
+prefiks $(n-1)B$. Lemat dla $k=n-2$ daje
+$\sw(nB,(n-1)B+C)\ge n-1$. Dla $n=1$ ograniczenie dolne jest trywialne.
+Wraz z punktem~2 dowodzi to żądanej równości.
+
+\section*{4. Bisymilarność jest identycznością}
+Strategia z punktu~2 rozróżnia każdą parę o różnej liczbie $B$.
+Załóżmy więc $p\approx q$ i $\cnt pB=\cnt qB=r$.
+Dla każdego $j\ge0$ zachodzi
+\[
+\exists p'\colon p\wto{b^j}p'\ \land\ \cnt{p'}B=r+j
+\quad\Longleftrightarrow\quad \cnt pC\ge j.
+\]
+Aby zwiększyć liczbę $B$ o $j$ w $j$ akcjach $b$, każda z nich musi
+używać $C\sto bB$, bez cichej utraty $B$. Bisymilarność zachowuje tę
+możliwość, zatem $\cnt pC=\cnt qC$.
+Ponadto
+\[
+\max\{\cnt{s}B:p\wto{b^*}s\}=|p|,
+\]
+gdyż każde $C$ i $D$ można zamienić w $B$ odpowiednio jedną lub dwiema
+akcjami $b$, a liczba tokenów nigdy nie rośnie.
+Stąd $|p|=|q|$, a następnie $\cnt pD=\cnt qD$.
+Otrzymujemy $p\approx q$ wtedy i tylko wtedy, gdy $p=q$.
+
+\end{document}
