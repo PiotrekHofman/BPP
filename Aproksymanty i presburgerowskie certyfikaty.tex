@@ -1,0 +1,194 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[polish]{babel}
+\usepackage[margin=18mm,top=16mm,bottom=16mm]{geometry}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Aproksymanty i presburgerowskie certyfikaty},
+ pdfsubject={Transfinitarne aproksymanty słabej bisymulacji BPP i rangi strategii},
+ pdfkeywords={BPP, słaba bisymulacja, aproksymanty, Presburger, ranga}
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\begin{document}
+\fontsize{10.5}{12.7}\selectfont
+{\centering\fontsize{16}{19}\selectfont\bfseries
+Aproksymanty i presburgerowskie certyfikaty\par}
+\vspace{5pt}
+
+Ta notatka oddziela opublikowane wyniki o aproksymantach od warunkowego
+lematu o symbolicznych strategiach. W szczególności ograniczenie wysokości
+aproksymantów nie jest dowodem istnienia presburgerowskiej rangi.
+
+\section{Aproksymanty: definicja i wyniki ogólne}
+
+Niech $\approx_\alpha$ oznacza aproksymant słabej bisymulacji o indeksie
+porządkowym $\alpha$. Dla standardowego schematu short--long:
+\[
+ \approx_0=\mathcal C^2,\qquad
+ \approx_{\alpha+1}=\operatorname{Pre}(\approx_\alpha),\qquad
+ \approx_\lambda=\bigcap_{\beta<\lambda}\approx_\beta
+ \quad\text{dla granicznego }\lambda.
+\]
+W pojedynczej rundzie Spoiler wykonuje krok silny, a Duplikator odpowiada
+krokiem słabym. W schemacie long--long Spoiler również może wykonywać
+kroki słabe. W aproksymantach word atak i odpowiedź są słowami akcji,
+a w Parikh kolejność liter w słowie odpowiedzi może być przestawiona.
+Są to różne hierarchie, ale ich transfinita granica w każdym przypadku
+jest słabą bisymilarnością.
+
+Harwood, Moller i Setzer dowodzą, że dla BPP z $k$ zmiennymi
+\[
+                 \approx=\approx_{\omega^{2k}}.
+\]
+W szczególności indeks stabilizacji jest ograniczony przez $\omega^\omega$
+niezależnie od konkretnej gramatyki BPP. Dowód wykorzystuje konstruktywną
+wersję lematu Dicksona, dającą ograniczenie typu porządkowego ciągów
+nieporównywalnych wektorów w $\mathbb N^k$. Nie jest to ograniczenie
+efektywnego czasu ani gotowy algorytm rozstrzygający słabą bisymulację.
+
+Hofman i Totzke badają short--long, long--long, word i Parikh
+aproksymanty. Dla każdego skończonego $n$ relacje short--long,
+long--long i Parikh są efektywnie definiowalne w arytmetyce Presburgera,
+a więc rozstrzygalne. Word-aproksymanty nie są rozstrzygalne ogólnie już
+na pierwszym nietrywialnym poziomie: bez przejść cichych obejmują problem
+równoważności śladów, który dla BPP jest nierozstrzygalny.
+
+Ta sama praca pokazuje, że nie ma jednego skończonego progu wystarczającego
+dla całej klasy BPP: indeks zbieżności aproksymantów long--long ma dolne
+ograniczenie $\omega^2$, a aproksymantów word -- $\omega+\omega$.
+Dolne ograniczenie indeksu nie jest jego dokładną wartością dla każdej
+gramatyki ani wynikiem o dowolnych aproksymantach Parikh.
+
+\textbf{Wniosek.} Połączenie skończonej rozstrzygalności kolejnych
+aproksymantów z ograniczeniem transfinita nadal nie daje automatycznie
+procedury decyzyjnej: iteracja na poziomach granicznych wymaga dodatkowego,
+efektywnego sposobu rozpoznawania stabilizacji.
+
+\section{Warunkowe twierdzenie o certyfikacie strategii}
+
+Ustalmy format gry, w którym pozycją jest para konfiguracji
+$z=(p,q)\in\mathbb N^{2d}$. Niech
+\[
+ \operatorname{Attack}(z,s,a,t)
+ \quad\text{i}\quad
+ \operatorname{Response}(z,s,a,t,z')
+\]
+oznaczają odpowiednio legalny atak Spoilera ze strony $s$, etykietą $a$
+i wynikiem ataku $t$, oraz legalną odpowiedź Duplicatora prowadzącą do
+pozycji $z'$. Format może być określony jako short--long lub long--long;
+relacji ataku i odpowiedzi nie należy między tymi wariantami utożsamiać.
+
+Załóżmy, że:
+\begin{enumerate}
+ \item zbiór pozycji $W\subseteq\mathbb N^{2d}$ jest presburgerowski;
+ \item ranga $r:W\to\mathbb N^m$ ma presburgerowski graf;
+ \item relacje $\operatorname{Attack}$ i $\operatorname{Response}$ są
+ presburgerowskie;
+ \item dla każdej $z\in W$ istnieje legalny atak $(s,a,t)$ taki, że
+ każda odpowiedź prowadzi do $z'\in W$ i
+ $r(z')<_{\mathrm{lex}}r(z)$.
+\end{enumerate}
+Wtedy istnieje presburgerowska strategia pozycyjna Spoilera wygrywająca
+z każdej pozycji w $W$.
+
+\textbf{Dowód.}
+Zdefiniujmy relację dobrych ataków:
+\[
+\begin{aligned}
+ \operatorname{Good}(z,s,a,t)\iff{}&
+ \operatorname{Attack}(z,s,a,t)\ \land\\
+ &\forall z'\bigl(\operatorname{Response}(z,s,a,t,z')
+       \Longrightarrow z'\in W\land r(z')<_{\mathrm{lex}}r(z)\bigr).
+\end{aligned}
+\]
+Jest to formuła Presburgera: używa relacji presburgerowskich,
+kwantyfikatorów oraz porządku leksykograficznego dla ustalonego,
+skończonego wymiaru rangi. Dla każdego $z\in W$ wybieramy
+leksykograficznie najmniejszy dobry atak, porządkując najpierw skończony
+zbiór stron i etykiet, a potem wektory $t\in\mathbb N^d$.
+Graf tego wyboru jest presburgerowski, bo można wyrazić, że wybrany atak
+jest dobry i nie istnieje mniejszy dobry atak.
+
+Po każdej odpowiedzi ranga ściśle maleje w dobrze ufundowanym porządku
+leksykograficznym na $\mathbb N^m$. Nie ma więc nieskończonej rozgrywki
+pozostającej w $W$, a skonstruowana strategia wygrywa. Konstrukcja formuły
+strategii jest efektywna z podanych formuł wejściowych.
+\hfill$\square$
+
+Jest to twierdzenie warunkowe. Nie mówi, jak znaleźć $W$ ani $r$, i nie
+dowodzi, że każda para nierównoważna BPP ma taki presburgerowski certyfikat.
+Sam fakt, że słaba bisymilarność jest presburgerowska, również nie zapewnia
+presburgerowskiego grafu rangi.
+
+\section{Przykład: nieograniczone długości, prosta ranga}
+
+Rozważmy reguły:
+\[
+\begin{array}{lll}
+ X\xrightarrow{\tau}Y, & X\xrightarrow b Z, &
+ Y\xrightarrow{\tau}YA,\\
+ Y\xrightarrow b\varepsilon, &
+ Z\xrightarrow{\tau}ZA, &
+ Z\xrightarrow{\tau}\varepsilon,\\
+ A\xrightarrow a\varepsilon, &
+ A\xrightarrow{\tau}\varepsilon. &
+\end{array}
+\]
+W grze long--long zbiór pozycji
+\[
+ W=\{(X,Y)\}\cup\{(Z,A^n):n\in\mathbb N\}
+\]
+jest semiliniowy. Strategia zaczyna się ruchem
+$X\xrightarrow b Z$. Odpowiedź $Y\xrightarrow{\tau^*b\tau^*} A^n$ może dać dowolne
+$n$. Z pozycji $(Z,A^n)$ Spoiler wykonuje słaby ruch
+$Z\xrightarrow{\tau^*a\tau^*} Z$. Każda odpowiedź z $A^n$ ma postać $A^j$ dla
+$j<n$, bo co najmniej jeden token $A$ musi wykonać widoczne $a$.
+
+Wystarcza ranga:
+\[
+ r(X,Y)=(1,0),\qquad r(Z,A^n)=(0,n),
+\]
+porównywana leksykograficznie. Pierwszy ruch prowadzi do rangi $(0,n)$,
+a każdy następny do $(0,j)$ z $j<n$. Rozgałęzienie i długość możliwych
+rozgrywek nie mają wspólnego skończonego ograniczenia, mimo że strategię
+opisują skończenie wiele reguł i ranga ma tylko dwie współrzędne.
+Jest to przykład mechanizmu aproksymantów, nie twierdzenie o istnieniu
+takich rang dla wszystkich BPP.
+
+\section{Czego wyniki nie implikują}
+
+\begin{itemize}
+ \item Ograniczenie $\omega^{2d}$ daje abstrakcyjne rangi o skończonym
+ wymiarze po zakodowaniu porządkowym. Nie wynika z niego, że ich grafy są
+ semiliniowe lub presburgerowskie.
+ \item Semiliniowość samej relacji $\approx$ nie implikuje semiliniowości
+ funkcji przypisującej pozycjom ich rangi.
+ \item Operator przyspieszający iterację standardowego operatora
+ $\operatorname{Pre}$ może być metodą symbolicznego certyfikowania
+ aproksymantów long--long; samo nazwanie go nowym operatorem nie tworzy
+ nowej hierarchii ani procedury obliczania wyniku.
+\end{itemize}
+
+\section{Źródła}
+
+\begin{itemize}
+ \item W. Harwood, F. Moller, A. Setzer,
+ \emph{Weak Bisimulation Approximants}, CSL 2006, LNCS 4207, s. 365--379,
+ \href{https://doi.org/10.1007/11874683\_24}{doi:10.1007/11874683\_24}.
+ \item P. Hofman, P. Totzke,
+ \emph{Approximating Weak Bisimilarity of Basic Parallel Processes},
+ EPTCS 89 (2012), s. 99--113,
+ \href{https://doi.org/10.4204/EPTCS.89.8}{doi:10.4204/EPTCS.89.8}.
+\end{itemize}
+
+\end{document}

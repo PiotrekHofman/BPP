@@ -41,6 +41,7 @@ W tym projekcie badamy rozstrzygalność słabej bisymulacji dla BPP
     \item $p,q$ to konfiguracje BPP.
     \item $|p|$ to liczba tokenów w konfiguracji $p$.
     \item Pliki z przykładami są w katalogu EXAMPLES.
+    \item W katalogu Zrodla znajdują się źródła w formacie pdf artykułów cytowanych w tym projekcie, które udało się pobrać.
 
 
 \end{itemize}
@@ -85,9 +86,23 @@ W tym projekcie badamy rozstrzygalność słabej bisymulacji dla BPP
     EPTCS 89, 2012, s. 99--113,
     \href{https://doi.org/10.4204/EPTCS.89.8}{doi:10.4204/EPTCS.89.8};
     \href{https://arxiv.org/abs/1208.2751}{arXiv:1208.2751}.
-    Autorzy opisują problem ogólnej słabej bisymulacji BPP jako otwarty
-    (w chwili publikacji), badają ograniczenia aproksymantów i uzyskują
-    rozstrzygalność dla określonych podklas.
+    Autorzy analizują cztery rodziny aproksymantów (short--long,
+    long--long, word i Parikh), których granicą transfinita jest słaba
+    bisymilarność. Skończone aproksymanty short--long, long--long i Parikh
+    są rozstrzygalne; dla word nie jest to prawdą ogólnie. Praca wykazuje
+    dolne ograniczenia indeksu zbieżności: co najmniej $\omega^2$ dla
+    long--long i co najmniej $\omega+\omega$ dla word. W chwili publikacji
+    rozstrzygalność słabej bisymulacji dla ogólnych BPP pozostawała otwarta.
+    Szczegóły i konwencje aproksymantów zebrano w osobnym pliku.
+    \item W. Harwood, F. Moller, A. Setzer,
+    \emph{Weak Bisimulation Approximants},
+    CSL 2006, LNCS 4207, s. 365--379,
+    \href{https://doi.org/10.1007/11874683\_24}{doi:10.1007/11874683\_24}.
+    Dla BPP z $d$ zmiennymi aproksymanty słabej bisymulacji stabilizują
+    się najpóźniej na poziomie $\omega^{2d}$; stąd wspólne ograniczenie
+    $\omega^\omega$ dla całej klasy. Jest to ograniczenie rangi porządkowej,
+    nie twierdzenie o jej definiowalności w arytmetyce Presburgera ani
+    bezpośredni algorytm rozstrzygający.
     \item S. Ginsburg, E. H. Spanier,
     \emph{Semigroups, Presburger Formulas, and Languages},
     Pacific Journal of Mathematics 16, 1966, s. 285--296,
@@ -126,6 +141,21 @@ Fakty są opisane tutaj, a konkretne dowody znajdują się w odpowiednich plikac
 \subsection{Wyniki dowiedzione i granice obecnych dowodów}
 
 \begin{itemize}
+    \item \textbf{Ograniczona wysokość aproksymantów nie daje jeszcze algorytmu.}
+    Dla gramatyki BPP z $d$ zmiennymi istnieje stabilizacja na poziomie
+    $\omega^{2d}$. Zatem każda para nierównoważna ma abstrakcyjną rangę
+    porządkową poniżej tego ograniczenia, którą można zakodować jako
+    element $\mathbb N^{2d}$ z porządkiem leksykograficznym. Nie wynika stąd,
+    że graf takiej rangi jest semiliniowy ani że można go efektywnie wyznaczyć.
+    \item \textbf{Warunkowy certyfikat presburgerowskiej strategii.}
+    Jeśli zbiór pozycji $W$ i ranga $r:W\to\mathbb N^m$ są definiowalne
+    w arytmetyce Presburgera, a każda pozycja z $W$ ma legalny atak, po
+    którym wszystkie odpowiedzi prowadzą do pozycji z $W$ o mniejszej
+    randze, to można efektywnie skonstruować presburgerowską strategię
+    pozycyjną Spoilera. To twierdzenie warunkowe: nie dowodzi, że takie
+    certyfikaty istnieją dla wszystkich nierównoważnych par BPP.
+    Formalne sformułowanie i przykład są w pliku
+    \emph{Aproksymanty i presburgerowskie certyfikaty.tex}.
     \item \textbf{Monotoniczność na prostej wspólnego kontekstu.}
     W przykładzie z rangą
     \[
@@ -150,12 +180,12 @@ Fakty są opisane tutaj, a konkretne dowody znajdują się w odpowiednich plikac
     Dla zwykłych aproksymantów podają przykład, w którym
     \(\approx\ne\approx_\omega\). Dla long--long wykazują
     \(\approx\ne\approx_{\omega\cdot k}^L\) dla każdego skończonego \(k\),
-    a dla word: \(\approx\ne\approx_\omega^W\).
+    co daje dolne ograniczenie \(\omega^2\) dla indeksu stabilizacji;
+    dla word podają dolne ograniczenie \(\omega+\omega\).
     Są to granice wspólne dla klasy BPP: wykluczają jeden skończony próg
     stabilizacji dla całej klasy, ale nie twierdzą, że każdy ustalony system
-    ma ten sam indeks aproksymacji. Wynik nie obejmuje automatycznie
-    aproksymantów Parikh; w cytowanej pracy wykazano ich stabilizację
-    na poziomie \(\omega\) dla określonej podklasy.
+    ma ten sam indeks aproksymacji. Wyników tych nie należy przenosić
+    automatycznie na aproksymanty Parikh.
     \item \textbf{Nieograniczone zmiany strony Spoilera.}
     W przykładzie
     \emph{Nieograniczona liczba zmian strony w słabej grze bisymulacyjnej BPP}
@@ -171,9 +201,7 @@ Fakty są opisane tutaj, a konkretne dowody znajdują się w odpowiednich plikac
 
 \begin{itemize}
 \item Ranga nie może być funkcją afiniczną zależną od konfiguracji. Patrz EXAMPLES/Gramatyka BPP bez dodatniej rangi liniowej.tex
-\item %TODO: Znajdź przykład w którym nie jestnieje rodzina $4d$ kierunków, takich że ranga może być funcją afiniczną od tych kierunków. 
-
-\end{itemize}
+\item %TODO Czy jeśli funkcja rangi istnieje to musi być przynajmniej jedna prosta wzduż której wzrost jest conajwyżej liniowy? 
 
 
 \end{document}
