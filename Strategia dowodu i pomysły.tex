@@ -1,0 +1,164 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[polish]{babel}
+\usepackage[margin=18mm,top=16mm,bottom=16mm]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Strategie dowodu i pomysły},
+ pdfsubject={Norma zero, identyczność słabej bisymilarności i presburgerowska ranga Spoilera},
+ pdfauthor={},
+ pdfkeywords={BPP, słaba bisymulacja, Spoiler, ranga, arytmetyka Presburgera}
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlist[enumerate]{nosep,leftmargin=5mm,label=\arabic*.}
+\newcommand{\sect}[1]{\par\vspace{5pt}\textbf{#1}\par\nobreak}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\ind}{\mathbf{1}}
+\begin{document}
+\fontsize{10.5}{12.7}\selectfont
+{\centering\fontsize{16}{19}\selectfont\bfseries
+Strategie dowodu i pomysły\par}
+
+W tym projekcie badamy rozstrzygalność słabej bisymulacji dla BPP
+(Basic Parallel Processes).
+
+\section{Preliminaries}
+\begin{itemize}
+    \item $d$ to liczba nieterminali w gramatyce BPP.
+    \item $p,q$ to konfiguracje BPP.
+    \item $|p|$ to liczba tokenów w konfiguracji $p$.
+    \item Pliki z przykładami są w katalogu EXAMPLES.
+
+
+\end{itemize}
+
+
+\section{Źródła i najważniejsze wyniki}
+\begin{itemize}
+    \item S. Christensen, Y. Hirshfeld, F. Moller,
+    \emph{Bisimulation equivalence is decidable for Basic Parallel Processes},
+    CONCUR 1993, LNCS 715, s. 143--157,
+    \href{https://doi.org/10.1007/3-540-57208-2_11}{doi:10.1007/3-540-57208-2\_11}.
+    Wynik dotyczy \emph{silnej}, nie słabej bisymulacji.
+    \item J. Esparza,
+    \emph{Petri Nets, Commutative Context-Free Grammars, and Basic Parallel Processes},
+    Fundamenta Informaticae 31(1), 1997, s. 13--25,
+    \href{https://doi.org/10.3233/FI-1997-3112}{doi:10.3233/FI-1997-3112}.
+    Praca wiąże BPP z sieciami Petriego i gramatykami komutatywnymi; podaje
+    półrozstrzygalność słabej bisymulacji dla BPP.
+    \item C. Stirling,
+    \emph{Decidability of Weak Bisimilarity for a Subset of Basic Parallel Processes},
+    FoSSaCS 2001, LNCS 2030, s. 379--393,
+    \href{https://doi.org/10.1007/3-540-45315-6_25}{doi:10.1007/3-540-45315-6\_25}.
+    Rozstrzygalność jest tu wykazana dla wskazanej podklasy, nie dla wszystkich BPP.
+    \item W. Czerwiński, P. Hofman, S. Lasota,
+    \emph{Decidability of Branching Bisimulation on Normed Commutative Context-Free Processes},
+    wersja konferencyjna: CONCUR 2011, LNCS 6901, s. 528--542,
+    \href{https://doi.org/10.1007/978-3-642-23217-6_35}{doi:10.1007/978-3-642-23217-6\_35};
+    wersja czasopismowa: Theory of Computing Systems 55(1), 2014, s. 136--169,
+    \href{https://doi.org/10.1007/s00224-013-9505-9}{doi:10.1007/s00224-013-9505-9}.
+    Główny wniosek: równoważność przez bisymulację rozgałęziającą jest
+    rozstrzygalna dla normowanych procesów komutatywnych bezkontekstowych,
+    a więc także dla normowanych BPP. Nie rozstrzyga to ogólnej słabej
+    bisymulacji: bisymulacja rozgałęziająca jest inną, silniejszą relacją.
+    \item P. Hofman, P. Totzke,
+    \emph{Approximating Weak Bisimilarity of Basic Parallel Processes},
+    EPTCS 89, 2012, s. 99--113,
+    \href{https://doi.org/10.4204/EPTCS.89.8}{doi:10.4204/EPTCS.89.8};
+    \href{https://arxiv.org/abs/1208.2751}{arXiv:1208.2751}.
+    Autorzy opisują problem ogólnej słabej bisymulacji BPP jako otwarty
+    (w chwili publikacji), badają ograniczenia aproksymantów i uzyskują
+    rozstrzygalność dla określonych podklas.
+    \item S. Ginsburg, E. H. Spanier,
+    \emph{Semigroups, Presburger Formulas, and Languages},
+    Pacific Journal of Mathematics 16, 1966, s. 285--296,
+    \href{https://doi.org/10.2140/pjm.1966.16.285}{doi:10.2140/pjm.1966.16.285}.
+    Klasyczny związek zbiorów semiliniowych z definowalnością w arytmetyce Presburgera.
+\end{itemize}
+
+
+\section{Ograniczenia}
+Jeśli dowodzimy rozstrzygalności to uzasadnione jest ograniczenie się do podklas BPP.
+\begin{itemize}
+    \item Norma $0$.
+    \item Brak cichej generacji.
+    \item Bisymulacja równa identyczności. (to założenie można pomijać jeśli szukamy przykładów gramatyk BPP dla niektórych hipotez). 
+\end{itemize}
+
+
+\section{Pomysły}
+W pracach o BPP wykorzystuje się semiliniowość relacji słabej bisymulacji,
+a więc jej definowalność w arytmetyce Presburgera. Sama ta własność nie daje
+jednak efektywnego opisu relacji ani presburgerowskiej strategii Spoilera.
+Dlatego badamy strategie oraz rangi: funkcje z par konfiguracji w liczby
+porządkowe, które ściśle maleją po rundzie gry zgodnej ze strategią
+wygrywającą Spoilera.
+
+Fakty są opisane tutaj, a konkretne dowody znajdują się w odpowiednich plikach w tym projekcie.
+\subsection{Wyniki dowiedzione i granice obecnych dowodów}
+
+\begin{itemize}
+    \item \textbf{Monotoniczność na prostej wspólnego kontekstu.}
+    W przykładzie z rangą
+    \[
+      r(p,q)=\min(|p|,|q|)+1+\mathbf{1}_{|p|=|q|}
+      \qquad(p\ne q)
+    \]
+    oraz \(r(p,p)=\infty\), ustalmy \(p\ne q\) i token \(X\).
+    Dla \(p_n=p+nX\), \(q_n=q+nX\) mamy
+    \[
+      |p_n|=|p|+n,\qquad |q_n|=|q|+n,
+      \qquad r(p_n,q_n)=r(p,q)+n.
+    \]
+    Istotnie, dodanie tego samego tokenu nie zmienia tego, czy rozmiary są
+    równe, a minimum rozmiarów rośnie o \(n\). Jest to ścisła monotoniczność
+    na tej konkretnej rodzinie; nie wynika stąd monotoniczność dowolnej rangi
+    na każdej prostej afinicznej.
+    \item \textbf{Aproksymanty nie mają ogólnego skończonego progu stabilizacji.}
+    Hofman i Totzke rozróżniają m.in. zwykłe aproksymanty
+    \(\approx_n\) (silny atak, słaba odpowiedź), long--long
+    \(\approx_n^L\) (słabe kroki po obu stronach) oraz word
+    \(\approx_n^W\) (atak i odpowiedź słowami akcji).
+    Dla zwykłych aproksymantów podają przykład, w którym
+    \(\approx\ne\approx_\omega\). Dla long--long wykazują
+    \(\approx\ne\approx_{\omega\cdot k}^L\) dla każdego skończonego \(k\),
+    a dla word: \(\approx\ne\approx_\omega^W\).
+    Są to granice wspólne dla klasy BPP: wykluczają jeden skończony próg
+    stabilizacji dla całej klasy, ale nie twierdzą, że każdy ustalony system
+    ma ten sam indeks aproksymacji. Wynik nie obejmuje automatycznie
+    aproksymantów Parikh; w cytowanej pracy wykazano ich stabilizację
+    na poziomie \(\omega\) dla określonej podklasy.
+    \item \textbf{Nieograniczone zmiany strony Spoilera.}
+    W przykładzie
+    \emph{Nieograniczona liczba zmian strony w słabej grze bisymulacyjnej BPP}
+    krok \[
+      B\xrightarrow{\tau}C\xrightarrow{c}C\xrightarrow{a}D
+    \]
+    nie wystarcza do odpowiedzi na całe słowo \(cac\): \(D\) nie ma przejścia
+    \(c\). Z pustej części \(\gamma\) druga kopia \(B\) musi dostarczyć \(C\)
+    do ostatniego kroku \(c\), więc wpis \(2\) w tabeli zużycia jest poprawny.
+    Ten konkretny zarzut nie obala strategii ani jej ograniczenia dolnego.
+\end{itemize}
+\subsection{Podejścia}
+
+\begin{itemize}
+\item Ranga nie może być funkcją afiniczną zależną od konfiguracji. Patrz EXAMPLES/Gramatyka BPP bez dodatniej rangi liniowej.tex
+\item %TODO: Znajdź przykład w którym nie jestnieje rodzina $4d$ kierunków, takich że ranga może być funcją afiniczną od tych kierunków. 
+
+\end{itemize}
+
+
+\end{document}
