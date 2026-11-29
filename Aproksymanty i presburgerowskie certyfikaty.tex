@@ -130,6 +130,41 @@ dowodzi, że każda para nierównoważna BPP ma taki presburgerowski certyfikat.
 Sam fakt, że słaba bisymilarność jest presburgerowska, również nie zapewnia
 presburgerowskiego grafu rangi.
 
+\section{Liniowe ograniczenie dla funkcji Presburgerowskich}
+
+Niech $D\subseteq\mathbb N^k$ będzie presburgerowski, a
+$f:D\to\mathbb N$ funkcją o presburgerowskim grafie. Ponieważ graf funkcji
+jest semiliniowy, jest skończoną sumą zbiorów liniowych. W każdym składniku
+zapiszmy punkt jako
+\[
+ (x,y)=b+\sum_{i=1}^{m} n_i(u_i,w_i),
+ \qquad n_i\in\mathbb N,
+\]
+gdzie $x\in\mathbb N^k$ jest argumentem, a $y=f(x)$ wartością.
+Funkcyjność grafu wymusza $w_i=0$ dla każdego generatora z $u_i=0$:
+inaczej, przy ustalonych pozostałych współczynnikach $n_j$, zmiana
+$n_i$ zmieniałaby wartość $y$ bez zmiany $x$. Dla pozostałych generatorów
+jest skończone maksimum ilorazów $w_i/\|u_i\|_1$. Wobec tego każdy
+składnik, a zatem i cały graf, spełnia dla pewnej stałej $C$
+\[
+                         f(x)\le C(1+\|x\|_1).
+\]
+Dla funkcji o wartościach w $\mathbb N^m$ stosuje się ten argument
+oddzielnie do każdej współrzędnej. W szczególności na każdym
+arytmetycznym promieniu $x+nv\subseteq D$ każda współrzędna jest
+$O(n)$.
+
+Nie wolno usuwać założenia o definiowalności Presburgerowskiej.
+W systemie przejść na $\mathbb N$ z jedynymi ruchami
+$n+1\to n$ funkcja $r(n)=2^n$ ściśle maleje po każdym ruchu, więc jest
+rangą, ale rośnie wykładniczo na każdym promieniu $x+nv$ z $v>0$.
+Ten sam system ma też inną rangę, $r(n)=n$, która rośnie liniowo.
+Przykład obala więc twierdzenie o wzroście każdej konkretnej rangi;
+nie rozstrzyga mocniejszego pytania, czy z istnienia dowolnej rangi
+wynika istnienie innej rangi o wzroście liniowym. Dla rang gry BPP
+takiego wniosku nie daje samo ograniczenie porządkowe
+$\omega^{2d}$.
+
 \section{Przykład: nieograniczone długości, prosta ranga}
 
 Rozważmy reguły:
@@ -164,6 +199,38 @@ rozgrywek nie mają wspólnego skończonego ograniczenia, mimo że strategię
 opisują skończenie wiele reguł i ranga ma tylko dwie współrzędne.
 Jest to przykład mechanizmu aproksymantów, nie twierdzenie o istnieniu
 takich rang dla wszystkich BPP.
+
+\section{Otwarte pytanie o istnienie liniowo rosnącej rangi}
+
+Rozważmy rangę Spoilera jako funkcję $\rho:W\to\mathbb N^m$ na zbiorze
+$W$ pozycji, dla których strategia ma gwarantować wygraną. Wymagamy, by
+po wybranym ataku każda odpowiedź prowadziła do pozycji z $W$ o ściśle
+mniejszej randze w porządku leksykograficznym. Pytanie z głównej notatki
+ma wtedy postać:
+\[
+\begin{gathered}
+\text{jeśli istnieje taka ranga, czy istnieje też taka (być może}\\
+\text{inna) ranga }\sigma\text{ oraz promień }z_n=z_0+nv\subseteq W,\ v\ne0,\\
+\text{dla których każda współrzędna }\sigma(z_n)\text{ jest }O(n)?
+\end{gathered}
+\]
+Przez promień stały nie rozumiemy $v=0$, bo wtedy teza byłaby trywialna.
+Wersja ta dopuszcza zarówno zmianę samej rangi, jak i wybór promienia;
+jeśli strategia również ma się zmieniać, należy to uwzględnić w
+konstrukcji nowego certyfikatu.
+
+Cytowane prace ani dotychczasowe dowody w tym projekcie nie rozstrzygają
+tak sformułowanego pytania dla gry aproksymacyjnej BPP. Ograniczenie
+Harwooda--Mollera--Setzera $\omega^{2d}$ ogranicza wysokość porządkową
+rangi, ale nie jej wartości wzdłuż arytmetycznych promieni. Z kolei fakt,
+że funkcje Presburgerowskie rosną co najwyżej liniowo, nie pomaga bez
+założenia, że nowa ranga ma być presburgerowska.
+
+Próba użycia transformacji $\rho\mapsto f\circ\rho$ dla ściśle rosnącego
+$f$ również nie rozstrzyga tej tezy: pokazuje tylko, że dana ranga może
+mieć dowolnie szybki wzrost. Nie dowodzi, że nie istnieje inna ranga
+z liniowym wzrostem na jakimś promieniu. Pozostawiamy więc to jako
+konkretne pytanie badawcze, a nie twierdzenie.
 
 \section{Czego wyniki nie implikują}
 
