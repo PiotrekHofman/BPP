@@ -184,8 +184,19 @@ Fakty są opisane tutaj, a konkretne dowody znajdują się w odpowiednich plikac
     dla word podają dolne ograniczenie \(\omega+\omega\).
     Są to granice wspólne dla klasy BPP: wykluczają jeden skończony próg
     stabilizacji dla całej klasy, ale nie twierdzą, że każdy ustalony system
-    ma ten sam indeks aproksymacji. Wyników tych nie należy przenosić
-    automatycznie na aproksymanty Parikh.
+    ma ten sam indeks aproksymacji. Nie należy też zakładać, że przykłady
+    dolnych ograniczeń spełniają dodatkowe założenie braku cichej generacji
+    ani przenosić ich automatycznie na aproksymanty Parikh.
+    \item \textbf{Brak cichej generacji wymusza stabilizację każdej pary na
+    poziomie $\omega$.} Każda ustalona słaba odpowiedź ma wtedy tylko
+    skończenie wiele wyników: po cichych krokach rozmiar nie rośnie, a
+    pojedynczy widoczny krok zwiększa go najwyżej o stałą zależną od gramatyki.
+    Operator aproksymacji zachowuje więc przekroje malejących ciągów
+    przeliczalnych i $\approx_\omega=\approx$. Nie wynika stąd wspólny
+    skończony próg dla wszystkich konfiguracji: w przykładzie z dwiema
+    zmiennymi para $(nA,nB)$ ma rangę $n+2$. Dowód i rozróżnienie między
+    lokalną stabilizacją na $\omega$ a brakiem globalnego progu są w
+    szczegółowej notatce.
     \item \textbf{Nieograniczone zmiany strony Spoilera.}
     W przykładzie
     \emph{Nieograniczona liczba zmian strony w słabej grze bisymulacyjnej BPP}
@@ -201,14 +212,29 @@ Fakty są opisane tutaj, a konkretne dowody znajdują się w odpowiednich plikac
 
 \begin{itemize}
 \item Ranga nie może być funkcją afiniczną zależną od konfiguracji. Patrz EXAMPLES/Gramatyka BPP bez dodatniej rangi liniowej.tex
-\item \textbf{Pytanie nierozstrzygnięte w projekcie o wzrost rang.}
-Czy z istnienia rangi prowadzącej Spoilera wynika istnienie (być może
-innej) rangi oraz nie-stałego arytmetycznego promienia w jej dziedzinie,
-na którym każda współrzędna rangi jest $O(n)$? Znane ograniczenie
-wysokości aproksymantów $\omega^{2d}$ tego nie rozstrzyga. Szczegóły
-formalizacji i powód, dla którego samo przeskalowanie rangi nie odpowiada
-na pytanie o istnienie innej rangi, zapisano w
-\emph{Aproksymanty i presburgerowskie certyfikaty.tex}.
+\item \textbf{Przykład spełniający brak cichej generacji.}
+W gramatyce z pliku
+\emph{Gramatyka BPP bez dodatniej rangi liniowej.tex} mamy
+$r(p_n,q_n)=n+2$, gdzie $p_n=nA$, $q_n=nB$, dla $n\ge1$.
+Aproksymanty nie mają wspólnego skończonego
+progu, a promień $(nA,nB)$ ma liniową rangę. Przykład nie dowodzi
+uniwersalnej hipotezy. Poprzedni przykład long--long z rangą $\omega$
+zawiera cichą generację i nie spełnia obecnych założeń.
+\item \textbf{Kierunki badania hipotezy liniowego wzrostu.}
+Najbardziej obiecujące są: (i) znaleźć promień w dziedzinie strategii
+przez semiliniowość lub lemat pompowania; (ii) oszacować współczynniki
+kanonicznej rangi aproksymacyjnej, a nie dowolnie przeskalowanej rangi;
+(iii) udowodnić lemat przenoszenia strategii po dodaniu wspólnego
+kontekstu i z niego uzyskać ograniczony przyrost rangi; (iv) wzmocnić
+argument Dicksona o kontrolę rozmiaru konfiguracji. Każdy kierunek ma
+istotną lukę do zamknięcia; szczegóły wraz z ostrzeżeniami są w osobnym
+pliku.
+\item \textbf{Pozostała luka dla braku globalnego progu.}
+Przy braku cichej generacji każda para ma rangę skończoną, ale rangi mogą
+być nieograniczone na całej przestrzeni konfiguracji. Trzeba znaleźć
+promień i wykazać jednostajny przyrost rangi przy dodawaniu kolejnego
+okresu. Skończona liczba odpowiedzi dla każdego ustalonego ataku pomaga,
+lecz nie daje sama ograniczenia $O(n)$.
 
 \end{itemize}
 

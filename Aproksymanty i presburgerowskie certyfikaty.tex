@@ -197,40 +197,130 @@ porównywana leksykograficznie. Pierwszy ruch prowadzi do rangi $(0,n)$,
 a każdy następny do $(0,j)$ z $j<n$. Rozgałęzienie i długość możliwych
 rozgrywek nie mają wspólnego skończonego ograniczenia, mimo że strategię
 opisują skończenie wiele reguł i ranga ma tylko dwie współrzędne.
-Jest to przykład mechanizmu aproksymantów, nie twierdzenie o istnieniu
-takich rang dla wszystkich BPP.
+Jest to przykład mechanizmu aproksymantów, ale zawiera cichą generację:
+$Y\xrightarrow{\tau}YA$ i $Z\xrightarrow{\tau}ZA$. Nie spełnia więc
+założeń rozważanej niżej podklasy.
 
-\section{Otwarte pytanie o istnienie liniowo rosnącej rangi}
+\section{Brak cichej generacji i stabilizacja na poziomie
+\texorpdfstring{$\omega$}{omega}}
 
-Rozważmy rangę Spoilera jako funkcję $\rho:W\to\mathbb N^m$ na zbiorze
-$W$ pozycji, dla których strategia ma gwarantować wygraną. Wymagamy, by
-po wybranym ataku każda odpowiedź prowadziła do pozycji z $W$ o ściśle
-mniejszej randze w porządku leksykograficznym. Pytanie z głównej notatki
-ma wtedy postać:
+Załóżmy, że każda reguła cicha $X\xrightarrow{\tau}\beta$ spełnia
+$|\beta|\le1$. Wówczas każdy ciąg kroków cichych nie zwiększa rozmiaru
+konfiguracji. Niech
 \[
-\begin{gathered}
-\text{jeśli istnieje taka ranga, czy istnieje też taka (być może}\\
-\text{inna) ranga }\sigma\text{ oraz promień }z_n=z_0+nv\subseteq W,\ v\ne0,\\
-\text{dla których każda współrzędna }\sigma(z_n)\text{ jest }O(n)?
-\end{gathered}
+ K=\max\bigl(\{0\}\cup\{|\beta|-1:
+       X\xrightarrow{a}\beta,\ a\ne\tau\}\bigr).
 \]
-Przez promień stały nie rozumiemy $v=0$, bo wtedy teza byłaby trywialna.
-Wersja ta dopuszcza zarówno zmianę samej rangi, jak i wybór promienia;
-jeśli strategia również ma się zmieniać, należy to uwzględnić w
-konstrukcji nowego certyfikatu.
+Każdy pojedynczy słaby krok z konfiguracji $q$ kończy się konfiguracją
+rozmiaru najwyżej $|q|+K$. Przy ustalonej liczbie zmiennych istnieje tylko
+skończenie wiele konfiguracji o takim ograniczonym rozmiarze. Zatem dla
+ustalonego źródła i etykiety zbiór wyników słabego kroku jest skończony,
+nawet jeśli ścieżek cichych jest nieskończenie wiele przez cykle.
 
-Cytowane prace ani dotychczasowe dowody w tym projekcie nie rozstrzygają
-tak sformułowanego pytania dla gry aproksymacyjnej BPP. Ograniczenie
-Harwooda--Mollera--Setzera $\omega^{2d}$ ogranicza wysokość porządkową
-rangi, ale nie jej wartości wzdłuż arytmetycznych promieni. Z kolei fakt,
-że funkcje Presburgerowskie rosną co najwyżej liniowo, nie pomaga bez
-założenia, że nowa ranga ma być presburgerowska.
+Niech $F$ będzie standardowym operatorem aproksymacji dla słabej
+bisymulacji. Dla ustalonego ataku zbiór możliwych odpowiedzi jest skończony.
+Jeśli pozycja należy do $F(R_k)$ dla każdego $k$, to dla tego ataku mamy
+zstępujący ciąg niepustych, skończonych zbiorów odpowiedzi należących do
+$R_k$. Ich przekrój jest niepusty, więc istnieje odpowiedź należąca do
+$\bigcap_k R_k$. Stąd
+\[
+                    F\!\left(\bigcap_{k<\omega}R_k\right)
+                    =\bigcap_{k<\omega}F(R_k).
+\]
+W szczególności $\approx_\omega$ jest punktem stałym operatora, a więc
+\[
+                              \approx_\omega=\approx.
+\]
+Dotyczy to aproksymantów, których runda polega na jednym kroku silnym lub
+słabym; ten argument nie używa cichej generacji w całej klasie BPP, tylko
+lokalnej skończoności odpowiedzi.
 
-Próba użycia transformacji $\rho\mapsto f\circ\rho$ dla ściśle rosnącego
-$f$ również nie rozstrzyga tej tezy: pokazuje tylko, że dana ranga może
-mieć dowolnie szybki wzrost. Nie dowodzi, że nie istnieje inna ranga
-z liniowym wzrostem na jakimś promieniu. Pozostawiamy więc to jako
-konkretne pytanie badawcze, a nie twierdzenie.
+Wobec tego przy braku cichej generacji nie może istnieć para
+$z\in\approx_\omega\setminus\approx$. Poprawny wariant hipotezy mówi o
+braku \emph{jednego globalnego skończonego progu}: dla każdego $k$ istnieje
+para nierównoważna, która przeżywa $k$ rund. Każda ustalona para
+nierównoważna ma jednak skończoną rangę naturalną.
+
+\section{Brak globalnego progu i promień liniowy: przykład}
+
+Gramatyka z pliku
+\emph{Gramatyka BPP bez dodatniej rangi liniowej.tex} spełnia brak cichej
+generacji i ma identyczność jako słabą bisymulację. Jej dokładna ranga dla
+$p\ne q$ wynosi
+\[
+ r(p,q)=\min(|p|,|q|)+1+\mathbf 1_{|p|=|q|}.
+\]
+Dla $p_n=nA$ i $q_n=nB$, gdzie $n\ge1$, otrzymujemy
+\[
+                         r(p_n,q_n)=n+2.
+\]
+Zatem dla każdego skończonego progu istnieje para, która przeżywa więcej
+rund; ciąg aproksymantów nie stabilizuje się globalnie na żadnym poziomie
+skończonym. Jednocześnie promień $(p_n,q_n)$ ma niezerowy kierunek
+$(A,B)$ i liniową rangę. Jest to przykład zgodny z założeniami, nie dowód
+uniwersalnej hipotezy.
+
+\section{Próba dowodu hipotezy przy braku cichej generacji}
+
+Przyjmijmy dodatkowo założenie z notatek, że słaba bisymulacja jest
+identycznością. Wtedy dziedzina nierównoważnych par
+$W=\{(p,q):p\ne q\}$ jest semiliniowa i zawiera wiele promieni. Z braku
+cichej generacji wynika, że kanoniczna ranga
+\[
+ h(p,q)=\min\{k\ge1:(p,q)\notin\approx_k\}
+\]
+ jest skończoną liczbą naturalną dla każdej pary z $W$. Z definicji
+ aproksymantów świadczący atak prowadzi po każdej odpowiedzi do pary
+ o ściśle mniejszym $h$, więc $h$ sama jest poprawną rangą Spoilera.
+ Brak globalnego progu oznacza, że $h$ jest nieograniczona na $W$.
+
+Można teraz sformułować wystarczający lemat pompowania: znaleźć promień
+$z_n=z_0+nv\subseteq W$ i rangi $\rho_n$ dla jego punktów tak, by
+\[
+ \rho_{n+1,i}\le \rho_{n,i}+C
+ \qquad\text{dla każdej współrzędnej }i\text{ i każdego }n.
+\]
+Indukcja daje wtedy $\rho_{n,i}\le\rho_{0,i}+Cn=O(n)$. W wersji
+jednowymiarowej wystarczy pokazać $h(z_{n+1})\le h(z_n)+C$.
+
+Brak cichej generacji usuwa nieskończone rozgałęzienie odpowiedzi i
+transfinitne rangi pojedynczych par, więc wzmacnia istotnie wcześniejszą
+próbę. Nie daje jednak jeszcze powyższej nierówności: widoczne reguły
+mogą zwiększać rozmiar konfiguracji, a odpowiedzi na kolejnych punktach
+promienia mogą korzystać z innych tokenów. Presburgerowskość każdego
+$\approx_k$ osobno nie daje jednostajnej stałej $C$. Brakującym krokiem
+pozostaje lemat, który jednocześnie pompuje promień i kontroluje zmianę
+minimalnej liczby rund.
+
+Nie wystarcza też sama Presburgerowskość każdego poziomu. Abstrakcyjnie
+można wziąć zbiory
+\[
+ H_k=\{n\in\mathbb N:n^2>k\}.
+\]
+Każdy $H_k$ jest Presburgerowski, zbiory maleją, są niepuste, a ich
+przekrój jest pusty; odpowiadająca im funkcja pierwszego wyjścia rośnie
+kwadratowo. To nie jest kontrprzykład BPP ani dowód, że nie istnieje inna
+ranga wektorowa; pokazuje tylko, że osobna definiowalność poziomów nie
+zapewnia potrzebnego jednostajnego ograniczenia.
+
+\textbf{Kierunki dalszego dowodu.}
+\begin{enumerate}
+ \item Dowieść, że kanoniczna ranga $h$ ma presburgerowski graf na $W$;
+ wtedy wcześniejsze liniowe oszacowanie dla funkcji Presburgerowskich
+ daje tezę natychmiast. To silna przesłanka i może być trudna.
+ \item Słabiej, znaleźć jedną liniową część $W$ i wykazać na niej
+ jednostajny, ograniczony przyrost rangi przez pompowanie tokenów.
+ Lokalna skończoność odpowiedzi pozwala tu rozważać maksima po skończonym
+ zbiorze odpowiedzi, ale trzeba kontrolować ich zależność od $n$.
+ \item Wzmocnić argument Dicksona do oszacowania długości skończonych
+ strategii w funkcji rozmiaru wejścia, a następnie ograniczyć tę funkcję
+ liniowo na odpowiednio wybranym promieniu. Sam typ porządkowy
+ $\omega^{2d}$ takiego oszacowania nie daje.
+ \item Testować każdą proponowaną granicę na gramatyce bez cichej
+ generacji powyżej: ranga musi uwzględniać sytuacje, w których żadna
+ nieujemna ranga afiniczna nie maleje, mimo że istnieje ranga
+ presburgerowska o liniowym wzroście na wybranych promieniach.
+\end{enumerate}
 
 \section{Czego wyniki nie implikują}
 
