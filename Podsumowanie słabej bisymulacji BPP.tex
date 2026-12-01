@@ -1,0 +1,142 @@
+% !TeX program = pdflatex
+% !TeX encoding = UTF-8
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts}
+\usepackage[margin=19mm]{geometry}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Słaba bisymulacja BPP: aproksymanty i rangi},
+ pdfsubject={Podstawowe własności aproksymantów słabej bisymulacji dla BPP},
+ pdfkeywords={BPP, słaba bisymulacja, aproksymanty, rangi}
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\wto}[1]{\mathrel{\stackrel{#1}{\Longrightarrow}}}
+
+\begin{document}
+\fontsize{10.5}{12.7}\selectfont
+{\centering\fontsize{16}{19}\selectfont\bfseries
+Słaba bisymulacja BPP: aproksymanty i rangi\par}
+\vspace{5pt}
+
+Notatka streszcza podstawowe własności aproksymantów przydatne w analizie
+słabej bisymulacji BPP. Pomija szczegółowe przykłady i przypadki brzegowe.
+Przyjmujemy standardowy wariant \emph{short--long}: Spoiler wykonuje krok
+silny, a Duplikator odpowiada krokiem słabym. Inne warianty gry mogą
+prowadzić do innych aproksymantów.
+
+\section{Konfiguracje i aproksymanty}
+
+Dla gramatyki z $d$ nieterminalami konfigurację utożsamiamy z wektorem
+$p\in\mathbb{N}^d$; równoległe złożenie jest dodawaniem wektorów. Zapis
+$q\wto{a}q'$ oznacza słaby krok etykietą $a$ (z dowolnymi krokami
+$\tau$ przed i po nim); dla $a=\tau$ oznacza on wyłącznie kroki ciche.
+
+Rodzinę relacji $\R_\alpha$ definiujemy przez:
+\[
+ \R_0=\mathbb{N}^d\times\mathbb{N}^d,
+\]
+\[
+ p\,\R_{\alpha+1}\,q
+ \quad\Longleftrightarrow\quad
+ \begin{aligned}
+ &\text{każdy silny krok }p\xrightarrow{a}p'
+   \text{ można dopasować krokiem }q\wto{a}q'
+   \text{ tak, by }p'\,\R_\alpha\,q',\\[-1pt]
+ &\text{oraz symetrycznie dla kroków wychodzących z }q,
+ \end{aligned}
+\]
+natomiast dla granicznego $\lambda$:
+\[
+ \R_\lambda=\bigcap_{\alpha<\lambda}\R_\alpha.
+\]
+Zatem $\R_k$ opisuje możliwość przetrwania $k$ rund gry, a
+$\R_\omega=\bigcap_{k<\omega}\R_k$ oznacza przetrwanie każdej ustalonej,
+skończonej liczby rund. Samo należenie do $\R_\omega$ nie wyklucza
+rozróżnienia na późniejszym poziomie.
+
+Jeśli para w końcu wypada z tej hierarchii, jej rangą $\rho(p,q)$ nazywamy
+najmniejszy indeks $\alpha$, dla którego $(p,q)\notin\R_\alpha$. Ranga
+pokazuje, jak głęboko trzeba analizować grę, by znaleźć rozróżnienie.
+
+\section{Równoległe składanie zachowuje aproksymanty}
+
+Na każdym poziomie porządkowym zachodzi addytywność:
+\[
+ p\,\R_\alpha\,q,\quad u\,\R_\alpha\,v
+ \quad\Longrightarrow\quad
+ p+u\,\R_\alpha\,q+v.
+\]
+Intuicja jest taka, że pojedynczy silny krok wykonuje jeden składnik
+konfiguracji. Odpowiedź można dopasować w odpowiadającym mu składniku,
+zachowując pozostałą część równoległego kontekstu. W szczególności
+dodawanie tego samego kontekstu nie obniża rangi rozróżnienia.
+
+Nie należy jednak utożsamiać addytywności z przechodniością: skończone
+aproksymanty nie muszą być relacjami równoważności. W argumentach nie
+można więc bez uzasadnienia korzystać z własności kongruencji.
+
+\section{Skończona głębokość oznacza ograniczone liczenie}
+
+Dla $c\in\mathbb{N}$ obetnijmy każdą liczność na progu $c$:
+\[
+ \operatorname{cap}_c(p)_i=\min\{p_i,c\}.
+\]
+Dla każdego skończonego $k$ istnieje próg $c_k$, zależny tylko od $d$ i
+$k$, taki że przynależność pary do $\R_k$ zależy wyłącznie od
+$\operatorname{cap}_{c_k}(p)$ i $\operatorname{cap}_{c_k}(q)$. Można
+przyjąć $c_0=0$ oraz $c_{k+1}=d\,c_k+1$. Na ustalonej, skończonej głębokości
+dodatkowe kopie ponad ten próg nie zmieniają już wyniku aproksymacji.
+
+Ważną konsekwencją jest zachowanie wzdłuż półprostej konfiguracji
+\[
+ \ell(n)=(p+nu,\;q+nv),\qquad n\in\mathbb{N}.
+\]
+Dla każdego ustalonego skończonego $k$ prawdziwość
+$\ell(n)\in\R_k$ jest stała dla wszystkich dostatecznie dużych $n$.
+Stąd wzdłuż takiej półprostej zachodzi jedna z dwóch sytuacji:
+\begin{itemize}
+ \item ranga jest od pewnego miejsca stałą liczbą skończoną;
+ \item dla każdego skończonego $k$ wszystkie dostatecznie późne pary
+       należą do $\R_k$.
+\end{itemize}
+Drugi przypadek obejmuje zachowanie, w którym potrzebna głębokość rośnie
+bez ograniczenia; nie oznacza on, że jeden wspólny skończony poziom wystarczy.
+
+\section{Co mówi pierwsza granica transfinita?}
+
+Jeśli para należy do $\R_\omega$, lecz nie należy do $\R_{\omega+1}$,
+istnieje atak, na który żadna odpowiedź nie prowadzi do pary z $\R_\omega$.
+Jednocześnie dla każdego skończonego $k$ istnieje odpowiedź prowadząca
+do pary z $\R_k$. Rangi odpowiedzi są więc skończone, ale nie mają
+wspólnego skończonego ograniczenia.
+
+W BPP zbiór konfiguracji osiągalnych po ustalonym słabym kroku ma strukturę
+semiliniową. W połączeniu z własnością obcinania pozwala to wybrać wśród
+odpowiedzi półprostą postaci $q_0+nv$, na której pary następców mają
+skończone rangi przekraczające każdy ustalony próg. To daje użyteczny obraz
+poziomu $\omega+1$: problemem nie musi być pojedyncza odpowiedź o bardzo
+dużej randze, lecz rodzina odpowiedzi o rangach skończonych, rosnących bez
+ograniczenia.
+
+\section{Intuicja do dalszej analizy}
+
+Skończone poziomy są lokalnie kontrolowane przez ograniczone liczności
+nieterminali. Trudność transfinita pojawia się przy kwantyfikacji po
+wszystkich odpowiedziach: dla każdego skończonego poziomu może istnieć
+odpowiedź wystarczająco dobra, choć żadna odpowiedź nie działa na poziomie
+$\omega$. Dlatego analizując słabą bisymulację BPP, warto oddzielać
+obliczenia na ustalonej skończonej głębokości od argumentów o granicach
+i o całym zbiorze możliwych odpowiedzi.
+
+\end{document}
