@@ -236,6 +236,192 @@ promień i wykazać jednostajny przyrost rangi przy dodawaniu kolejnego
 okresu. Skończona liczba odpowiedzi dla każdego ustalonego ataku pomaga,
 lecz nie daje sama ograniczenia $O(n)$.
 
+
+\item \textbf{Strategia schodzenia po promieniu.}
+Niech $h(p,q)$ będzie kanoniczną rangą Spoilera zdefiniowaną jako
+\[
+ h(p,q)=\min\{k\ge1:(p,q)\notin\approx_k\}
+\]
+dla każdej nierównoważnej pary przy braku cichej generacji. Każdy atak
+świadczący o tej randze po dowolnej odpowiedzi prowadzi do pozycji o
+randze co najwyżej $h(p,q)-1$. Strategię budujemy na półprostej
+\[
+ z_n=z_0+n v,\qquad v\ne0,\qquad n\in\mathbb N,
+\]
+i wymagamy, by przejście od $z_n$ do $z_m$ z $m<n$ trwało co najwyżej
+$C(n-m)$ rund.
+
+Strategia działa fazami o stałym schemacie:
+\begin{enumerate}
+\item \textbf{Normalizuj typ odpowiedzi.}
+      Spoiler wybiera atak i rozbija zbiór możliwych odpowiedzi Duplicatora
+      na skończoną liczbę składników semiliniowych. Dla każdego składnika
+      ustala, jak zmienia się liczba okresów $v$.
+\item \textbf{Usuń jeden okres.}
+      Spoiler powtarza tę samą widoczną akcję, dopóki odpowiedź nie może
+      zastąpić usuniętego okresu innymi kopiami tego samego okresu.
+      Brak cichej generacji ogranicza i unormowuje liczbę możliwych
+      odpowiedzi w jednym bloku.
+\item \textbf{Zamknij bisymilarne odpowiedzi.}
+      Jeśli odpowiedź trafiłaby do konfiguracji bisymilarnej względem
+      aktualnej strony Spoilera, zmienia stronę i atakuje tę samą akcję
+      lub jej semiliniowy odpowiednik. Taka zmiana zamyka odpowiedź
+      i nie rozpoczyna nowego typu fazy.
+\item \textbf{Pomniejsz indeks $n$.}
+      Po jednym bloku pozycja ma postać $z_{n-c}+u$, gdzie $u$ jest
+      wspólnym, ograniczonym kontekstem, albo ma większy spadek rozmiaru.
+      Powtórzenie bloku usuwa kolejne okresy $v$. Każda odpowiedź prowadzi
+      do pozycji nierównoważnej i o mniejszej randze.
+\end{enumerate}
+
+Jeśli jeden etap $z_n\to z_{n-c}$ trwa co najwyżej $Cc$ rund, indukcja
+daje
+\[
+ h(z_n)\le h(z_{n_0})+C'(n-n_0)=O(n).
+\]
+
+\textbf{Krytyczna luka.}
+Powyższe kroki nie dowodzą istnienia stałej $C$. Potrzebny jest lemat:
+dla pewnej półprostej istnieje atak normalizujący, którego odpowiedzią
+po jednym bloku jest albo pozycja o ściśle mniejszym rozmiarze, albo
+pozycja na tej samej półprostej z indeksem pomniejszonym co najmniej o~$1$.
+Odpowiedź nie może pozostawić bieżącej pary bez nowej rozróżnialności ani
+umożliwiać nieskończonego powrotu do tego samego typu.
+
+\textbf{Konkretna wersja lematu o wyciśnięciu.}
+Niech $\ell(n)=z_0+n(v_p,v_q)$ będzie półprostą i załóżmy, że każdy
+$\ell(n)$ jest rozróżnialny. Wyciśnięciem nazwiemy skończony zbiór rund
+Spoilera o następujących własnościach:
+\[
+ \ell(n)\ \Longrightarrow_{\mathrm{Spoiler}}^*\ \ell(n-c),\qquad c\ge1,
+\]
+gdzie strzałka oznacza, że każda odpowiedź Duplicatora prowadzi albo do
+$\ell(n-c)$, albo do pozycji o ściśle mniejszej randze i wspólnym, ograniczonym
+kontekście. Blok musi ponadto mieć długość ograniczoną przez $c$, ze stałą
+$C$ niezależną od $n$, oraz nie może pozostawić konfiguracji bisymilarnej
+dwóm wcześniejszym konfiguracjom w tym samym bloku.
+
+Takiego wyciśnięcia nie otrzymujemy z samego pompowania konfiguracji.
+Jednocześnie trzeba wymusić pompowanie fragmentu strategii: każda użyta
+reguła cicha lub widoczna jest powtarzana na identycznym wektorze okresu,
+a odpowiedzi przeskakujące z jednego składnika semiliniowego do drugiego
+muszą być dopuszczone tylko skończenie wiele razy. Semiliniowość odpowiedzi
+po ustalonym słabym kroku, wzmocniona obcinaniem do progu zależnego od
+liczby rund, jest naturalnym narzędziem do wydzielenia takiego wspólnego
+okresu.
+
+Niech $T(n,k)$ będzie zbiorem pozycji osiągalnych po $k$ rundach od
+$\ell(n)$. Standardowe wyciśnięcie Dicksona prześledziłoby maksymalne
+składniki $T(n,k)$ dla $n$ rosnącego i zamieniłoby powtarzający się typ
+na okres $v$, usuwając skrajne kopie. Lemat byłby spełniony, gdyby dla
+pewnego $n_0$ można było wybierać ten sam typ dla wszystkich $n\ge n_0$
+i jeśli odpowiedź Duplicatora nie zmniejszała typu, to musiała faktycznie
+pomniejszać jedną z współrzędnych okresu $v$.
+
+\textbf{Schemat dowodu przez wyciśnięcie.}
+\begin{enumerate}
+\item Przy ustalonym $k$ obetnij konfiguracje na progu $c_k$ i znajdź
+      jedno powtarzające się maksimum dla $\ell(n)$ przy $n$ nieskończenie
+      wielu.
+\item Wydziel odpowiedni wektor okresu $v$ i sprawdź, że ten sam okres
+      występuje we wszystkich odpowiedziach na kolejnych blokach.
+\item Usuń jeden egzemplarz $v$ na zmianę wspólnego okresu i usuń z
+      konfiguracji wszystkie odpowiedzi, które powtarzają ten sam typ
+      bisymilarny.
+\item Powtórz wyciśnięcie aż osiągnięty zostanie mały indeks $n_0$.
+      Stała liczba rund na jeden okres daje ograniczenie $O(n-n_0)$.
+\end{enumerate}
+
+To podejście jest obiecujące, ponieważ zamienia dowolnie szybki wzrost
+rangi w powtarzalny diagram stanu i odpowiadającej mu strategii. Nie
+zamienia ono jednak nieudowodnionego pomysłu w twierdzenie: dla BPP trzeba
+pokazać, że wspólny okres odpowiedzi rzeczywiście prowadzi do malejącego
+indeksu $n$ i że wycięcie nie pomija bisymilarnych pozycji.
+
+\textbf{Bardziej dokładna próba: wyciśnięcie aproksymacyjnego
+świadka.}
+Dla $z_n$ i $k<h(z_n)$ Duplikator ma pozycję reagującą na każdy atak
+Spoilera tak, aby przetrwać jeszcze $k-1$ rund. Zbierzmy jeden taki
+naśladujący wybór dla każdej rundy i nazwijmy go świadkiem głębokości
+$k$. W każdym kroku świadek składa się ze skończonej konfiguracji po
+silnym ataku Spoilera i słabym kroku Duplicatora.
+
+Zobowiązanie dowodu brzmiałoby:
+\[
+ \tag{P}
+ \exists n_0,C,\forall n\ge n_0,\ \exists k<n,\ k\ge n-C:
+ \text{ świadek dla }z_n\text{ można zmapować na świadek dla }z_k.
+\]
+Oznaczałoby to, że głębokość strategii na końcu możemy zmniejszać o
+jeden okres, bez zmiany liczby rund ponad stałą. Nie wynika to jednak
+z obcinania $\operatorname{cap}_{c_k}$: obcięcie zachowuje wynik
+aproksymacji dla ustalonego $k$, ale nie mapuje jednej rozgrywki na
+następną, gdy $k$ rośnie wraz z $n$.
+
+Jedną wadliwą próbę można łatwo wskazać. Gdyby przyjmować, że powtarzający
+się stan świadectwa występuje po co najwyżej $d$ rundach, wycięcie jednego
+okresu skracałoby $n$ o~$1$. Ten argument jest tylko restrykcją automatu
+nad wektorami postaci $n v+w$ i nie bierze pod uwagę odpowiedzi
+Duplicatora. Obie strony mogą jednocześnie zmieniać składniki, a powtarzający
+się stan może być osiągnięty dopiero po słabych krokach rozwijających
+inne nietermininale. Zatem powtarzalny stan nie implikuje sam malejącego
+indeksu.
+
+Ograniczenie aproksymacyjne pozwala powiedzieć więcej. Przy ustalonym
+$k$ dla wszystkich dostatecznie dużych $n$ zachodzi
+\[
+ z_n\in\approx_k
+ \quad\text{lub}\quad
+ z_n\notin\approx_k .
+\]
+Jeśli dla $k=1,2,\ldots$ mamy stale drugi przypadek, ranga jest co
+najwyżej stała; gdy dla każdego $n$ mamy drugi przypadek dopiero przy
+$k=k_n$, niezachowana stała próg nie mówi, jak $k_n$ zależy od $n$.
+To rozróżnia dwa problemy:
+\[
+ h(z_n)=O(n)
+ \quad\text{oraz}\quad
+ z_n\notin\approx_n.
+\]
+Drugi problem nie implikuje pierwszego. Z kolei z pierwszego natychmiast
+wynika liniowe oszacowanie dolne liczby rund, ale nie odwrotnie.
+
+\textbf{Precyzyjny warunek wystarczający.}
+Niech $\Phi$ będzie rodziną ataków Spoilera na półprostej $\ell$.
+Powiedzmy, że $(\ell,\Phi)$ ma \emph{liniowe wyciśnięcie}, jeśli istnieją
+$n_0,C$ takie, że dla każdej odpowiedzi Duplicatora po ataku z $\Phi$
+\[
+ z_n\overset{\le C}{\Longrightarrow}_{\mathrm{Spoiler}} z_m
+ \qquad\text{dla pewnego }m<n,\ n-m\le C.
+\]
+Tu zapis $\Longrightarrow_{\mathrm{Spoiler}}^*$ oznacza najwyżej $C$ rund, po których
+wszystkie odpowiedzi prowadzą do pozycji o randze mniejszej niż rangę
+$z_n$, i co najmniej jedna odpowiedź prowadzi do $\ell(m)$. Wtedy
+indukcja po $n-m$ daje $h(z_n)=O(n)$.
+
+Warunek ten jest silniejszy niż semiliniowość $\approx_k$, bo wymaga
+jednocześnie kontroli strategii dla wszystkich odpowiedzi i kontroli
+liczby rund. Jest więc właściwą granicą do udowodnienia przez wyciśnięcie.
+Pojedynczy punkt stałego kapowania lub test Presburgerowski nie wystarcza
+do wykazania tej własności.
+
+Alternatywną, mocniejszą przesłanką byłoby wykazanie, że graf kanonicznej
+rangi $h$ jest presburgerowski na dziedzinie $W$. Dla $h:W\to\mathbb N$
+wynikałoby wtedy z liniowego oszacowania funkcji Presburgerowskich
+\[
+ h(z_n)=O(n)
+\]
+na każdym promieniu. Jako jeden kandydat $W$ można przyjąć zbiór wszystkich
+nierównoważnych par. Jest to silniejszy wynik o konkretnym $h$, który
+trzeba skonstruować i zdefiniować efektywnie; transfinitarne ograniczenie
+$\omega^{2d}$ ani osobna Presburgerowskość poziomów $\approx_k$ tego nie
+ustanawiają.
+
+Wobec tego pierwotny TODO nie jest jeszcze kompletnym dowodem twierdzenia
+o liniowym wzroście. Powyżej uzupełniono wszystkie kroki twierdzenia
+warunkowego i wydzielono dokładnie jeden nieduży formalnie, lecz istotny
+lemat pompowania.
+
 \end{itemize}
 
 \end{document}
