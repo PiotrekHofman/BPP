@@ -1,0 +1,295 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[polish]{babel}
+\usepackage[margin=18mm,top=16mm,bottom=16mm]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Currently explored approach},
+ pdfsubject={Obecnie zbadane przykłady i luka badawcza},
+ pdfauthor={},
+ pdfkeywords={BPP, słaba bisymulacja, Spoiler, ranga, arytmetyka Presburgera}
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlist[enumerate]{nosep,leftmargin=5mm,label=\arabic*.}
+\newcommand{\sect}[1]{\par\vspace{5pt}\textbf{#1}\par\nobreak}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\ind}{\mathbf{1}}
+\begin{document}
+\fontsize{10.5}{12.7}\selectfont
+{\centering\fontsize{16}{19}\selectfont\bfseries
+Currently explored approach\par}
+
+\section{Obecnie badane podejście}
+
+\begin{itemize}
+\item Istnieje gramatyka, dla której żadna nieujemna funkcja afiniczna
+konfiguracji nie jest rangą wygrywającej strategii Spoilera.
+\item \textbf{Przykład spełniający brak cichej generacji.}
+W gramatyce z pliku
+\emph{Gramatyka BPP bez dodatniej rangi liniowej.tex} mamy
+$r(p_n,q_n)=n+2$, gdzie $p_n=nA$, $q_n=nB$, dla $n\ge1$.
+Aproksymanty nie mają wspólnego skończonego
+progu, a promień $(nA,nB)$ ma liniową rangę. Przykład nie dowodzi
+uniwersalnej hipotezy. Poprzedni przykład long--long z rangą $\omega$
+zawiera cichą generację i nie spełnia obecnych założeń.
+
+\item Badamy, czy dla każdej ustalonej gramatyki BPP o normie zero bez
+cichej generacji istnieje ranga Spoilera ograniczona liniowo względem
+łącznej liczby tokenów. Gdy słaba bisymilarność jest identycznością,
+lemat 1 sprowadza to pytanie do skończonej rodziny półprostych.
+\end{itemize}
+
+\section{Czas obrony na ciągu afinicznym}
+
+Ustalmy skończoną gramatykę z $d\ge1$ nieterminalami. Każda reguła cicha
+ma prawą stronę długości co najwyżej jeden. W grze \emph{short--long}
+Spoiler wykonuje krok silny, a Duplikator odpowiada krokiem słabym.
+Na zbiorze $W=\{(p,q):p\not\approx q\}$ piszemy
+\[
+ s(p,q)=1+|p|+|q|,\quad
+ h(p,q)=\min\{k\ge1:(p,q)\notin\approx_k\},\quad D(p,q)=h(p,q)-1.
+\]
+Liczymy również ostatni atak bez odpowiedzi. Każdy atak ma skończenie
+wiele możliwych wyników odpowiedzi, bo kroki ciche nie zwiększają
+rozmiaru, a pojedynczy krok widoczny zwiększa go o ograniczoną stałą.
+Stąd $\approx_\omega=\approx$ (dowód przez przekrój malejących zbiorów
+odpowiedzi podano w \emph{Aproksymanty i presburgerowskie certyfikaty}).
+Zatem $h$ jest skończona na $W$. Atak świadczący o wyjściu z $\approx_k$
+prowadzi po każdej odpowiedzi poza $\approx_{k-1}$, więc $h$ jest rangą.
+Odwrotnie, strategia o ściśle malejącej randze całkowitej $r\ge1$ wygrywa
+w co najwyżej $r(p,q)$ rundach. Istnienie globalnej rangi ograniczonej
+liniowo jest więc równoważne istnieniu stałej $C$ takiej, że $h\le Cs$ na $W$.
+
+\textbf{Pytanie.} $D(p,q)$ to liczba pełnych rund, które Duplikator
+może zagwarantować przeciw każdej strategii Spoilera. Szukamy jednej
+ustalonej gramatyki i jednego ciągu $z_n=z_0+nv$ w $W$, gdzie $v\ne0$
+i $n=1,2,\ldots$, dla których $D(z_n)$ nie jest $O(n)$.
+W szczególności wystarczyłby przykład z $D(z_n)\ge c n^2$ dla pewnego
+$c>0$ i wszystkich dostatecznie dużych $n$. Poniższy lemat odpowiada na
+pytanie warunkowe o to, gdzie w ustalonej gramatyce szukać takiego
+wzrostu, jeśli czas obrony nie ma globalnej granicy liniowej.
+
+\textbf{Lemat 1.} Załóżmy, że każdy nieterminal ma normę zero
+oraz że słaba bisymilarność jest identycznością. Jeżeli $h/s$ jest
+nieograniczona na $W$, to istnieją $a,b\in\mathbb N^d$,
+$0<\|a-b\|_1\le 2(d+1)$, takie że dla $\mathbf e=(1,\ldots,1)$ i
+$z_n=(a+n\mathbf e,b+n\mathbf e)$ zachodzi
+\[
+       \forall C>0\quad\forall N\ge1\quad\exists n\ge N
+       \qquad D(z_n)> Cn .
+\]
+Rozmiar wynosi dokładnie $1+|a|+|b|+2dn$. Ten sam $n$ określa
+więc liczbę dodanych kopii $\mathbf e$ i próg czasu obrony.
+
+\sect{Dowód}
+\emph{Waga kroków cichych.} W grafie cichych reguł $X\to Y$, po
+pominięciu pętli własnych, nie ma cyklu. Dwa różne typy na cyklu
+byłyby słabo bisymilarne. Każdy z nich może bowiem po cichu przejść do
+drugiego i skopiować jego atak z identycznym wynikiem. Dodajmy do grafu
+wierzchołek $0$ i krawędzie usunięcia $X\to0$. Norma zero zapewnia
+każdemu typowi drogę do $0$. Niech $w(X)$ oznacza długość najdłuższej
+drogi z $X$ do $0$, a $w(p)=\sum_X p_X w(X)$. Mamy
+$1\le w(X)\le d$. Każdy cichy krok zmieniający konfigurację zmniejsza
+jej wagę o co najmniej $1$ i co najwyżej $d$, a jego przesunięcie w normie
+$\ell^1$ wynosi co najwyżej $2$.
+
+\emph{Sprowadzenie do ograniczonej różnicy.}
+Dla każdego $j\ge1$ wybierzmy parę początkową $z=(p_0,q_0)$
+z $h(z)>(j+d+1)s(z)$. Dopóki w bieżącej parze $(p,q)$ zachodzi
+$\|p-q\|_1>2(d+1)$, atakujemy ze strony o większej wadze (przy równości
+z dowolnej). Strona ta jest niepusta, więc ma cichy krok zmieniający
+konfigurację. Oznaczmy atakowaną stronę przez $p$ i jej wynik przez $p'$.
+Gdyby odpowiedź $q\xrightarrow{\tau\,*}q'$ dała $q'=p'$, jej spadek wagi
+wyniósłby
+\[
+                w(q)-w(q')\le w(p)-w(p')\le d .
+\]
+Taka odpowiedź zawierałaby co najwyżej $d$ kroków zmieniających
+konfigurację. Wtedy $\|p-q\|_1\le\|p-p'\|_1+\|q'-q\|_1\le2+2d$.
+Zatem każda odpowiedź zachowuje nierówność stron, a przez założenie
+o identyczności także ich nierównoważność.
+
+Jeśli bieżąca ranga wynosi $H\ge2$, Duplikator może po tym ataku wybrać
+odpowiedź o randze co najmniej $H-1$, ponieważ para należy do
+$\approx_{H-1}$. Śledźmy taką odpowiedź. Łączna waga spada w każdej
+rundzie o co najmniej jeden, więc wykonamy co najwyżej
+$w(p_0)+w(q_0)\le d(s(z)-1)$ rund. Początkowa nadwyżka rangi zapewnia
+$H\ge2$ w każdej z nich. Otrzymujemy zatem nierównoważną parę $(u_j,v_j)$
+spełniającą
+\[
+  0<\|u_j-v_j\|_1\le 2(d+1),\qquad
+  h(u_j,v_j)>j\,s(z),\qquad s(u_j,v_j)\le s(z).
+\]
+Ostatnia nierówność wynika z tego, że w całej rozgrywce użyto tylko
+kroków cichych.
+
+\emph{Przeniesienie na jedną półprostą.}
+Możliwych różnic $u_j-v_j$ jest skończenie wiele. Na nieskończonym
+podciągu różnica jest więc stałym wektorem $\delta\ne0$. Weźmy
+$a_i=\max(\delta_i,0)$ i $b_i=\max(-\delta_i,0)$. Każda wybrana para
+ma postać $(a+c_j,b+c_j)$ dla $c_j=\min(u_j,v_j)$ współrzędnie.
+Połóżmy $t_j=\max_i(c_j)_i$ i dodajmy do obu stron wspólny kontekst
+$t_j\mathbf e-c_j$. Dodanie kontekstu zachowuje każdy aproksymant
+$\approx_k$. W kroku indukcji po $k$ Duplikator kopiuje atak w kontekście,
+a na atak w pierwotnej konfiguracji odpowiada według jej strategii,
+pozostawiając kontekst na miejscu. Nowe strony nadal są
+różne, więc ranga jest skończona i co najmniej tak duża jak przed dodaniem.
+Ponieważ $t_j\le s(z)$ i $|a|+|b|=\|\delta\|_1\le2(d+1)$, dostajemy
+\[
+  s(a+t_j\mathbf e,b+t_j\mathbf e)
+     =1+\|\delta\|_1+2dt_j\le (4d+3)s(z).
+\]
+Iloraz rangi przez rozmiar przekracza zatem $j/(4d+3)$. Każdy skończony
+zbiór parametrów $t$ daje tylko skończenie wiele rang skończonych, więc
+można wybrać ściśle rosnący podciąg parametrów. Na tej półprostej
+$s(z_n)=1+|a|+|b|+2dn$ i $D=h-1$, więc
+$\limsup_{n\to\infty}D(z_n)/n=\infty$, zgodnie z tezą.
+\hfill$\square$
+
+\textbf{Wniosek.} Przy założeniach lematu 1 do wykazania globalnego
+ograniczenia liniowego wystarczy oszacować $h(a+t\mathbf e,b+t\mathbf e)$
+przez $O(1+t)$ na skończenie wielu półprostych. Wystarczy wziąć rozłączne
+nośniki $a,b$ oraz $1\le |a|+|b|\le 2(d+1)$, jak w dowodzie.
+
+\sect{Czy czas obrony może być kwadratowy?}
+Sam brak ograniczenia $O(n)$ nie wyznacza wykładnika wzrostu. Już funkcja
+$n\lceil\log_2(n+1)\rceil$ przekracza każdą stałą wielokrotność $n$,
+a jej iloraz przez $n^2$ dąży do zera. Ponadto kwantyfikatory lematu
+gwarantują przekroczenie $Cn$ dla dowolnie dużych $n$. Oszacowanie
+$D(z_n)/n\to\infty$ na całej półprostej wymagałoby przekroczenia $Cn$
+dla \emph{wszystkich} dostatecznie dużych $n$.
+
+Jeśli dla pewnego $\varepsilon>0$ istnieją pary $z$ dowolnie dużego
+rozmiaru z $D(z)\ge\varepsilon s(z)^2$, to ten sam dowód przenosi
+kwadratowe dolne oszacowanie na jedną półprostą dla nieskończenie wielu
+parametrów. Redukcja zużywa najwyżej $d\,s(z)$ rund, a dodanie kontekstu
+zachowuje czas obrony co najmniej na osiągniętym poziomie. Ponieważ
+wybrany parametr $n$ spełnia $n\le s(z)$, przy $s(z)\ge2d/\varepsilon$
+otrzymujemy $D(z_n)\ge\varepsilon s(z)^2/2\ge\varepsilon n^2/2$.
+Jedna ze skończenie wielu par bazowych powtarza się dla nieograniczonych
+rozmiarów $s(z)$, a skończoność rang wymusza na niej nieograniczone $n$.
+
+W gramatyce z pierwszej sekcji $D(nA,nB)=n+1$. Wybranie tylko punktów
+o indeksach $n^2$ daje $n^2+1$ rund, ale pozycja ma już $2n^2$ tokenów.
+Także przykład z pliku \emph{Nieograniczona liczba zmian strony w słabej
+grze bisymulacyjnej BPP} ma na badanej półprostej
+$(nB,(n-1)B+C)$ czas obrony $O(n)$. W podanej tam strategii parametr
+$m$ maleje po każdej fazie, a każda faza używa najwyżej trzech ataków
+widocznych (słowa $ac$ lub $cac$). W drugim słowie obie litery $c$
+można wykonać na tym samym $C$, a literę $a$ na drugim tokenie $C$
+lub $D$. Pozostałe ataki usuwają po jednym tokenie. W obu konfiguracjach
+łącznie jest początkowo $2n$ tokenów i żadna reguła nie zwiększa ich
+liczby. Usunięcia kosztują więc łącznie najwyżej $2n$ rund, co wraz
+z najwyżej $3n$ atakami widocznymi daje co najwyżej $5n$ rund do wygranej
+Spoilera. W badanej klasie pozostaje wskazać konkretną gramatykę
+z ponadliniową obroną albo udowodnić ograniczenie liniowe dla całej klasy.
+
+\sect{Zakres wyniku bez założenia o identyczności}
+Jeżeli istnieją już świadkowie nieograniczonego ilorazu $h/s$ o ograniczonej
+różnicy $\|u_j-v_j\|_1$, nadal można ich przenieść na jedną półprostą.
+Jak wyżej ustalamy różnicę i piszemy $(u_j,v_j)=(a+c_j,b+c_j)$,
+wybierając podciąg z $h(u_j,v_j)/s(u_j,v_j)\to\infty$.
+Po dalszym przejściu do podciągu każda współrzędna $c_j$ jest stała albo
+dąży do nieskończoności. Zbiór $I$ współrzędnych drugiego rodzaju jest
+niepusty, gdyż ranga każdej wybranej pary jest skończona.
+Pozostawmy współrzędne stałe, a wszystkie z $I$ zastąpmy wspólną
+wartością $t_j=\max_{i\in I}(c_j)_i$. Tak otrzymany kontekst $c'_j$
+spełnia $c_j\le c'_j\le c_\ell$ dla pewnego późniejszego $\ell$.
+Gdyby $a+c'_j\approx b+c'_j$, dodanie $c_\ell-c'_j$ dałoby
+$u_\ell\approx v_\ell$. Zatem nowa para jest nierównoważna, a przez
+zachowanie aproksymantów jej ranga wynosi co najmniej $h(u_j,v_j)$.
+Jej rozmiar wzrósł najwyżej $d$ razy, gdyż $|c'_j|\le d|c_j|$.
+Wszystkie nowe pary leżą na półprostej o kierunku
+$(\mathbf1_I,\mathbf1_I)$.
+
+Luką w dowodzie dla dowolnej bisymilarności pozostaje uzyskanie świadków
+o ograniczonej różnicy. Cichy atak użyty w lemacie 1 może wówczas mieć
+odpowiedź prowadzącą do różnych, lecz bisymilarnych konfiguracji.
+Dla tej ogólności implikacja o ponadliniowym czasie obrony pozostaje tu bez dowodu.
+
+\emph{Próba wydzielenia prostej przez lemat Dicksona.}
+Na $\mathbb N^2$ połóżmy $S(x,y)=1+x+y$ i
+$F(x,y)=S(x,y)+\ind_{\{y=x^2\}}\,y^2$. Na rosnącym współrzędnie ciągu
+$(j,j^2)$ iloraz $F/S$ dąży do nieskończoności.
+Każda prosta przecina parabolę w co najwyżej dwóch punktach, więc
+$F/S$ jest ograniczona na każdej ustalonej prostej. Ponadto dla
+każdego $k$ zbiór $\{F\le k\}$ jest skończony, a zatem semiliniowy.
+Przykład pokazuje, gdzie zawodzi argument oparty na porządku
+współrzędnych i semiliniowości poszczególnych poziomów. Funkcja $F$
+jest przykładem arytmetycznym. Dowód lematu 1 wykorzystuje dodatkowo
+reguły ciche gramatyki i zachowanie aproksymantów po dodaniu kontekstu.
+
+\section{Pomocnicze oszacowanie liniowe}
+Jeżeli dla ustalonej gramatyki bez cichej generacji nie istnieje globalna
+stała $C$ z $h\le Cs$, to pewien nieterminal $X$ spełnia dla każdego
+$t\ge1$ warunki $tX\not\approx(t+1)X$ i $D(tX,(t+1)X)\ge t$.
+W tym oszacowaniu można pominąć założenie o identyczności bisymilarności.
+
+\sect{Dowód}
+\emph{1. Jeśli słaba bisymilarność ma skończenie wiele klas, to $h\le Cs$.}
+Rozważmy graf, którego krawędziami są słabe przejścia, z $\tau^*$ jako
+krawędziami o etykiecie $\tau$. Silna bisymilarność w tym grafie pokrywa się
+ze słabą bisymilarnością wyjściowej gramatyki. Istotnie, słaba bisymulacja
+dopasowuje całą słabą ścieżkę przez składanie odpowiedzi, a każdy silny
+krok jest w szczególności słaby. Z każdej konfiguracji danej klasy można
+więc wykonać każdą krawędź ilorazu do wskazanej klasy docelowej.
+W ilorazie o $m$ klasach Spoiler rozróżnia dowolne dwie różne klasy
+w co najwyżej $B=m^2$ rundach gry na słabych krawędziach.
+Przed stabilizacją z każdego kolejnego aproksymantu ubywa co najmniej
+jedna z $m^2$ par, a bisymulacja w ilorazie podnosi się do bisymulacji
+w grafie. Zatem po stabilizacji pozostaje przekątna.
+
+Oszacujmy koszt jednej takiej rundy w grze na silne ataki. Niech $K\ge0$
+ogranicza przyrost liczby tokenów w jednym kroku widocznym. Każdą ścieżkę
+$x\xrightarrow{\tau\,*}y$ można skrócić, zachowując oba końce, do najwyżej
+$d|x|$ kroków. Każdy początkowy token zmienia tylko typ lub znika.
+Usuwamy cykle z jego drogi w grafie $d$ typów i dodatkowego stanu usunięcia,
+a skrócone drogi wykonujemy kolejno. Wobec tego każdą słabą krawędź
+z $x$ do ustalonego celu można zrealizować przez co najwyżej
+\[
+                       d|x|+1+d(|x|+K)
+\]
+silnych ataków z tej samej strony. Spoiler wykonuje te ataki po kolei.
+Jeśli Duplikator odpowie na wszystkie, jego odpowiedzi składają się
+na legalną odpowiedź na wybraną słabą krawędź. Spoiler może zatem
+kontynuować strategię z ilorazu.
+Po każdym takim bloku obie strony mają najwyżej o $K$ tokenów więcej
+niż na jego początku, bo na każdej wystąpił co najwyżej jeden krok widoczny.
+Dla początkowej pary $(p,q)$ każdy blok zaczyna się więc po stronie
+atakującej od $|x|\le\max(|p|,|q|)+BK$. Pomnożenie kosztu bloku przez
+$B$ daje żądane ograniczenie $Cs(p,q)$, ze stałą zależną tylko od gramatyki.
+
+\emph{2. W nieskończonym ilorazie pewien $X$ ma parami różne klasy $tX$.}
+Słaba bisymilarność BPP jest kongruencją dodawania, ponieważ ruch składnika
+można dopasować w odpowiadającym mu składniku, zachowując kontekst.
+Gdyby dla każdego $X$ istniały $i_X<j_X$ z $i_X X\approx j_X X$,
+to z każdej konfiguracji mającej co najmniej $j_X$ kopii $X$ można by
+usunąć $j_X-i_X$ takich kopii z zachowaniem klasy. Każda klasa miałaby
+przedstawiciela o mniej niż $j_X$ kopiach każdego $X$. Takich przedstawicieli
+jest skończenie wiele. Z kroku 1 i założenia lematu wynika zatem istnienie
+$X$ o żądanej własności.
+
+\emph{3. Duplikator przeżywa $t$ rund z $(tX,(t+1)X)$.}
+Przy $j$ pozostałych rundach utrzymuje parę postaci
+$(u+aX,u+(a+1)X)$ z $a\ge j$. Jeśli Spoiler ruszy token z $u$,
+Duplikator wykonuje tę samą regułę w drugiej kopii $u$. Jeśli ruszy
+token z pozostałych kopii $X$, to dla $j\ge1$ po obu stronach jest
+taki token. Po użyciu tej samej reguły jej prawa strona wchodzi do
+wspólnego $u$, a $a$ maleje o jeden. Każda z tych silnych odpowiedzi
+jest dozwoloną odpowiedzią słabą. Stąd $h(tX,(t+1)X)>t$, bo na mocy
+kroku 2 para jest nierównoważna. To daje $t$ pełnych rund obrony przy $2t+1$ tokenach.
+\hfill$\square$
+
+\end{document}
