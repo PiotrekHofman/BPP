@@ -200,21 +200,22 @@ Jest to przykład mechanizmu aproksymantów, ale zawiera cichą generację:
 $Y\xrightarrow{\tau}YA$ i $Z\xrightarrow{\tau}ZA$. Nie spełnia więc
 założeń rozważanej niżej podklasy.
 
-\section{Brak cichej generacji i stabilizacja na poziomie
+\section{Spadek leksykograficzny w krokach cichych i stabilizacja na poziomie
 \texorpdfstring{$\omega$}{omega}}
 
-Załóżmy, że każda reguła cicha $X\xrightarrow{\tau}\beta$ spełnia
-$|\beta|\le1$. Wówczas każdy ciąg kroków cichych nie zwiększa rozmiaru
-konfiguracji. Niech
+Załóżmy, że istnieje porządek $X_1<\cdots<X_d$ taki, że w każdej regule
+cichej $X\xrightarrow{\tau}\beta$ zachodzi $\beta<_{\rm lex}X$ przy
+porównywaniu liczności od największego typu. Każdy token w $\beta$ ma
+więc typ mniejszy od $X$. Wybierzmy liczbę całkowitą $B\ge2$ większą
+od długości każdej cichej prawej strony. Waga $W(p)=\sum_i p_i B^{i-1}$
+maleje w każdym kroku cichym. Niech
 \[
- K=\max\bigl(\{0\}\cup\{|\beta|-1:
+ K=\max\bigl(\{0\}\cup\{W(\beta)-W(X):
        X\xrightarrow{a}\beta,\ a\ne\tau\}\bigr).
 \]
-Każdy pojedynczy słaby krok z konfiguracji $q$ kończy się konfiguracją
-rozmiaru najwyżej $|q|+K$. Przy ustalonej liczbie zmiennych istnieje tylko
-skończenie wiele konfiguracji o takim ograniczonym rozmiarze. Zatem dla
-ustalonego źródła i etykiety zbiór wyników słabego kroku jest skończony,
-nawet jeśli ścieżek cichych jest nieskończenie wiele przez cykle.
+Każdy pojedynczy słaby krok z $q$ do $q'$ spełnia $|q'|\le W(q')\le W(q)+K$,
+gdyż zawiera co najwyżej jeden krok widoczny. Przy ustalonej liczbie typów
+jest tylko skończenie wiele możliwych konfiguracji wynikowych $q'$.
 
 Niech $F$ będzie standardowym operatorem aproksymacji dla słabej
 bisymulacji. Dla ustalonego ataku zbiór możliwych odpowiedzi jest skończony.
@@ -230,11 +231,10 @@ W szczególności $\approx_\omega$ jest punktem stałym operatora, a więc
 \[
                               \approx_\omega=\approx.
 \]
-Dotyczy to aproksymantów, których runda polega na jednym kroku silnym lub
-słabym; ten argument nie używa cichej generacji w całej klasie BPP, tylko
-lokalnej skończoności odpowiedzi.
+Ten sam argument działa w grach \emph{short--long} i \emph{long--long}.
+W obu wystarcza lokalna skończoność wyników odpowiedzi.
 
-Wobec tego przy braku cichej generacji nie może istnieć para
+Wobec tego przy powyższym porządku na nieterminalach nie może istnieć para
 $z\in\approx_\omega\setminus\approx$. Poprawny wariant hipotezy mówi o
 braku \emph{jednego globalnego skończonego progu}: dla każdego $k$ istnieje
 para nierównoważna, która przeżywa $k$ rund. Każda ustalona para
@@ -261,10 +261,8 @@ uniwersalnej hipotezy.
 
 \section{Próba dowodu hipotezy przy braku cichej generacji}
 
-Przyjmijmy dodatkowo założenie z notatek, że słaba bisymulacja jest
-identycznością. Wtedy dziedzina nierównoważnych par
-$W=\{(p,q):p\ne q\}$ jest semiliniowa i zawiera wiele promieni. Z braku
-cichej generacji wynika, że kanoniczna ranga
+Rozważmy dziedzinę nierównoważnych par $W=\{(p,q):p\not\approx q\}$.
+Z wykazanej wyżej skończoności wyników słabej odpowiedzi wynika, że kanoniczna ranga
 \[
  h(p,q)=\min\{k\ge1:(p,q)\notin\approx_k\}
 \]

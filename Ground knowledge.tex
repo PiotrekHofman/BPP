@@ -123,8 +123,12 @@ W tym projekcie badamy rozstrzygalność słabej bisymulacji dla BPP
 Jeśli dowodzimy rozstrzygalności to uzasadnione jest ograniczenie się do podklas BPP.
 \begin{itemize}
     \item Norma $0$.
-    \item Brak cichej generacji.
-    \item Bisymulacja równa identyczności. (to założenie można pomijać jeśli szukamy przykładów gramatyk BPP dla niektórych hipotez). 
+    \item Istnieje porządek liniowy na nieterminalach taki, że dla każdej
+    reguły $X\xrightarrow{\tau}\alpha$ zachodzi $\alpha<_{\rm lex}X$.
+    Porównujemy liczności od największego typu. Prawa strona może zawierać
+    wiele tokenów, każdy typu mniejszego od $X$.
+    \item Identyczność słabej bisymilarności jest dodatkowym założeniem
+    roboczym. Przy wynikach korzystających z niego zaznaczamy to jawnie.
 \end{itemize}
 
 
@@ -177,10 +181,12 @@ Jeśli dowodzimy rozstrzygalności to uzasadnione jest ograniczenie się do podk
     ma ten sam indeks aproksymacji. Nie należy też zakładać, że przykłady
     dolnych ograniczeń spełniają dodatkowe założenie braku cichej generacji
     ani przenosić ich automatycznie na aproksymanty Parikh.
-    \item \textbf{Brak cichej generacji wymusza stabilizację każdej pary na
-    poziomie $\omega$.} Każda ustalona słaba odpowiedź ma wtedy tylko
-    skończenie wiele wyników: po cichych krokach rozmiar nie rośnie, a
-    pojedynczy widoczny krok zwiększa go najwyżej o stałą zależną od gramatyki.
+    \item \textbf{Spadek leksykograficzny w krokach cichych daje zbieżność
+    aproksymantów na poziomie $\omega$.} Przy numeracji typów od najmniejszego
+    można nadać $X_i$ wagę $B^{i-1}$, gdzie $B\ge2$ przekracza długości
+    prawych stron reguł cichych. Każdy krok cichy zmniejsza sumę wag,
+    a pojedynczy krok widoczny zwiększa ją najwyżej o stałą zależną od gramatyki.
+    Stąd każdy ustalony słaby krok ma skończenie wiele możliwych wyników.
     Operator aproksymacji zachowuje więc przekroje malejących ciągów
     przeliczalnych i $\approx_\omega=\approx$. Nie wynika stąd wspólny
     skończony próg dla wszystkich konfiguracji: w przykładzie z dwiema
