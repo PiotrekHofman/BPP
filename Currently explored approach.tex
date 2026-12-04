@@ -164,7 +164,11 @@ $p\not\approx q$ i $\LongRank(z)>C\,s(z)$. Na tych samych parach próg przekracz
 również $\ShortRank$. \emph{Promień kratowy} to ciąg $z_0+t w$ dla
 $t\in\mathbb N$, z całkowitym początkiem $z_0$ i niezerowym całkowitym kierunkiem $w$.
 Zbiór \emph{wypełnia} stożek, jeśli ma nieskończenie wiele punktów na każdym jego promieniu
-kratowym. Promień o kierunku niewymiernym ma co najwyżej jeden punkt kraty.
+kratowym. Promień o kierunku nieproporcjonalnym do wektora całkowitego ma co najwyżej jeden punkt kraty.
+
+\textbf{Wierzchołek $(0,0)$.} Przy samych założeniach notatki istnienie takiego
+stożka pozostaje nieudowodnione. Lemat~\ref{lem:zero} daje kryterium dla stożka
+z wierzchołkiem w zerze i dwa przypadki, w których wystarcza porządek typów i normalność.
 
 \begin{twierdzenie}[Jeden stożek dwuwymiarowy dla wszystkich progów]\label{tw:stozek}
 Przy założeniu twierdzenia~\ref{tw:prosta} istnieje domknięty wypukły stożek
@@ -193,9 +197,25 @@ Dla każdego całkowitego $m\ge1$ mamy $c+mX\not\approx c+m\beta$ oraz
 Liczba kopii $m$ może być dowolna przy tym samym $c$. \odsylacz{lem:powielenie}
 \end{lemat}
 
+\begin{lemat}[Kryterium dla stożka o wierzchołku w zerze]\label{lem:zero}
+Dla danych z dowodu twierdzenia~\ref{tw:stozek} połóżmy $b=c_0+e$ i rozważmy stożek
+\[
+ K_0=\{\widehat z(n,m)=(nb+mX,nb+m\beta):\ 0\le n\le m\le2n\}.
+\]
+Zbiór $\mathcal E_C$ wypełnia $K_0$ dla pewnego $C>0$ wtedy i tylko wtedy, gdy
+\begin{equation}\label{eq:stozek-zero-warunek}
+   k(b+X)\not\approx k(b+\beta)\qquad\text{dla każdego całkowitego }k\ge1.
+\end{equation}
+Wówczas $\mathcal E_C$ wypełnia ten sam $K_0$ dla każdego $C>0$.
+Warunek~\eqref{eq:stozek-zero-warunek} zachodzi, jeśli wszystkie typy w $c_0$ są
+mniejsze od $X$ (w tym gdy $c_0=0$) lub jeśli $kX$ jest normalna dla każdego $k\ge1$
+(w szczególności gdy $e_X=1$). Wystarcza też prawo skracania wspólnego $c_0$ względem $\approx$.
+\odsylacz{lem:zero}
+\end{lemat}
+
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[rysunek,x=.86cm,y=.37cm]
+\begin{tikzpicture}[rysunek,x=.86cm,y=.30cm]
   \fill[grafit!7] (0,0) -- (10,10) -- (10,20) -- cycle;
   \foreach \a/\b in {1/2,4/8}{
     \fill[morski!26] (\a,\a) -- (\b,\b) -- (\b,{2*\b}) -- (\a,{2*\a}) -- cycle;
@@ -220,8 +240,8 @@ zawiera taki punkt. Skala pasów jest schematyczna.}
 \end{figure}
 
 Usunięcie dowolnego skończonego zbioru punktów zachowuje wypełnianie.
-Skończoność całej różnicy $(K\cap\mathbb N^{2d})\setminus\mathcal E_C$ byłaby
-mocniejszą tezą. Twierdzenie kontroluje wskazane pasy, a pomiędzy nimi mogą być przerwy.
+Skończoność zbioru wyjątków na każdym promieniu, a tym bardziej w całym stożku, byłaby
+mocniejszą tezą. O punktach pomiędzy wskazanymi pasami dowód nie rozstrzyga.
 
 \newpage
 \pdfbookmark[0]{Dowody i rysunki}{dowody}
@@ -556,8 +576,8 @@ konteksty $c_j$ są niemalejące. Niech $e$ będzie wskaźnikiem współrzędnyc
 nieograniczonych, a $c_0$ niech zachowuje wartości ustalone na pozostałych
 współrzędnych i ma zera na nośniku $e$. Dla każdego $n$ istnieje $j$ taki, że
 $c_0+ne\le c_j$. Z lematu~\ref{lem:waga} konfiguracja $c_0+ne+X$ jest więc
-normalna jako podkonfiguracja $c_j+X$. Z twierdzenia~\ref{tw:prosta} w jego
-konstrukcji na tej półprostej iloraz $\LongRank(z(n,1))/n$ jest nieograniczony.
+normalna jako podkonfiguracja $c_j+X$. To właśnie dla tej półprostej w dowodzie
+twierdzenia~\ref{tw:prosta} uzyskaliśmy nieograniczoność $\LongRank(z(n,1))/n$.
 Wybierzmy $N_j\ge1$ tak, by $N_{j+1}>2N_j$ oraz $H_j/N_j\to\infty$ dla
 $H_j=\LongRank(z(N_j,1))$.
 
@@ -585,18 +605,148 @@ promień trafia w przedział $[N_j,2N_j]$. Pasy są rozłączne, co daje niesko�
 wiele różnych punktów z $\mathcal E_C$, także na obu brzegach stożka.
 \end{dowod}
 
-\textit{Wierzchołek w zerze.} Gdy $c_0=0$, otrzymany stożek wychodzi z $(0,0)$.
-Jest taką wersję również przy dodatkowym prawie skracania
-$p+c_0\approx q+c_0\Rightarrow p\approx q$ dla wszystkich $p,q$.
-Wtedy zamiast $c_0+ne$ bierzemy $n(c_0+e)$. Dla $n\ge1$ dodajemy do obu stron
-$(n-1)c_0$, więc ranga nie maleje, a rozmiar pasa nadal jest liniowy w $N_j$.
-Wielokrotne skracanie gwarantuje nierównoważność nowych par. W ogólnej BPP dodanie
-wspólnego kontekstu może skleić strony. Przy jedynych regułach $T\xrightarrow{a}T$
-i $T\xrightarrow{\tau}0$ mamy $T\not\approx0$, lecz $2T\approx T$, bo wszystkie
-dodatnie liczności $T$ mogą dopasowywać ruchy widoczne i ciche przejście do zera.
-Bez dodatkowego argumentu wierzchołek $(c_0,c_0)$ pozostaje częścią tezy.
+\newpage
+\pdfbookmark[1]{Stożek o wierzchołku w zerze}{stozek-zero}
+\begin{dowod}{lem:zero}{Dowód lematu}
+Warunek~\eqref{eq:stozek-zero-warunek} jest równoważny temu, że
+$rb+tX\not\approx rb+t\beta$ dla wszystkich $r,t\ge1$. Istotnie, gdyby
+$rb+tX\approx rb+t\beta$, to dla wszystkich $n\ge r$ i $h\ge1$ mielibyśmy
+$nb+htX\approx nb+ht\beta$. Najpierw dodajemy $(n-r)b$, a potem $h$ razy
+zastępujemy $tX$ przez $t\beta$ przy tym samym $nb$, korzystając z kongruencji
+i przechodniości. Wybór $n=rt$, $h=r$ daje $rt(b+X)\approx rt(b+\beta)$.
+W drugą stronę wystarczy podstawić $r=t=k$.
+
+Dla całkowitego $n\ge1$ para $\widehat z(n,m)$ powstaje z $z(n,m)$ przez dodanie
+$(n-1)c_0$ po obu stronach. Jej ranga nie maleje, a rozmiar rośnie o $2(n-1)|c_0|$.
+W pasie $N_j\le n\le2N_j$ nowe rozmiary nadal są ograniczone liniowo przez $N_j$.
+Jeśli zachodzi~\eqref{eq:stozek-zero-warunek}, to wszystkie te rangi są skończone.
+Dowód twierdzenia~\ref{tw:stozek} daje wypełnianie $K_0$ dla każdego $C>0$.
+Parametry $m,n$ punktu kratowego są całkowite jak poprzednio, bo $b_i=1$ dla każdego $i$ z $e_i=1$.
+
+Jeśli dla pewnych $r,t\ge1$ zachodzi $rb+tX\approx rb+t\beta$, rozważmy
+promień o kierunku $(2t-1,2t)$ w parametrach $(n,m)$. Jest zawarty w $K_0$,
+a jego punkty kratowe mają parametry $(h(2t-1),2ht)$ dla całkowitych $h\ge0$,
+bo $2t-1$ i $2t$ są względnie pierwsze. Dla $h(2t-1)\ge r$ strony są bisymilarne.
+Na tym promieniu tylko skończenie wiele punktów może należeć do $\mathcal E_C$,
+dla dowolnego $C>0$. To dowodzi konieczności warunku.
+
+\emph{Gdy wszystkie typy w $c_0$ są mniejsze od $X$.}
+Z lewej strony $rb+tX$ usuńmy po cichu $(r-1)c_0+(t-1)X$. Zostaje normalna
+konfiguracja $u=c_0+re+X$ z dowodu twierdzenia~\ref{tw:stozek}. Prawa strona
+$rb+t\beta$ jest leksykograficznie mniejsza od $u$, bo po odjęciu $c_0+re$
+zostają po prawej wyłącznie typy mniejsze od $X$. Każda cicha odpowiedź kończy
+się zatem poniżej minimum klasy $u$.
+
+\emph{Gdy każda konfiguracja $kX$ jest normalna.}
+W konstrukcji wagi $W$ z lematu~\ref{lem:waga} wybierzmy dodatkowo $B>|\beta|$.
+Wtedy $W(X)>W(\beta)$. Gdyby dla pewnych $r,t$ zachodziło $rb+tX\approx rb+t\beta$,
+to przez kolejne zastąpienia mielibyśmy $rb+htX\approx rb+ht\beta$ dla każdego $h\ge1$.
+Z lewej strony usuńmy po cichu $rb$, pozostawiając normalne $htX$. Każda odpowiedź
+$q'$ z prawej spełnia $W(\nu(q'))\le W(q')\le W(rb)+htW(\beta)<htW(X)$ dla
+dostatecznie dużego $h$. Wyklucza to $q'\approx htX$. Jeśli $e_X=1$, normalność
+$kX$ wynika z normalności $c_0+ke+X$ przez przejście do podkonfiguracji.
+
+\emph{Przy prawie skracania.}
+Jeżeli $p+c_0\approx q+c_0\Rightarrow p\approx q$ dla wszystkich $p,q$, to z
+ewentualnego $rb+tX\approx rb+t\beta$ po $r-1$ skróceniach wynikłoby
+$c_0+re+tX\approx c_0+re+t\beta$, wbrew lematowi~\ref{lem:powielenie}.
+\end{dowod}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[rysunek,x=1.25cm,y=.48cm]
+  \draw[os] (0,0) -- (7.5,0) node[right] {$n$};
+  \draw[os] (0,0) -- (0,6.8) node[above right] {liczba kopii $c_0$};
+  \draw[->,morski,thick] (0,1) -- (6.8,1) node[right] {$z(n,n)$};
+  \draw[->,rdzawy,thick] (0,0) -- (6.2,6.2) node[right] {$\widehat z(n,n)$};
+  \draw[->,grafit,densely dashed] (4,1.08) -- (4,3.9)
+    node[midway,right] {$+3(c_0,c_0)$};
+  \fill[grafit] (1,1) circle[radius=2.2pt];
+  \node[left] at (0,1) {$1$};
+  \foreach \x in {1,4} \node[below] at (\x,0) {$\x$};
+\end{tikzpicture}
+\caption{Przy $m=n$ para z przesuniętego stożka zawiera jedną wspólną kopię
+$c_0$, a para na promieniu z zera zawiera ich $n$. Przy $n=1$ obie pary się
+pokrywają. Dla $n>1$ dodanie kontekstu zachowuje dolne ograniczenie rangi.}
+\end{figure}
+
+\begin{przyklad}[Dwie kopie kontekstu mogą zrównać strony w BPP]\label{prz:dwie-kopie}
+W gramatyce $A<T$ z regułami
+\[
+  A\xrightarrow{a}A,\qquad A\xrightarrow{\tau}0,\qquad
+  T\xrightarrow{b}T,\qquad T\xrightarrow{\tau}A
+\]
+dla każdego $m\ge1$ zachodzą $T+mA\not\approx T$ oraz $2T+mA\approx2T$.
+W szczególności $T+A\not\approx T$, choć $2(T+A)\approx2T$.
+\end{przyklad}
+\begin{proof}
+Konfiguracja $T+mA$ może wykonać słowo $ab$, a $T$ traci jedyny token zdolny do
+$b$, zanim wykona $a$. Spoiler wygrywa z tej pary w co najwyżej dwóch rundach.
+Dla drugiej pary weźmy podział na cztery klasy wyznaczone przez $0$, dodatnie
+liczności samego $A$, pojedynczy $T$ oraz stany z $T$ o co najmniej dwóch tokenach. Z każdego stanu ostatniej
+klasy każdy z trzech słabych kroków o etykiecie $\tau,a,b$ może skończyć się w każdej
+z czterech klas. W szczególności do wykonania $a$ przy zachowaniu $T$ wystarczy
+użyć obecnego $A$ lub zamienić drugą kopię $T$ na $A$. W klasie samych $A$ etykiety
+$\tau,a$ prowadzą do tej klasy lub do $0$, a $b$ jest niedostępne. Pozostałe klasy
+są jednoelementowe. Równość klas jest więc słabą bisymulacją.
+\end{proof}
+
+Można dodać świeży typ $E$ z regułami $E\xrightarrow{d}0$ i $E\xrightarrow{\tau}0$.
+Wtedy $T+nE+A\not\approx T+nE$ dla każdego $n$ z tego samego powodu (słowo $ab$),
+a dla $b=T+E$ nadal $2(b+A)\approx2b$ przez dodanie wspólnego $2E$.
+
+\textbf{Pozostająca luka.} Przy ponadliniowym wzroście nie wykazaliśmy, że istnieje
+wybór wycisku spełniający~\eqref{eq:stozek-zero-warunek}, ani że inny stożek
+o wierzchołku $(0,0)$ musi być wypełniony. Przykład~\ref{prz:dwie-kopie} pokazuje
+utratę skończoności rangi przy dodawaniu kontekstu. Rozpatrywane w nim rangi skończone są ograniczone.
+Przykład~\ref{prz:warstwa} pokazuje, że poza BPP nawet ponadliniowy wzrost i kongruencje
+na wszystkich poziomach mogą współistnieć z brakiem wypełnionego promienia z zera dla $C=1$.
 
 \newpage
+\pdfbookmark[1]{Co wynika z samych kongruencji}{ograniczenie-kongruencji}
+\begin{przyklad}[Ponadliniowe rangi skupione w jednej warstwie, poza BPP]\label{prz:warstwa}
+Istnieje system przejść na $(\mathbb N^2,+)$, w którym aproksymanty obu gier są
+kongruencjami skończonego indeksu, a pary $((1,n),(1,n+1))$ mają skończoną
+rangę $n^2+2$. Mimo to na każdym promieniu kratowym z $(0,0)$ w przestrzeni par
+co najwyżej jeden punkt ma skończoną rangę większą od swojego rozmiaru.
+\end{przyklad}
+
+\begin{proof}
+Stan $(i,n)$ ma następujące przejścia i nie ma ruchów cichych.
+\[
+ (0,n+1)\xrightarrow{a}(0,n),\qquad
+ (1,n)\xrightarrow{b}(0,n^2),\qquad
+ (i,n)\xrightarrow{c}(0,0)\quad(i\ge2).
+\]
+Każdy stan ma co najwyżej jeden ruch, więc w obu grach Spoiler porównuje dostępne
+słowa. Po $b$ ze stanu $(1,n)$ można wykonać dokładnie $n^2$ kolejnych ruchów $a$
+przed zatrzymaniem. Słowo $ba^{n^2+1}$ odróżnia $(1,n+1)$ od $(1,n)$, a wszystkie
+krótsze słowa są dostępne z obu stron albo z żadnej. Rozmiar tej pary wynosi $2n+4$.
+
+Dla $k\ge1$ stan po $k$ rundach opisuje para
+\[
+ \pi_k(i,n)=\bigl(\min(i,2),\min(n,t_k(i))\bigr),\qquad
+ t_k(0)=k,\quad t_k(1)=\lceil\sqrt{k-1}\rceil,\quad t_k(i)=0\quad(i\ge2).
+\]
+Pierwsza etykieta odróżnia trzy warstwy (stan $(0,0)$ nie ma ruchu).
+W warstwie $i=0$ można policzyć najwyżej $k$ liter $a$, a w warstwie $i=1$
+po $b$ pozostaje $k-1$ rund na porównanie $n^2$ liter $a$. To daje dokładnie
+równość wartości $\pi_k$ jako $k$-ty aproksymant. Ma ona skończony indeks
+i jest kongruencją. Istotnie, dodanie wspólnego $(j,u)$ zachowuje równość
+obciętych pierwszych współrzędnych. Próg dla drugiej współrzędnej może przy tym
+tylko zmaleć, więc po dodaniu $u$ jej obcięte wartości pozostają równe.
+Na poziomie $0$ wszystkie stany są równoważne.
+
+Zapiszmy punkty kratowe promienia z zera jako $h((i,n),(i',n'))$ dla pierwotnego
+kierunku całkowitego i $h\ge0$. Przy $h\ge2$ każda z liczności $hi,hi'$ jest zerem
+lub wynosi co najmniej dwa. Jeśli obie są dodatnie, strony są bisymilarne. Jeśli
+dodatnia jest jedna, rozróżnia je etykieta $c$. Jeśli obie są zerowe, jedyną
+skończoną rangą przy $n\ne n'$ jest $h\min(n,n')+1$, nie większa od rozmiaru
+pary. Wierzchołek też ma strony bisymilarne, więc tylko punkt o $h=1$ może
+przekroczyć próg ze skończoną rangą. Ruch $b$ sprawdza liczność i podnosi ją
+do kwadratu, co wykracza poza reguły BPP.
+\end{proof}
+
 \begin{dowod}{lem:gorna}{Dowód lematu}
 Dla każdego całkowitego $j\ge2$ wybierzmy $m_j$ z $H(m_j)>j^2 S(m_j)$.
 Założenie o $\limsup H(n)/S(n)$ pozwala wybierać je tak, aby $m_{j+1}>j m_j$.
