@@ -1,0 +1,187 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[polish]{babel}
+\usepackage[margin=22mm]{geometry}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\newtheorem{tw}{Twierdzenie}
+\newtheorem{lem}{Lemat}
+\newcommand{\weak}[1]{\mathrel{\overset{#1}{\Longrightarrow}}}
+\DeclareMathOperator{\Long}{long}
+\DeclareMathOperator{\Short}{short}
+\title{Liniowe ograniczenie rang BPP przy cichym kasowaniu}
+\author{}\date{}
+\begin{document}
+\maketitle
+
+Ustalmy skończoną gramatykę BPP. Konfiguracje dodajemy jako multizbiory,
+a $s(p,q)=1+|p|+|q|$. W obu grach Duplikator odpowiada słabym krokiem.
+W grze $\Short$ Spoiler atakuje jednym silnym krokiem, w grze $\Long$
+krokiem słabym. Liczymy rundy do pierwszego ataku bez odpowiedzi włącznie.
+Piszemy $p\approx q$ dla słabej bisymilarności. Słaby krok cichy to $\tau^*$,
+a widoczny $a$ to $\tau^*a\tau^*$.
+
+\begin{tw}\label{tw:kasowanie}
+Jeżeli reguły ciche to dokładnie $X\xrightarrow{\tau}0$ dla wszystkich typów $X$,
+to istnieje stała $C_G$ taka, że dla wszystkich $p\not\approx q$ zachodzi
+\[
+        \Long(p,q)\ \le\ \Short(p,q)\ \le\ C_G\,s(p,q).
+\]
+Dokładniej, $\Long(p,q)\le 2\min(|p|,|q|)+D_G$ dla pewnej stałej $D_G$.
+Reguły widoczne mogą być dowolne, w tym cykliczne i powielające tokeny.
+\end{tw}
+
+Najpierw wykażemy ograniczenie używane przy sprawdzaniu odpowiedzi Duplikatora.
+W tym kroku wystarczą ogólniejsze założenia z notatki o stożku. Każdy typ może
+po cichu zniknąć, a prawe strony reguł cichych zawierają tylko typy mniejsze
+od przepisywanego typu w jednym ustalonym porządku.
+
+\begin{lem}\label{lem:izolacja}
+Dla ustalonej konfiguracji $u$ istnieje $B(u)<\infty$ takie, że
+$\Long(u,v)\le B(u)$ dla każdego $v\not\approx u$.
+\end{lem}
+\begin{proof}
+Każda konfiguracja ma skończony zbiór cichych następników. Istotnie, dla
+typów $X_1<\cdots<X_d$ waga $W(X_i)=b^{i-1}$, gdzie całkowite $b\ge2$ przekracza
+rozmiar każdej prawej strony reguły cichej, ściśle maleje w takim kroku.
+Również każdy słaby krok widoczny ma skończony zbiór wyników. Dlatego przeżycie
+wszystkich skończonych głębokości jest równoważne bisymilarności. Dla dowolnego
+ataku zbiory odpowiedzi dobrych na kolejnych głębokościach są skończone,
+niepuste i zagnieżdżone, więc mają wspólny element. Ponadto $\Long$ zależy
+tylko od klas $\approx$, bo w grafie słabych kroków bisymilarni przedstawiciele
+mają te same klasy następników dla każdej etykiety.
+
+Gdyby ograniczenia nie było, istniałby ciąg $v_j\not\approx u$ z
+$\Long(u,v_j)\to\infty$. Z lematu Dicksona przejdźmy do podciągu niemalejącego
+współrzędnie. Ustalmy $i$. Dla każdego $j>i$ Spoiler może z $v_j$ cicho usunąć
+$v_j-v_i$. Z~$u$ jest skończenie wiele odpowiedzi, więc jedna z nich, $u_i$,
+pozwala z $v_i$ przeżyć dowolnie wiele rund. Zatem $v_i\approx u_i$.
+Gdy $i$ się zmienia, wszystkie $u_i$ nadal należą do jednego skończonego
+zbioru cichych następników $u$. Rangi $\Long(u,v_i)=\Long(u,u_i)$ należą
+więc do skończonego zbioru skończonych wartości, co daje sprzeczność.
+\end{proof}
+
+Od tego miejsca zakładamy, że kroki ciche tylko kasują tokeny. W szczególności
+ciche następniki konfiguracji są dokładnie jej podkonfiguracjami.
+Możemy pomijać tokeny bisymilarne z $0$ i zamieniać token na dowolny bisymilarny
+token. Słaba bisymilarność zachowuje dodawanie wspólnej konfiguracji przez
+niezależność ruchów składników. W grze $\Long$ możemy więc pracować na klasach.
+
+Ustalmy typ $X\not\approx0$. Mówiąc o liczbie tokenów klasy $X$, liczymy tokeny
+$Y$ spełniające $Y\approx X$. Jeżeli $v\approx X$, w $v$ jest co najmniej
+jeden token tej klasy. Istotnie, nie wszystkie tokeny $v$ mogą być bisymilarne
+z $0$. Każdy pozostały token $Y$ można wyizolować cichym krokiem z $v$,
+a jedynymi odpowiedziami z $X$ są $0$ i $X$. Zatem
+konfiguracja bez tokenu klasy $X$ nie może cicho dojść do klasy $X$.
+Ponadto pojedynczy $Y$ z $Y\not\approx0$ i $Y\not\approx X$ nie jest bisymilarny z żadnym $jX$.
+W drugim przypadku, gdy $j>0$, wystarczy wyizolować $X$ z $jX$.
+
+\begin{lem}\label{lem:akcja}
+Jeśli $X\not\approx 2X$, istnieje słaby krok widoczny $X\weak{a}u$, po którym
+$u$ nie zawiera tokenu klasy $X$, a z $X$ nie ma słabego kroku $a$ do klasy $X+u$.
+\end{lem}
+\begin{proof}
+Przypuśćmy przeciwnie, że dla każdego takiego wyniku $u$ dostępna jest też
+klasa $X+u$. W grafie słabych kroków na klasach weźmy relację złożoną
+z identyczności oraz wszystkich par klas $c+iX,\ c+jX$ dla $i,j\ge1$.
+Wykażemy, że jest bisymulacją. Możemy rozegrać atak z podanego przedstawiciela.
+Jeśli atak jest cichy albo akcja widoczna zachodzi w $c$, kopiujemy ruch
+składnika $c$ i zostawiamy po drugiej stronie zero kopii $X$ lub co najmniej
+jedną, zgodnie z tym, czy po stronie ataku została jakakolwiek kopia.
+
+Jeśli akcję wykonuje jeden z $i$ tokenów $X$, wynik ma postać $c'+rX+u$,
+gdzie $c'\le c$, $r$ liczy inne zachowane kopie i $X\weak{a}u$. Gdy $r=0$,
+druga strona dochodzi do tego samego wyniku. Gdy $r>0$ i w $u$ jest token
+klasy $X$, druga strona może pozostawić $c'+u$. Wyniki są w badanej relacji
+po zaliczeniu tego tokenu do obu dodatnich liczności $X$. W pozostałym
+przypadku używamy założonej odpowiedzi do klasy $X+u$, pozostawiając wspólne
+$c'+u$ i dodatnie liczności $r$ oraz $1$. Jest to bisymulacja zawierająca
+parę klas $X,2X$, wbrew założeniu.
+\end{proof}
+
+\begin{proof}[Dowód twierdzenia~\ref{tw:kasowanie}]
+Najpierw porównajmy $mX$ i $nX$ dla $m>n$, $X\not\approx0$ i $X\not\approx2X$.
+Ustalmy $a,u$ z lematu~\ref{lem:akcja}. Gdy $n=0$, wystarcza $B(0)$,
+gdyż $mX$ może cicho pozostawić $X$. Gdy $n>0$, Spoiler gra
+\[
+                    mX\weak{a}(m-1)X+u .
+\]
+Każda odpowiedź z $nX$ ma postać $rX+v$, gdzie $r\le n-1$ i $X\weak{a}v$.
+Jeśli ta konfiguracja nie może cicho dojść do klasy $u$, Spoiler kasuje
+$(m-1)X$ po lewej i wygrywa w co najwyżej $B(u)$ dalszych rundach.
+
+W przeciwnym razie w odpowiedzi jest podkonfiguracja $t\approx u$. Nie zawiera
+ona tokenu klasy $X$, bo po jego wyizolowaniu $u$ musiałaby cicho dojść do klasy
+$X$. Zatem $t$ leży w $v$. Gdyby w $v$ był też token $Y\approx X$, z $X$
+można by słabym krokiem $a$ dojść do $t+Y\approx u+X$, wbrew lematowi
+~\ref{lem:akcja}. W odpowiedzi jest więc najwyżej $n-1$ tokenów klasy $X$.
+Spoiler kasuje teraz $u$ po lewej. Jeżeli po prawej pozostał token
+$Y$ z $Y\not\approx0$ i $Y\not\approx X$, wyizoluje go w kolejnej rundzie. Każda odpowiedź z
+$(m-1)X$ ma postać $jX\not\approx Y$, więc wystarczy $B(Y)$ dalszych rund.
+W pozostałym przypadku po prawej jest klasa $iX$ dla $i\le n-1<m-1$.
+Wracamy do tego samego porównania z mniejszym indeksem.
+Każde powtórzenie kosztuje dwie rundy. Końcowa liczba rund jest ograniczona
+stałą zależną od $u$ i skończonego zbioru typów. Otrzymujemy
+$\Long(mX,nX)\le 2n+D_X$ dla pewnej stałej $D_X$.
+
+Dla ogólnej pary $p\not\approx q$ zastąpmy tokeny przedstawicielami ich klas
+i usuńmy tokeny bisymilarne z $0$. Dla każdego $X\approx2X$ zastąpmy też
+dodatnią liczbę jego kopii jedną, co zachowuje klasę przez kongruencję.
+W pewnej współrzędnej $X$ zredukowane konfiguracje wciąż się różnią.
+Spoiler z większej liczności $m$ izoluje $mX$. Jeśli przeciwnik pozostawił
+token innej klasy, można go wyizolować i użyć lematu~\ref{lem:izolacja}
+jak wyżej. W przeciwnym razie pozostaje $iX$ z $i<m$. Dla $X\not\approx2X$
+obowiązuje właśnie wyprowadzone oszacowanie, a dla $X\approx2X$ mamy
+$m=1$, $i=0$. Ponieważ $i<m$, a obie strony przed redukcją miały co najmniej
+$i$ tokenów, mamy $i\le\min(|p|,|q|)$. Wzięcie maksimum stałych po skończenie
+wielu typach daje oszacowanie dla $\Long$.
+
+Niech $k=\Long(p,q)$ i niech $D$ będzie maksimum z zera i przyrostów liczby
+tokenów w regułach widocznych. Spoiler może rozwinąć każdy słaby atak
+w ciąg silnych ataków z tej samej strony. Jeśli Duplikator odpowie na cały
+ciąg, odpowiedzi składają się na legalną odpowiedź na słaby atak.
+W rozgrywce odpowiadającej co najwyżej $k$ takim rundom po obu stronach
+występuje łącznie co najwyżej $2k$ kroków widocznych. Każdy krok cichy
+usuwa token, więc jest ich najwyżej $|p|+|q|+2Dk$. Sam Spoiler wykonuje
+najwyżej $k$ ataków widocznych. Dostajemy
+$\Short(p,q)\le |p|+|q|+(2D+1)k$, co kończy dowód.
+\end{proof}
+
+\section*{Co zmienia cicha zamiana typu}
+W pełnej klasie z notatki reguła $X\xrightarrow{\tau}hA$ dla $A<X$ jest
+dopuszczalna. Z jednego $X$ można wtedy po cichu wyizolować $A$, choć $A$
+może mieć inną klasę. W dowodzie lematu~\ref{lem:akcja} również kopie $X$,
+które nie wykonały akcji widocznej, mogą wtedy wnieść tokeny do wyniku.
+To pozostawia lukę w przeniesieniu twierdzenia~\ref{tw:kasowanie} na tę klasę.
+
+Dla dowolnego \emph{ustalonego} progu $C>0$ da się podać gramatykę
+wypełniającą stożek. Wybierzmy liczbę całkowitą $h>\max\{1,4C\}$
+i dwa typy $A<X$ z regułami
+\[
+ X\xrightarrow{\tau}hA,\qquad X\xrightarrow{a}(h-1)A,\qquad
+ A\xrightarrow{\tau}0,\qquad A\xrightarrow{a}0 .
+\]
+Dla $H(p)=h p_X+p_A$ wartości $H$ osiągalne słabym krokiem cichym to
+$0,\ldots,H(p)$, a słabym krokiem $a$ to $0,\ldots,H(p)-1$ przy $H(p)>0$.
+Istotnie, można zamienić wszystkie $X$ na $hA$ i skasować dowolną liczbę $A$.
+Każdy silny krok $a$ zmniejsza $H$ dokładnie o jeden. Przez indukcję po $k$
+Duplikator przeżywa $k$ rund $\Long$ dla $H(p),H(q)\ge k$. W kroku indukcyjnym
+wynik poniżej $k-1$ dopasowuje dokładnie co do wartości $H$, a w pozostałych
+przypadkach może zachować co najmniej $k-1$. Równe wartości $H$ są bisymilarne z opisu
+przedziałów. Przy nierównych wartościach Spoiler powtarza silne $a$ po stronie
+większej. Stąd dla obu gier ranga wynosi dokładnie $\min(H(p),H(q))+1$.
+Na stożku
+\[
+ z(n,m)=\bigl((n+m)X,nX\bigr),\qquad n\ge0,\quad 1\le m\le1+2n
+\]
+jej iloraz przez rozmiar wynosi w punktach kratowych
+$(hn+1)/(2n+m+1)\ge(hn+1)/(4n+2)$. Dla dostatecznie dużego $n$ przekracza
+$C$ w całym przekroju. Jednocześnie w tej gramatyce ranga każdej pary
+nierównoważnej jest co najwyżej $1+h\min(|p|,|q|)$. Zmiana progu w konstrukcji
+może wymagać zmiany gramatyki. Istnienie jednej gramatyki dla wszystkich
+progów pozostaje tutaj nierozstrzygnięte.
+\end{document}
