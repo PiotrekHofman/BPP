@@ -1,0 +1,228 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern,amsmath,amsfonts,microtype}
+\usepackage[margin=23mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\newcommand{\step}[1]{\xrightarrow{#1}}
+\newcommand{\weak}[1]{\mathrel{\overset{#1}{\Longrightarrow}}}
+\newcommand{\rank}{\operatorname{rk}}
+\title{Przenoszenie strategii Spoilera wzdłuż rosnącego ciągu par BPP}
+\author{}\date{}
+\begin{document}
+\maketitle
+
+W grze \emph{short--long} Spoiler wykonuje krok silny, a Duplikator odpowiada
+skończoną ścieżką $\tau^*a\tau^*$ dla etykiety widocznej $a$ lub ścieżką
+$\tau^*$ dla ataku cichego. Ranga liczy rundy do pierwszego ataku bez
+odpowiedzi włącznie, przy optymalnej grze obu stron. Powyższy opis dotyczy
+konfiguracji skończonych. W kompaktyfikacji liczność $\omega$ typu z regułą
+cichego kasowania może w słabym kroku cichym pozostać równa $\omega$ albo spaść
+do dowolnego $j\in\mathbb N$, w tym do zera. Są to między innymi granice
+krawędzi $mA\weak\tau jA$ dla $m\ge j$. Pozostałe składniki można
+zachować. Wszystkie typy w poniższych gramatykach mają regułę cichego kasowania.
+
+\section*{1. Strategie na indeksach parzystych i nieparzystych}
+
+\paragraph{Ta sama strona i ta sama etykieta pierwszego ataku.}
+Weźmy typy $A,B$ z regułami
+\[
+ A\step x0,\quad B\step x0,\quad A\step a0,\quad B\step b0,
+ \qquad A\step\tau0,\quad B\step\tau0 .
+\]
+Dla $n\ge0$ niech $t=3n+2$, $p_n=tA+tB$ oraz
+\[
+ q_n=
+ \begin{cases}
+ (t-1)A+(t+1)B & \text{dla parzystego } n,\\
+ (t+1)A+(t-1)B & \text{dla nieparzystego } n .
+ \end{cases}
+\]
+Przy zwiększeniu $n$ każda liczność po każdej stronie rośnie o co
+najmniej jeden. Rozważmy dwie strategie. Obie atakują wyłącznie z lewej.
+Strategia $\sigma_E$ zaczyna od $B\step x0$, potem gra $A\step a0$, dopóki
+ma $A$. Strategia $\sigma_O$ zaczyna od $A\step x0$, potem gra $B\step b0$,
+dopóki ma $B$. Po wyczerpaniu wskazanych ataków można wybrać dowolny legalny
+ruch. Wszystkie opisane poniżej wygrane są niezależne od tego wyboru.
+
+Dla parzystego $n$ po pierwszym ataku $\sigma_E$ lewa strona nadal ma $t$
+kopii $A$. Po prawej było ich $t-1$ i żadna reguła nie tworzy nowych.
+Stąd najpóźniej przy $t$-tym lewym ataku $a$ Duplikator przegrywa.
+Dla nieparzystego $n$ na ten sam pierwszy $B\step x0$ odpowiada z prawego
+$A\step x0$. Obie strony wynoszą teraz $tA+(t-1)B$, więc Duplikator
+wygrywa przez kopiowanie dowolnej dalszej gry. Symetrycznie $\sigma_O$
+wygrywa dla każdego nieparzystego $n$, natomiast dla każdego parzystego
+$n$ odpowiedź z prawego $B\step x0$ wyrównuje strony do $(t-1)A+tB$.
+Ranga początkowej pary wynosi dokładnie $t$ w grze short--long. Górne
+ograniczenie daje $t$ lewych ataków $a$ w przypadku parzystym i $t$
+lewych ataków $b$ w nieparzystym. Przez pierwszych $t-1$ rund Duplikator
+może kopiować każdy silny ruch na takim samym typie. Początkowo każdego
+typu jest po obu stronach co najmniej $t-1$, a jedna runda zużywa po
+każdej stronie najwyżej jeden token.
+
+\paragraph{Rozłączne zbiory wygrywających pierwszych ruchów.}
+Wystarczy typ $X$ z regułami $X\step a0$ i $X\step\tau0$.
+Dla $n\ge0$ i $m=2n+1$ weźmy parę $((m+1)X,mX)$ przy parzystym $n$ i
+$(mX,(m+1)X)$ przy nieparzystym $n$. Zapisując same liczby tokenów, otrzymujemy
+\[
+ (2,1),\quad(3,4),\quad(6,5),\quad(7,8),\quad(10,9),\quad(11,12),\ldots
+\]
+Obie strony ściśle rosną z $n$. W kompaktyfikacji oba podciągi mają tę samą
+parę graniczną $(\omega X,\omega X)$.
+Jedynym wygrywającym pierwszym silnym ruchem jest $a$ z większej strony.
+Powtarzanie go wygrywa w co najwyżej $m+1$ rundach. Przez $m$ rund można
+kopiować ruchy, więc jest to strategia optymalna. Na $a$ z mniejszej
+strony Duplikator z większej wykonuje $a$ i kasuje jeszcze jeden $X$,
+wyrównując liczności. Na ciche usunięcie z większej strony wystarczy pusta
+odpowiedź, a na usunięcie z mniejszej strony wystarczy cicho usunąć dwa
+tokeny z większej. Każdy identyczny wybór strony i reguły na całym ciągu
+oddaje zatem grę Duplikatorowi na co najmniej jednym z dwóch podciągów.
+
+W zwykłej grze Spoiler widzi obie konfiguracje. W pierwszej gramatyce
+może na początku sprawdzić, którego typu prawa strona ma mniej, a w drugiej
+może wybrać większą stronę. Tak określona jedna strategia wygrywa dla
+obu parzystości. W obu konstrukcjach zmienia się różnica stron przy przejściu
+od $n$ do $n+1$. Na półprostej $(p+ne,q+ne)$ odpowiedź bisymilarna na
+ustaloną silną regułę przy indeksie $n$ przenosi się, przez dodanie wspólnego
+kontekstu, na wszystkie późniejsze indeksy. Wyłączność pierwszego ruchu
+nie może tam zmieniać się naprzemiennie w ten sposób.
+
+\section*{2. Jedna strategia na całej półprostej}
+
+Weźmy typy $A,B$ z regułami
+\[
+ A\step a0,\qquad A\step\tau B,\qquad A\step\tau 0,\qquad
+ B\step b0,\qquad B\step\tau 0 .
+\]
+Rozważmy rosnący ciąg $z_n=(nA+B,nA)$ dla $n\ge0$. Niech $z_\omega$ oznacza
+parę $(\omega A+B,\omega A)$ w systemie po dodaniu granic. Ustalmy jedną
+strategię pozycyjną $\sigma$ na całej rodzinie. Z lewej strony Spoiler wybiera
+$B\step b0$, gdy jest tam $B$, a w przeciwnym razie $A\step a0$.
+
+\paragraph{Wygrana na wszystkich parach skończonych.}
+Spoiler zaczyna od $b$, po czym po lewej pozostaje $nA$. Dla $n=0$
+pierwszy atak od razu wygrywa. Dla $n\ge1$ każda prawa odpowiedź na $b$
+musi wytworzyć $B$ kosztem co najmniej jednego $A$. Po prawej pozostaje
+najwyżej $n-1$ kopii $A$, a żaden typ nie wytwarza nowych $A$. Lewa
+strona może więc wykonać $n$ kolejnych ataków $a$, z których prawa strona
+może dopasować najwyżej $n-1$. Strategia $\sigma$ wygrywa z każdego $z_n$
+w co najwyżej $n+1$ rundach.
+
+\paragraph{Dokładna ranga w grze short--long.}
+Jeżeli każda strona ma co najmniej $k$ kopii $A$, Duplikator przeżywa
+$k$ rund niezależnie od liczby kopii $B$. Dla $k=0$ teza jest natychmiastowa.
+Przy $k\ge1$ każdy silny atak zużywa najwyżej jeden $A$. Na etykietę $a$
+Duplikator odpowiada przez $A\step a0$, na $b$ przez $A\step\tau B\step b0$,
+a na $\tau$ może pozostać na miejscu. Po obu stronach zostaje co najmniej
+$k-1$ kopii $A$ i stosujemy indukcję. Podstawiając $k=n$, otrzymujemy
+$\rank(z_n)=n+1$. Strategia $\sigma$ jest optymalna dla każdego $n$.
+
+\paragraph{Bisymulacja w kompaktyfikacji.}
+Oznaczmy strony $z_\omega$ przez $L=\omega A+B$, $R=\omega A$.
+Zachodzi wzajemna cicha osiągalność
+\[
+ L\weak\tau R,\qquad R\weak\tau L .
+\]
+W pierwszym kierunku kasujemy jeden $B$. W drugim wykonujemy $A\step\tau B$
+z zachowaniem liczności $\omega$ typu $A$. Na każdy atak z jednej strony
+Duplikator może po drugiej najpierw cicho osiągnąć stan atakującego, a potem
+skopiować atak do dokładnie tego samego celu. Jest to legalna słaba odpowiedź
+również wtedy, gdy atak schodzi z $\omega$ do dowolnej dopuszczalnej wartości
+skończonej. Po tej rundzie wystarcza kopiowanie ruchów z identycznych stanów.
+To dowodzi wygranej Duplikatora przeciw każdej strategii Spoilera.
+
+W szczególności na pierwszy atak $\sigma$, w którym Spoiler kasuje lewy $B$
+etykietą $b$ i pozostawia $\omega A$, Duplikator odpowiada przez
+$A\step\tau B\step b0$ z zachowaniem $\omega A$. Po jednej rundzie obie
+strony są identyczne. Cały argument używa jednej strategii $\sigma$, zdefiniowanej
+bez odwołania do $n$.
+
+\section*{3. Kopiowanie planu z ustalonej pozycji skończonej}
+
+Poza regułami kasowania gramatyka ma dokładnie następujące reguły.
+\[
+\begin{array}{lll}
+ A\step a0,\\
+ P\step aP,& P\step aR,&P\step bP,\\
+ Q\step aR,& Q\step bQ,\\
+ R\step aR.
+\end{array}
+\]
+Niech $z_n=(nA+P,nA+Q)$ dla $n\ge0$. Strategia $\sigma_m$ gra z lewego $P$
+pętlę $a$ przez pierwszych $m+1$ rund, po czym gra pętlę $b$ w każdej
+dalszej rundzie. Te zalecenia określają atak po każdej historii zgodnej
+z wcześniejszymi zaleceniami, także po przeniesieniu na inną parę $z_n$.
+
+\paragraph{Wygrana na $z_m$.}
+Każda prawa odpowiedź na $a$, która zachowuje $Q$, zużywa co najmniej
+jeden $A$. Gdy $Q$ zniknie, żadna reguła go nie odtwarza i prawa strona
+traci możliwość wykonania $b$. Zatem po $m+1$ dopasowanych atakach $a$
+pierwsze $b$ jest bez odpowiedzi. Koszt strategii wynosi co najwyżej $m+2$.
+
+\paragraph{Dolne ograniczenie i optymalność.}
+Dla $k\ge1$ i $i,j\ge k-1$ Duplikator przeżywa $k$ rund z każdej pary
+$(iA+P,jA+Q)$ oraz $(iA+R,jA+R)$. Dla $k=1$ wynika to z równości
+dostępnych etykiet po obu stronach każdej pary. Dla $k\ge2$ na ruch
+tokenu $A$ odpowiadamy takim samym ruchem tokenu $A$. Pętle $b$
+na $P,Q$, przejścia z $P,Q$ do $R$ i pętle na dwóch $R$ dopasowujemy
+odpowiadającymi sobie regułami. Na dodatkową pętlę $P\step aP$
+zużywamy jeden prawy $A$. W każdym z tych przypadków pozostają po obu
+stronach co najmniej $k-2$ kopie $A$ i stosujemy indukcję. Jeżeli atak
+kasuje $P$, $Q$ lub $R$, kasujemy też odpowiedni token po drugiej
+stronie. Pozostałe $iA,jA$ pozwalają kopiować każdy silny ruch przez
+co najmniej $\min(i,j)\ge k-1$ rund. To kończy indukcję.
+Podstawiając $k=m+1$ i łącząc wynik z górnym ograniczeniem, dostajemy
+\[
+  \rank(z_m)=m+2.
+\]
+W szczególności $P\step aP$ jest optymalnym pierwszym ruchem na każdym $z_m$.
+
+\paragraph{Wygrana Duplikatora po przeniesieniu.}
+Dla każdego $n>m$ Duplikator odpowiada na pierwsze $m+1$ ataków $\sigma_m$
+regułą $A\step a0$. Zachowuje $Q$, więc na każde następne $b$ odpowiada
+pętlą $Q\step bQ$. Gra trwa bez końca. Na każdej ustalonej liczbie
+początkowych rund słowa ataków $\sigma_m$ stabilizują się wraz ze wzrostem
+$m$ do samych $a$. Przeciw strategii grającej zawsze $P\step aP$ Duplikator
+wygrywa już z dowolnej skończonej pary $z_n$. W pierwszej odpowiedzi gra
+$Q\step aR$, a następnie stale $R\step aR$.
+
+Jedna strategia adaptacyjna Spoilera działa na wszystkich skończonych $z_n$.
+Wybiera $P\step aP$, dopóki prawa strona zachowuje $Q$, a zaraz po jego
+utracie wybiera $P\step bP$. Każda odpowiedź zachowująca $Q$ zmniejsza
+liczbę prawych $A$, co daje wygraną w co najwyżej $n+2$ rundach.
+
+\paragraph{Zakres tego przykładu.}
+Indeks $m$ jest częścią definicji $\sigma_m$. Porażka po przekopiowaniu
+tej strategii na $z_{m+1}$ dotyczy jednego ustalonego $m$.
+W przykładzie z sekcji 2 ta sama $\sigma$ wygrywa jednocześnie na całym ciągu.
+
+\section*{4. Korekta wcześniejszej próby}
+
+Wystarczą dwa typy $X,B$ z regułami
+\[
+ X\step aX,\quad X\step\tau 0,\qquad
+ B\step b0,\quad B\step\tau 0 .
+\]
+Dla $n\ge1$ połóżmy $p_n=nX+(n+1)B$, $q_n=X+nB$.
+W parze granicznej $(\omega X+\omega B,X+\omega B)$ rozważano atak
+kasujący prawy $X$. W przyjętej kompaktyfikacji Duplikator może w cichej
+odpowiedzi sprowadzić liczność lewych $X$ do zera i zachować $\omega B$.
+Obie strony są wtedy identyczne. Wcześniejszy argument na rzecz wygranej
+Spoilera w dwóch rundach błędnie wykluczał tę odpowiedź.
+
+Na każdej skończonej parze ten sam pierwszy atak natychmiast oddaje grę
+Duplikatorowi. Prawa strona po skasowaniu $X$ to $nB$. Z lewej Duplikator
+kasuje wszystkie $n$ kopii $X$ i jedną kopię $B$, otrzymując identyczne $nB$.
+
+Tymczasem $\rank(p_n,q_n)=n+1$. Spoiler gra $n+1$ razy $b$ z lewej.
+Dla dolnego ograniczenia Duplikator utrzymuje następujący warunek przy
+$k$ rundach pozostałych do obrony. Liczby $B$ są równe lub obie wynoszą
+co najmniej $k$, a liczby $X$ są obie dodatnie lub obie zerowe. Na ruch
+tokenu $B$ odpowiada takim samym ruchem, a na pętlę $a$ odpowiada pętlą.
+Przy cichym usunięciu ostatniego $X$ po stronie ataku kasuje wszystkie
+swoje $X$ w jednej słabej odpowiedzi. Przy usunięciu $X$ pozostawiającym
+dodatnią liczność wystarcza pusta odpowiedź. Warunek zachodzi początkowo
+dla $k=n$ i po każdej odpowiedzi dla $k-1$.
+\end{document}
