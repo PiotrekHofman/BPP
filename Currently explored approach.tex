@@ -1,0 +1,975 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[polish]{babel}
+\usepackage[margin=18mm,top=16mm,bottom=16mm]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,babel}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=5pt]{caption}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\definecolor{morski}{HTML}{17665F}
+\definecolor{rdzawy}{HTML}{9B4224}
+\definecolor{grafit}{HTML}{344352}
+\tikzset{
+  rysunek/.style={font=\small, text=grafit, draw=grafit,
+    >={Stealth[length=2mm]}, line cap=round, line join=round},
+  zachowane/.style={draw=morski, fill=morski!8, rounded corners=2pt,
+    minimum width=20mm, minimum height=7mm},
+  zmieniane/.style={draw=rdzawy, rounded corners=2pt,
+    minimum width=12mm, minimum height=7mm},
+  os/.style={->, draw=grafit, thin},
+  pomocnicza/.style={draw=grafit!55, densely dashed, thin}
+}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Ponadliniowy wzrost rang w stożku}}
+\newtheoremstyle{wyniki}{8pt}{3pt}{\normalfont}{}{\bfseries}{}{\newline}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{\enspace---\enspace #3}}
+\theoremstyle{wyniki}
+\newtheorem{lemat}{Lemat}
+\newtheorem{twierdzenie}{Twierdzenie}
+\newtheorem{przyklad}{Przykład}
+\DeclareMathOperator{\ShortRank}{short}
+\DeclareMathOperator{\LongRank}{long}
+\newcommand{\odsylacz}[2][Dowód]{\unskip\enspace
+  \mbox{\hyperref[dow:#2]{\textcolor{morski}{\small #1, s.~\pageref*{dow:#2}}}}}
+\newenvironment{dowod}[2]
+  {\par\phantomsection\label{dow:#1}%
+   \begin{proof}[\textbf{#2~\ref{#1}}\enspace\textnormal{(\nameref*{#1})}]}
+  {\end{proof}}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+
+\pdfbookmark[0]{Udowodnione wyniki}{wyniki}
+\begin{center}
+  \Large\bfseries Ponadliniowy wzrost rang w stożku\\[3pt]
+  \normalfont\large Udowodnione wyniki
+\end{center}
+
+\textbf{Założenia i oznaczenia.}
+Ustalmy skończoną gramatykę BPP. Każdy typ może po cichu zniknąć (norma zero).
+Istnieje porządek $X_1<\cdots<X_d$, $d\ge1$, w którym każda reguła
+$X\xrightarrow{\tau}\alpha$ spełnia $\alpha<_{\rm lex}X$.
+Liczności porównujemy od największego typu. Równoważnie, każdy token w $\alpha$
+ma typ mniejszy od $X$. Dozwolona jest np. reguła $X\xrightarrow{\tau}2Y$ dla $Y<X$.
+Piszemy $p\approx q$ dla słabej bisymilarności, $z=(p,q)$ i $s(z)=1+|p|+|q|$.
+Jedna klasa $\approx$ może zawierać różne konfiguracje.
+Poziomy $\ShortRank(z)$ i $\LongRank(z)$ to najmniejsze liczby rund do wymuszenia wygranej
+Spoilera odpowiednio w grach \emph{short--long} i \emph{long--long}.
+Duplikator odpowiada słabo w obu grach. Spoiler w pierwszej atakuje jednym
+krokiem, w drugiej słabym krokiem. Poziom wynosi $\infty$, gdy brak skończonego progu wygranej.
+
+Dla $C>0$ oznaczmy przez $\mathcal E_C$ zbiór par $z=(p,q)$, dla których
+$p\not\approx q$ i $\LongRank(z)>C\,s(z)$. Na tych samych parach próg przekracza
+również $\ShortRank$. \emph{Promień kratowy} to ciąg $z_0+t w$ dla
+$t\in\mathbb N$, z całkowitym początkiem $z_0$ i niezerowym całkowitym kierunkiem $w$.
+Zbiór \emph{wypełnia} stożek, jeśli ma nieskończenie wiele punktów na każdym jego promieniu
+kratowym. Promień o kierunku nieproporcjonalnym do wektora całkowitego ma co najwyżej jeden punkt kraty.
+
+\begin{twierdzenie}[Wypełnianie i gęstość w stożku]\label{tw:stozek}
+Załóżmy, że na parach $p\not\approx q$ choć jeden z ilorazów
+$\ShortRank(z)/s(z)$ i $\LongRank(z)/s(z)$ jest nieograniczony.
+Istnieją $c_0\in\mathbb N^d$, $0\ne e\in\{0,1\}^d$, token $X$ i konfiguracja $\beta$
+złożona z typów mniejszych od $X$, takie, że dla każdych $L,C>0$ zbiór
+$\mathcal E_C$ wypełnia dwuwymiarowy stożek przesunięty
+\[
+  K_L=\{z(n,m): n,m\in\mathbb R,\ n\ge0,\ 1\le m\le1+Ln\},\qquad
+  z(n,m)=(c_0+ne+mX,\ c_0+ne+m\beta).
+\]
+Wszystkie punkty kratowe $K_L$ mają nierównoważne strony. W obcięciu $n\le T$
+górna względna gęstość $\mathcal E_C$ wśród tych punktów wynosi $1$.
+
+Dokładniej, istnieją całkowite $1\le N_j\le T_j<N_{j+1}$ z $T_j/N_j\to\infty$.
+Dla każdych ustalonych $L,C>0$ i wszystkich dostatecznie dużych $j$
+\emph{każdy} punkt kratowy $K_L$ o $N_j\le n\le T_j$ należy do $\mathcal E_C$.
+Te same pasy dają górną gęstość $1$ także na każdym promieniu kratowym w $K_L$.
+\odsylacz{tw:stozek}
+\end{twierdzenie}
+
+Brzeg $m=1$ jest półprostą $(c_0+X+ne,c_0+\beta+ne)$ o wspólnym kierunku $e$.
+Stożek o wierzchołku $(c_0,c_0)$ dany przez $0\le n\le m\le2n$ także jest
+wypełniany, bo każdy jego punkt kratowy poza wierzchołkiem należy do $K_2$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[rysunek,x=.86cm,y=.30cm]
+  \fill[grafit!7] (0,0) -- (10,0) -- (10,20) -- cycle;
+  \foreach \a/\b in {1/2,4/8}{
+    \fill[morski!26] (\a,0) -- (\b,0) -- (\b,{2*\b}) -- (\a,{2*\a}) -- cycle;
+    \draw[morski] (\a,0) -- (\a,{2*\a}) (\b,0) -- (\b,{2*\b});
+  }
+  \draw[os] (0,0) -- (11.4,0) node[right] {$n$};
+  \draw[os] (0,0) -- (0,21) node[above] {$m-1$};
+  \node[above right] at (9.8,0) {$m=1$};
+  \draw[->,grafit] (0,0) -- (10,20) node[right] {$m=1+2n$};
+  \draw[->,rdzawy,thick] (0,0) -- (10,15) node[right] {$m=1+3n/2$};
+  \foreach \x in {2,4,6,8}
+    \fill[rdzawy] (\x,{1.5*\x}) circle[radius=2.3pt];
+  \foreach \x/\etykieta in {1/{N_j},2/{T_j},4/{N_{j+1}},8/{T_{j+1}}}{
+    \draw[grafit] (\x,0) -- (\x,-.25);
+    \node[below] at (\x,0) {$\etykieta$};
+  }
+\end{tikzpicture}
+\caption{Stożek $K_2$ w parametrach $(n,m-1)$. Na każdym zielonym pasie dolne ograniczenie
+rangi z jego lewego brzegu obowiązuje aż do prawego brzegu. Na zaznaczonym promieniu
+punkt kratowy występuje dla każdego parzystego $n$, więc każdy dostatecznie szeroki pas
+zawiera taki punkt. Skala pasów jest schematyczna.}
+\end{figure}
+
+Odległości między dobrymi pasami pozostają nieoszacowane. Dolna względna gęstość w BPP pozostaje otwarta.
+
+\newpage
+\pdfbookmark[1]{Lematy}{lematy}
+\begin{lemat}[Waga i postać normalna]\label{lem:waga}
+Niech $\nu(p)$ będzie najmniejszym leksykograficznie przedstawicielem klasy $p$.
+Istnieje addytywna waga całkowita $W$ z $W(X)\ge1$ dla każdego typu, taka że
+$W(\alpha)<W(X)$ dla każdej reguły cichej i $W(\nu(p))\le W(p)$ dla każdego $p$.
+Każda podkonfiguracja $u\le\nu(p)$ jest normalna, czyli $\nu(u)=u$.
+\odsylacz{lem:waga}
+\end{lemat}
+
+\begin{lemat}[Porównanie gier i transfer po odjęciu bisymilarnych składników]\label{lem:kontekst}
+Dla $P(z)=W(p)+W(q)$ z lematu~\ref{lem:waga} istnieje stała gramatyki $A\ge1$ taka, że
+$\LongRank(z)\le \ShortRank(z)\le P(z)+A\,\LongRank(z)<\infty$ dla $p\not\approx q$.
+Na parach bisymilarnych obie rangi wynoszą $\infty$. Zawsze $\LongRank(p,q)=\LongRank(\nu(p),\nu(q))$.
+Jeśli $u\le p$, $v\le q$ i $u\approx v$, strategię Spoilera przenosimy na $z'=(p-u,q-v)$ bez dodatkowych rund.
+Dla obu rang $R$ mamy $R(z')\le R(z)$, a $s(z')=s(z)-|u|-|v|$. \odsylacz{lem:kontekst}
+\end{lemat}
+
+\begin{lemat}[Redukcja do wycisku]\label{lem:wycisk}
+Niech $M=\max_X W(X)$. Dla każdej pary $z=(p,q)$ o $p\not\approx q$
+istnieje para $w=(c+X,c+\beta)$ o nierównoważnych, normalnych stronach, gdzie $X$
+jest jednym tokenem, a $\beta$ zawiera co najwyżej $M+1$ tokenów typów
+mniejszych od $X$. Zachodzą $s(w)\le1+P(z)$ i $\LongRank(w)\ge \LongRank(z)-P(z)$,
+przy czym $P(z)\le M(s(z)-1)$. Dla pierwotnej gry daje to
+$\ShortRank(w)\ge \bigl(\ShortRank(z)-(A+1)P(z)\bigr)/A$. Używamy lematów \ref{lem:waga} i \ref{lem:kontekst}.
+\odsylacz{lem:wycisk}
+\end{lemat}
+
+\begin{lemat}[Powielenie różnicy w wycisku]\label{lem:powielenie}
+Niech $c+X$ będzie normalna i niech $\beta$ zawiera tylko typy mniejsze od $X$.
+Dla każdego całkowitego $m\ge1$ mamy $c+mX\not\approx c+m\beta$ oraz
+\[
+   \LongRank(c+mX,c+m\beta)\ \ge\ \LongRank(c+X,c+\beta).
+\]
+Liczba kopii $m$ może być dowolna przy tym samym $c$. \odsylacz{lem:powielenie}
+\end{lemat}
+
+\begin{lemat}[Kryterium dla stożka o wierzchołku w zerze]\label{lem:zero}
+Dla danych z dowodu twierdzenia~\ref{tw:stozek} połóżmy $b=c_0+e$ i rozważmy stożek
+\[
+ K_0=\{\widehat z(n,m)=(nb+mX,nb+m\beta):\ 0\le n\le m\le2n\}.
+\]
+Zbiór $\mathcal E_C$ wypełnia $K_0$ dla pewnego $C>0$ wtedy i tylko wtedy, gdy
+\begin{equation}\label{eq:stozek-zero-warunek}
+   k(b+X)\not\approx k(b+\beta)\qquad\text{dla każdego całkowitego }k\ge1.
+\end{equation}
+Wówczas $\mathcal E_C$ wypełnia ten sam $K_0$ dla każdego $C>0$.
+Warunek~\eqref{eq:stozek-zero-warunek} zachodzi, jeśli wszystkie typy w $c_0$ są
+mniejsze od $X$ (w tym gdy $c_0=0$) lub jeśli $kX$ jest normalna dla każdego $k\ge1$
+(w szczególności gdy $e_X=1$). Wystarcza też prawo skracania wspólnego $c_0$ względem $\approx$.
+\odsylacz{lem:zero}
+\end{lemat}
+
+Istnienie wypełnionego stożka z wierzchołkiem w zerze przy samych założeniach
+twierdzenia~\ref{tw:stozek} pozostaje otwarte.
+
+\textbf{Gęstość na półprostej.}
+W dwóch kolejnych lematach $H(n)$ jest funkcją niemalejącą o skończonych
+wartościach nieujemnych, a $S(n)=s_0+bn$ dla $n\ge1$, gdzie $s_0,b>0$.
+Na brzegu $\ell(n)=z(n,1)$ stożka z twierdzenia~\ref{tw:stozek} bierzemy $S(n)=s(\ell(n))$
+i $H(n)=R(\ell(n))$ dla $R\in\{\ShortRank,\LongRank\}$ (lemat~\ref{lem:kontekst}).
+Obie rangi jednocześnie przekraczają próg dokładnie wtedy, gdy przekracza go $\LongRank$.
+Gęstości $\overline d(A)$ i $\underline d(A)$ to odpowiednio $\limsup$
+i $\liminf$ udziału $|A\cap\{1,\ldots,N\}|/N$ przy $N\to\infty$.
+
+\begin{lemat}[Górna gęstość jeden]\label{lem:gorna}
+Jeżeli $\limsup_{n\to\infty}H(n)/S(n)=\infty$, to dla każdego $C>0$ zbiór
+$E_C=\{n\ge1:H(n)>C\,S(n)\}$ ma górną gęstość $1$. Istnieje też jeden
+zbiór $A$ o $\overline d(A)=1$, na którym $H(n)/S(n)\to\infty$. \odsylacz{lem:gorna}
+\end{lemat}
+
+\begin{lemat}[Gęstość dolna a granica na całej półprostej]\label{lem:dolna}
+Dla $L=\liminf_{n\to\infty}H(n)/S(n)$ i każdego $C>0$ mamy
+$\underline d(E_C)\le\min\{1,L/C\}$.
+W szczególności $\underline d(E_C)=1$ dla każdego $C>0$ wtedy i tylko wtedy, gdy
+$H(n)/S(n)\to\infty$ na całej półprostej. Do tej granicy wystarcza już
+$H(n)/S(n)\to\infty$ wzdłuż jednego zbioru $B$ o $\underline d(B)>0$.
+\odsylacz{lem:dolna}
+\end{lemat}
+
+\begin{przyklad}[Kongruencje i dolna gęstość zero]\label{prz:przerwy}
+Istnieje rosnąca $F$ z $\limsup F(n)/n=\infty$ i $\underline d(\{n:F(n)>2n\})=0$.
+W systemie przejść na $(\mathbb N^2,+)$ spoza klasy BPP wszystkie skończone aproksymanty obu gier
+są kongruencjami skończonego indeksu, a para $((n,0),(n+1,0))$ ma w obu grach
+rangę $F(n)$ dla każdego $n\ge1$. \odsylacz[Funkcja]{prz:przerwy}\odsylacz[Gra]{prz:kongruencje}
+\end{przyklad}
+
+\begin{lemat}[Pierwsza runda na półprostej BPP]\label{lem:pierwsza-runda}
+W każdej gramatyce BPP dla $R\in\{\ShortRank,\LongRank\}$ warunek
+$R(p+nv,q+nv)=1$ ma tę samą wartość logiczną dla wszystkich $n\ge1$. \odsylacz{lem:pierwsza-runda}
+\end{lemat}
+
+\textbf{Otwarte dla BPP.} Czy $\ShortRank/s$ bywa nieograniczony na parach nierównoważnych?
+Jeśli tak, czy istnieje półprosta $\ell(n)=(a+nv,b+nv)$ z $0\ne v\in\{0,1\}^d$
+o nierównoważnych stronach dla wszystkich $n\ge0$, na której dla każdego $C>0$
+zbiór $\{n\ge1:\ell(n)\in\mathcal E_C\}$ ma dolną gęstość $1$?
+
+\newpage
+\pdfbookmark[0]{Dowody i rysunki}{dowody}
+\begin{center}
+  \Large\bfseries Dowody i rysunki
+\end{center}
+
+\begin{dowod}{lem:waga}{Dowód lematu}
+Porządek leksykograficzny na $\mathbb N^d$ jest dobrym porządkiem, więc każda
+klasa ma minimum $\nu(p)$. Słaba bisymilarność zachowuje dodawanie wspólnego
+kontekstu. Ruch w kontekście Duplikator kopiuje, a na ruch w jednym z dwóch
+bisymilarnych składników odpowiada w drugim. Jeśli $u\ne\nu(u)$, to dla
+każdego $c$ mamy $u+c\approx\nu(u)+c<_{\rm lex}u+c$. Zatem zbiór
+konfiguracji nienormalnych jest domknięty w górę współrzędnie. W szczególności
+każda podkonfiguracja konfiguracji normalnej jest normalna.
+
+Z lematu Dicksona zbiór ten ma skończenie wiele elementów minimalnych $b_i$.
+Rozważmy podstawienia $b_i\mapsto\nu(b_i)$ w dowolnym wspólnym kontekście.
+Każda konfiguracja nienormalna zawiera któreś $b_i$. Każde podstawienie
+zachowuje klasę i zmniejsza konfigurację leksykograficznie, więc kolejne
+podstawienia z $p$ kończą się w $\nu(p)$.
+
+Wybierzmy liczbę całkowitą $B\ge2$ większą od liczby tokenów na każdej
+prawej stronie podstawienia i każdej prawej stronie reguły cichej. Połóżmy
+\[
+        W(X_i)=B^{i-1},\qquad W(p)=\sum_{i=1}^{d} p_i B^{i-1}.
+\]
+W obu rodzinach reguł największy typ o zmienionej liczności traci co najmniej
+jeden token. Jego waga przewyższa łączną wagę wszystkich mniejszych tokenów
+prawej strony. Wspólny kontekst dodaje tę samą wagę po obu stronach.
+Stąd każdy krok cichy i każde podstawienie zmniejszają wagę co najmniej o $1$.
+W szczególności $W(\nu(p))\le W(p)$. Wybór $B$ korzysta tylko z istnienia
+skończonej bazy $b_i$ dla ustalonej gramatyki.
+\end{dowod}
+
+\begin{dowod}{lem:kontekst}{Dowód lematu}
+Słaby krok o etykiecie $\tau$ to $\tau^*$, a o etykiecie widocznej $a$
+to $\tau^*a\tau^*$. Niech $D$ będzie maksimum z $0$ oraz przyrostów
+$W(\gamma)-W(X)$ dla widocznych reguł $X\xrightarrow{a}\gamma$.
+Słaby krok z $q$ może prowadzić tylko do konfiguracji o wadze co najwyżej
+$W(q)+D$, a takich konfiguracji jest skończenie wiele. Jeżeli Duplikator
+przeżywa każdą skończoną liczbę rund \emph{short--long}, to na każdy atak
+ma odpowiedź, po której też może przeżyć dowolnie wiele rund. Zbiory wyników
+odpowiedzi wystarczających na kolejne głębokości są bowiem skończone,
+niepuste i zagnieżdżone. Takie pary tworzą słabą bisymulację. Stąd $\ShortRank<\infty$
+na parach nierównoważnych. Każdy silny atak jest też słaby, więc $\LongRank\le \ShortRank$.
+
+W grafie, którego krawędziami są słabe kroki, relacja $\approx$ jest silną
+bisymulacją. Dowolny słaby krok można bowiem dopasować, składając odpowiedzi
+na jego kolejne silne kroki. Z każdego przedstawiciela klasy dostępne są
+zatem dokładnie te same etykiety i klasy wyników słabych kroków. Przez
+indukcję po liczbie rund wynik gry \emph{long--long} zależy tylko od klas
+obu stron. Daje to $\LongRank(p,q)=\LongRank(\nu(p),\nu(q))$. Z pary bisymilarnej
+Duplikator może grać dowolnie długo w obu grach.
+
+Niech $k=\LongRank(z)<\infty$. W grze \emph{short--long} Spoiler rozwija każdy atak
+strategii wygrywającej w $k$ rundach \emph{long--long} na kolejne silne
+ataki z tej samej strony. Jeśli Duplikator odpowie na wszystkie, jego odpowiedzi
+składają się na jedną legalną odpowiedź na wybrany słaby atak. Strategia
+zmniejszająca $\LongRank$ nigdy nie potrzebuje pustego ataku $\tau$, bo pusta
+odpowiedź pozostawia tę samą parę.
+
+W całej takiej grze, łącznie po obu stronach, następuje co najwyżej $2k$
+kroków widocznych. Każdy z nich dokłada do sumy wag co najwyżej $D$, a każdy
+krok cichy zabiera co najmniej $1$. Z nieujemności sumy wag wynika, że
+kroków cichych jest najwyżej $P(z)+2Dk$. Sam Spoiler wykonuje co najwyżej
+$k$ ataków widocznych. Licząc także ostatni atak bez odpowiedzi, dostajemy
+$\ShortRank(z)\le P(z)+(1+2D)k$. Można więc przyjąć $A=1+2D$.
+
+\emph{Transfer strategii Spoilera.} Niech $\sigma$ wygrywa z $(x,y)$ w co najwyżej $k$
+rundach i niech $u\le x$, $v\le y$ współrzędnie, $u\approx v$. Grając z $(x-u,y-v)$,
+symulujemy grę według $\sigma$. Gdy rzeczywista pozycja to $(p,q)$, pozycja symulowana
+ma postać $(p+c,q+d)$, gdzie $c\approx d$. Początkowo $(c,d)=(u,v)$.
+
+Jeśli $\sigma$ atakuje z $p+c$, śledzimy pochodzenie tokenów. Atak rozkłada się na
+ścieżki $p\leadsto p'$ i $c\leadsto c'$. Z $c\approx d$ dostajemy ścieżkę $d\leadsto d'$
+o tym samym ciągu etykiet widocznych co ścieżka z $c$, z $c'\approx d'$.
+Wynika to z dopasowania kolejnych kroków przez słabą bisymulację. Gdy ścieżka z $c$
+jest pusta, wybieramy $d'=d$ i pustą odpowiedź.
+
+Jeśli ścieżka z $p$ jest pusta, całą rundę rozgrywamy w symulacji i przechodzimy
+do kontekstów $(c',d')$. W przeciwnym razie atakujemy z $p$ zgodnie z tą ścieżką.
+W grze \emph{short--long} jest to jeden krok, a w \emph{long--long} krok słaby.
+Gdy jedyna akcja widoczna całego ataku zaszła w $c$, atak z $p$ jest cichy.
+Każdą rzeczywistą odpowiedź $q\leadsto q'$ łączymy w symulacji z wybraną ścieżką $d\leadsto d'$.
+Składniki są niezależne, a łączna odpowiedź ma tę samą etykietę co cały atak.
+Otrzymujemy zatem pozycję $(p'+c',q'+d')$ z $c'\approx d'$. Ataki z prawej
+obsługujemy symetrycznie.
+
+Każda odpowiedź w mniejszej grze daje odpowiedź w symulacji, a atak w samym kontekście
+zawsze można dopasować. Skoro $\sigma$ wymusza brak odpowiedzi w co najwyżej $k$ rundach,
+mniejsza gra kończy się wygraną Spoilera w co najwyżej tylu rundach. Rozmiar maleje
+o $|u|+|v|$. Na rysunku~\ref{rys:odjecie} znika cała pierwsza runda.
+\end{dowod}
+
+\newpage
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[rysunek]
+  \node[zachowane] (duza) at (0,0) {$(A+T,S)$};
+  \node[zachowane] (mala) at (6.3,0) {$(A,0)$};
+  \node (koniec) at (11,0) {wygrana};
+  \draw[->] (duza) -- node[above=3pt,align=center]
+    {atak $T\xrightarrow{b}0$\\odpowiedź $S\xrightarrow{\tau}T\xrightarrow{b}0$} (mala);
+  \draw[->,rdzawy,thick] (mala) -- node[above] {$a$ bez odpowiedzi} (koniec);
+  \node[below,text=morski] at (mala.south) {start po odjęciu $(T,S)$};
+\end{tikzpicture}
+\caption{Niech jedynymi regułami będą $A\xrightarrow{a}0$, $T\xrightarrow{a}0$, $T\xrightarrow{b}0$,
+$A\xrightarrow{\tau}0$, $T\xrightarrow{\tau}0$ i $S\xrightarrow{\tau}T$. Mamy $S\approx T$.
+Jedyny krok z $S$ dopasowuje pusty ruch z $T$, a każdy krok z $T$ można powtórzyć po $S\xrightarrow{\tau}T$.
+Z obu stron pary $(A+T,S)$ dostępne są słabo etykiety $a,b$, więc Duplikator przeżywa
+pierwszą rundę obu gier. Po ataku $b$ z lewej jedyna odpowiedź kończy się w $0$.
+Po odjęciu $(T,S)$ obie rangi maleją z $2$ do $1$.}
+\label{rys:odjecie}
+\end{figure}
+
+\textit{Wariant dla $k$ rund.} Dla $u\le x$, $v\le y$ i obu rang $R$ warunek
+$R(x,y)\le k<R(u,v)$ daje $R(x-u,y-v)\le k$. Po $j<k$ rundach symulacji z dowodu
+lematu~\ref{lem:kontekst} wystarcza obrona przez $k-j$ rund z $(c,d)$. Na niepustą
+część ataku w kontekście odpowiadamy według tej obrony, a przy pustej zachowujemy $c,d$.
+W obu przypadkach pozostaje obrona na $k-j-1$ rund. Przy $R(u,v)=k$ odjęcie
+$(u,v)$ od samej pary $(u,v)$ zostawiłoby $(0,0)$, skąd Spoiler nigdy nie wygrywa.
+
+\textit{Dlaczego zmieniamy przedstawicieli w grze long--long.}
+Weźmy tylko reguły $X\xrightarrow{\tau}2Y$, $Y\xrightarrow{\tau}0$,
+$Y\xrightarrow{a}0$, w porządku $Y<X$. Mamy $X\approx2Y$. Atak z $2Y$
+można skopiować po cichym przejściu $X$ do $2Y$, a to przejście można
+dopasować pozostaniem w $2Y$. Zachodzi jednak $\ShortRank(2Y,0)=1$ i $\ShortRank(X,0)=2$,
+bo widoczny atak z $X$ wymaga wcześniejszego rozwinięcia. Dla $\LongRank$ obie
+wartości wynoszą $1$. Definicje obu gier podają
+\href{https://arxiv.org/abs/1208.2751}{Hofman i Totzke, definicja 3.1}.
+
+\begin{dowod}{lem:wycisk}{Dowód lematu}
+Pracujemy w grze \emph{long--long} na klasach $\approx$. Przed każdą rundą
+wybieramy normalnych przedstawicieli $p,q$. Operacja ta zachowuje $\LongRank$
+(lemat~\ref{lem:kontekst}) i nie zwiększa $P$ (lemat~\ref{lem:waga}).
+Ponieważ $p\not\approx q$, istnieje największy typ $X$, którego liczności
+się różnią. Po ewentualnej zamianie stron zapiszmy
+\[
+             p=c+X+\alpha,\qquad q=c+\beta,
+\]
+gdzie $c$ zawiera wszystkie tokeny typów większych od $X$ oraz wspólne
+kopie $X$. W $\alpha$ są tylko typy $\le X$, a w $\beta$ tylko typy $<X$.
+Rozważmy dwa ataki. Norma zero pozwala po cichu usunąć wskazany składnik,
+zachowując wszystkie pozostałe tokeny.
+
+\emph{Jeśli $\alpha\ne0$,} Spoiler usuwa całą $\alpha$ jednym słabym atakiem
+$p\xrightarrow{\tau^*}p'=c+X$. Konfiguracja $p'$ jest normalna jako
+podkonfiguracja $p$. Każda odpowiedź z $q$ kończy się w
+$q'\le_{\rm lex}q<_{\rm lex}c+X$. W klasie $p'$ nie ma przedstawiciela
+mniejszego od $p'$, więc $q'\not\approx p'$.
+
+\emph{Jeśli $\alpha=0$ i $|\beta|\ge M+2$,} zapiszmy $\beta=\beta_0+Y$
+dla dowolnego tokenu $Y$ z $\beta$. Spoiler po cichu usuwa $Y$.
+Wynik $q'=c+\beta_0$ jest normalny jako podkonfiguracja $q$.
+Ponieważ $W(\beta_0)\ge|\beta_0|\ge M+1>W(X)$, mamy $W(q')>W(c+X)=W(p)$.
+Każda odpowiedź z $p$ prowadzi do $p'$ o $W(p')\le W(p)$. Gdyby
+$p'\approx q'$, mielibyśmy $q'=\nu(p')$ i $W(q')\le W(p')$, sprzeczność.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[rysunek]
+  \draw[grafit!22] (0,-2.9) -- (0,.4);
+  \begin{scope}[xshift=-3.6cm]
+    \node at (0,.25) {\textbf{Atak na $p$}, gdy $\alpha\ne0$};
+    \node[left] at (-1.6,-.5) {$p$};
+    \node[left] at (-1.6,-1.7) {$p'$};
+    \foreach \y in {-.5,-1.7}
+      \node[zachowane] at (-.5,\y) {$c+X$};
+    \node[zmieniane] (alfa) at (1.3,-.5) {$\alpha$};
+    \node[zmieniane] (alfaPo) at (1.3,-1.7) {$0$};
+    \draw[->,rdzawy] (alfa) -- node[right] {$\tau^*$} (alfaPo);
+    \node at (0,-2.65) {$q'\le_{\rm lex}q<_{\rm lex}p'$};
+  \end{scope}
+  \begin{scope}[xshift=3.6cm]
+    \node at (0,.25) {\textbf{Atak na $q$}, gdy $\alpha=0$, $|\beta|\ge M+2$};
+    \node[left] at (-1.6,-.5) {$q$};
+    \node[left] at (-1.6,-1.7) {$q'$};
+    \foreach \y in {-.5,-1.7}
+      \node[zachowane] at (-.5,\y) {$c+\beta_0$};
+    \node[zmieniane] (token) at (1.3,-.5) {$Y$};
+    \node[zmieniane] (wynik) at (1.3,-1.7) {$0$};
+    \draw[->,rdzawy] (token) -- node[right] {$\tau^*$} (wynik);
+    \node at (0,-2.65) {$W(p')\le W(p)<W(q')$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Oba ataki kończą się w postaci normalnej. Po lewej każda odpowiedź
+jest leksykograficznie mniejsza od celu ataku, po prawej ma zbyt małą wagę
+na przedstawiciela jego klasy. Każda strzałka może obejmować wiele kroków cichych.}
+\end{figure}
+
+Niech $G$ będzie bieżącym poziomem $\LongRank$. Jeśli $G\ge2$, Duplikator może
+przetrwać $G-1$ rund, więc po wybranym ataku ma odpowiedź pozostawiającą
+poziom co najmniej $G-1$. Przy $G=1$ może odpowiedzieć pustym ciągiem cichym.
+W obu przypadkach każda odpowiedź prowadzi do pary nierównoważnej.
+Po takiej odpowiedzi znów bierzemy postacie normalne. Sam atak zawiera
+co najmniej jeden krok cichy, a odpowiedź i normalizacja nie zwiększają wagi.
+Każda runda obniża więc całkowitą wagę o co najmniej $1$.
+
+Po co najwyżej $P(z)$ rundach otrzymujemy $\alpha=0$ i $|\beta|\le M+1$.
+Stąd $\LongRank(w)\ge \LongRank(z)-P(z)$. Ponieważ $W(X)\ge1$ dla każdego typu, zachodzi
+$s(w)\le1+P(w)\le1+P(z)$. Oszacowanie $P(z)\le M(s(z)-1)$ wynika
+z definicji $M$. Podstawienie $\ShortRank(w)\ge \LongRank(w)$ i $\LongRank(z)\ge(\ShortRank(z)-P(z))/A$
+z lematu~\ref{lem:kontekst} daje dolną granicę dla $\ShortRank(w)$.
+\end{dowod}
+
+\textit{Terminologia.} Wycisk $(c+X,c+\beta)$ w lemacie~\ref{lem:wycisk}
+ma skończony poziom rozróżnienia. Wycisk z
+\href{https://doi.org/10.1007/s00224-013-9505-9}{definicji 34 Czerwińskiego,
+Hofmana i Lasoty} służy do zastąpienia tokenu z zachowaniem klasy bisymilarności.
+
+\newpage
+\begin{dowod}{lem:powielenie}{Dowód lematu}
+Piszmy $p\equiv_k q$, jeśli Duplikator przeżywa $k$ rund \emph{long--long}.
+Każda $\equiv_k$ jest relacją równoważności. Dla $k=0$ to relacja pełna.
+Jeśli $\equiv_k$ jest równoważnością, to $p\equiv_{k+1}q$ oznacza, że dla każdej
+etykiety z $p$ i $q$ osiągamy słabym krokiem te same zbiory klas $\equiv_k$.
+Ich równość daje w szczególności przechodniość. Z lematu~\ref{lem:kontekst} relacja
+$\equiv_k$ zachowuje też dodanie wspólnego kontekstu.
+
+Jeśli $c+X\equiv_k c+\beta$, rozważmy ciąg $c+(m-r)X+r\beta$ dla $r=0,\ldots,m$.
+Każde dwa kolejne wyrazy są w relacji $\equiv_k$, bo do obu stron wyjściowej pary
+dodajemy $(m-r-1)X+r\beta$ dla $0\le r<m$. Przechodniość daje
+$c+mX\equiv_k c+m\beta$. Tak można zastąpić wszystkie $m$ kopii na tym samym poziomie $k$.
+
+Aby wykazać skończoność rangi, usuńmy po cichu $m-1$ kopii $X$ z lewej strony.
+Norma zero pozwala dojść do normalnej konfiguracji $c+X$.
+Każda cicha odpowiedź z prawej kończy się w $q'\le_{\rm lex}c+m\beta<_{\rm lex}c+X$,
+bo wszystkie typy w $\beta$ są mniejsze od $X$. Taki $q'$ nie należy do klasy
+$c+X$, której $c+X$ jest minimum. Stąd $c+mX\not\approx c+m\beta$.
+Lemat~\ref{lem:kontekst} daje skończoność obu rang. Biorąc
+$k=\LongRank(c+X,c+\beta)-1$ w pierwszej części dowodu, dostajemy żądaną nierówność.
+\end{dowod}
+
+\pdfbookmark[1]{Dowód twierdzenia o stożku}{dowod-stozek}
+\begin{dowod}{tw:stozek}{Dowód twierdzenia}
+\emph{Wybór jednej różnicy stron.}
+Niech $M=\max_X W(X)$. Z lematu~\ref{lem:kontekst} oraz $P(z)\le M s(z)$ mamy
+dla każdej pary nierównoważnej
+\begin{equation}\label{eq:porownanie-ilorazow}
+  \frac{\LongRank(z)}{s(z)}
+  \le \frac{\ShortRank(z)}{s(z)}
+  \le M + A\,\frac{\LongRank(z)}{s(z)} .
+\end{equation}
+Istnieje więc ciąg par $z_j$ o skończonych rangach, dla którego
+$\LongRank(z_j)/s(z_j)\to\infty$. Z lematu~\ref{lem:wycisk} dostajemy wyciski
+$w_j=(c_j+X_j,c_j+\beta_j)$ o normalnych stronach. Ponieważ
+$\LongRank(w_j)\ge\LongRank(z_j)-P(z_j)$ oraz $s(w_j)\le M s(z_j)$,
+także $\LongRank(w_j)/s(w_j)\to\infty$. Dodawanie wspólnego kontekstu zachowuje
+różnicę stron. W parach wyjściowych różnice mogły być wszystkie inne, lecz
+$|\beta_j|\le M+1$, więc na nieskończonym podciągu możemy ustalić $(X_j,\beta_j)=(X,\beta)$.
+
+\emph{Wybór kontekstu.}
+Z lematu Dicksona wybierzmy podciąg, na którym konteksty $c_j$ są niemalejące
+współrzędnie. Pomijając skończony początek, ustalmy wartości wszystkich ograniczonych
+współrzędnych. Co najmniej jedna współrzędna jest nieograniczona, bo dla stałego
+$w_j$ iloraz rang przez rozmiar byłby stały i skończony. Niech $e$ będzie wskaźnikiem
+nieograniczonych współrzędnych, a $c_0$ niech zachowuje ustalone wartości i ma zera
+na nośniku $e$. Dla każdego całkowitego $n\ge0$ istnieje $j$ taki, że $r(n)=c_0+ne\le c_j$.
+Stąd $r(n)+X$ jest normalna jako podkonfiguracja $c_j+X$ (lemat~\ref{lem:waga}).
+Lemat~\ref{lem:powielenie} daje skończoność obu rang dla wszystkich całkowitych $n\ge0$, $m\ge1$.
+
+Dla $n_j=\|c_j\|_\infty$ mamy z kolei $c_j\le r(n_j)$.
+Dodanie $r(n_j)-c_j$ do obu stron $w_j$ daje $z(n_j,1)$, więc z lematu~\ref{lem:kontekst}
+jej ranga $\LongRank$ nie maleje. Ponieważ $|r(n_j)|\le d n_j\le d|c_j|$, zachodzi
+$s(z(n_j,1))\le d\,s(w_j)$. W konsekwencji
+$\LongRank(z(n_j,1))/s(z(n_j,1))\to\infty$.
+Mamy $n_j\to\infty$ i $s(z(n,1))=s(z(0,1))+2n|e|$ z $|e|>0$.
+Wybierzmy podciąg $N_j\ge1$ z $H_j/N_j\to\infty$, gdzie
+$H_j=\LongRank(z(N_j,1))$. Dla $T_j=\lfloor\sqrt{N_jH_j}\rfloor$ mamy
+$T_j/N_j\to\infty$ oraz $H_j/T_j\to\infty$. Na podciągu możemy przyjąć
+$2N_j\le T_j<N_{j+1}$.
+
+\emph{Wspólne pasy.}
+Dla wszystkich całkowitych $n\ge N_j$, $m\ge1$ dodanie $(n-N_j)e$
+po obu stronach, a następnie lemat~\ref{lem:powielenie} dla $c=c_0+ne$ dają
+\[
+ H_j \ \le\ \LongRank(z(n,1))\ \le\ \LongRank(z(n,m))\ \le\ \ShortRank(z(n,m))<\infty.
+\]
+Dla ustalonego $L>0$, gdy $N_j\le n\le T_j$, $1\le m\le1+Ln$, mamy
+\[
+ s(z(n,m))=1+2|c_0|+2n|e|+m(1+|\beta|)
+ \ \le\ s(z(0,1))+T_j\bigl(2|e|+L(1+|\beta|)\bigr).
+\]
+Zatem dolne ograniczenie $\LongRank/s$ dąży do nieskończoności jednostajnie w tym pasie.
+
+\emph{Liczenie punktów.}
+Wektory $(e,e)$ i $(X,\beta)$ są liniowo niezależne, bo tylko drugi ma niezerową
+różnicę stron. W punkcie kratowym z tej płaszczyzny $m$ odczytujemy z różnicy stron
+na współrzędnej $X$, a $n$ z dowolnej współrzędnej $e_i=1$ po odjęciu $c_0+mX$
+od lewej strony. Oba parametry są więc całkowite. Liczba punktów kratowych
+$K_L$ do wiersza $T$ wynosi
+\[
+ A_L(T)=\sum_{n=0}^{T}(1+\lfloor Ln\rfloor)=\tfrac L2 T^2+O_L(T+1).
+\]
+Przy $T=T_j$ wyjątki od progu $C$ dla dużych $j$ mogą wystąpić tylko przed
+wierszem $N_j$. Ich udział jest co najwyżej $A_L(N_j-1)/A_L(T_j)\to0$.
+Na dowolnym promieniu kratowym zawartym w $K_L$ parametr $n$ rośnie w każdym
+kroku o tę samą dodatnią liczbę całkowitą, gdyż przekroje przy stałym $n$ są
+ograniczone. W obcięciu tego postępu do $T_j$ udział indeksów przed $N_j$
+również dąży do zera. To dowodzi obu twierdzeń o gęstości i wypełniania.
+\end{dowod}
+
+\textbf{Bezpieczny ruch wewnątrz stożka.}
+Niech $c=c_0+ne$ i $1\le m'<m$. Spoiler może z lewej strony cicho usunąć
+$(m-m')X$. Wynik $c+m'X$ może nadal cicho dojść do normalnej konfiguracji $c+X$.
+Z prawej strony każdy cichy następnik i wszystkie jego dalsze ciche następniki
+są leksykograficznie mniejsze od $c+X$. Zatem żadna odpowiedź nie jest
+bisymilarna z wynikiem ataku. Jedną z odpowiedzi jest usunięcie $(m-m')\beta$,
+które daje dokładnie parę $z(n,m')$. W szczególności cały wiersz wysokiego pasa
+można w ten sposób skierować do jednego punktu $z(n,1)$. Liczenie takich odpowiedzi
+wielokrotnie policzyłoby ten sam punkt.
+
+\textbf{Dodatkowe kierunki wspólnego kontekstu.}
+Niech $I=\operatorname{supp}(e)$ oraz $J=\{Y:Y<X\}\setminus I$.
+Wybierzmy $Y_0\in I$ i zastąpmy w obu stronach $z(n,m)$ składnik $ne$ przez
+\[
+ v+h,\qquad v=\sum_{Y\in I}t_Y Y,\quad h=\sum_{Y\in J}h_Y Y,\qquad
+ t_{Y_0}=n,\quad n\le t_Y\le(1+L)n,\quad 0\le h_Y\le Ln .
+\]
+Przy $n\ge0$, $1\le m\le1+Ln$ otrzymujemy stożek o wymiarze $|I|+|J|+1$.
+Wektory wspólnych przyrostów poszczególnych typów są niezależne, a kierunek
+$(X,\beta)$ zmienia różnicę stron. Parametry punktu kratowego są całkowite,
+bo najpierw odczytujemy $m$ z różnicy stron, a potem współrzędne wspólnego kontekstu.
+
+Dodanie wspólnego $(v-ne)+h$ zachowuje dolne ograniczenie rangi. Aby wykazać
+nierównoważność, Spoiler z lewej usuwa $h+(m-1)X$. Pozostaje $c_0+v+X$,
+normalna podkonfiguracja $c_0+(\max_Y t_Y)e+X$. Każda cicha odpowiedź z prawej
+kończy się poniżej $c_0+v+X$ leksykograficznie, gdyż $h$ i $\beta$ zawierają
+tylko typy poniżej $X$. W całym pasie $N_j\le n\le T_j$ rozmiary są nadal
+$O_L(T_j)$, więc pas jest jednostajnie wysoki. W wierszu $n$ liczba punktów
+wynosi $(1+\lfloor Ln\rfloor)^{|I|+|J|}$, zatem udział wierszy $n<N_j$
+w obcięciu do $T_j$ znów dąży do zera. Gdy $|I|+|J|>1$, poszerzenie
+obejmuje kierunek poza pierwotną płaszczyzną.
+
+\textbf{Granica w kierunku pionowym.}
+Dla ustalonego $n$ atak do $c+X$ (również przy $m=1$ jako puste $\tau$)
+ma wyłącznie odpowiedzi nierównoważne. Z lematu o izolacji ustalonej
+konfiguracji w \emph{Rangach przy cichym kasowaniu} wynika więc
+$\LongRank(z(n,m))\le 1+B(c+X)$ dla każdego $m\ge1$. Przy $m\to\infty$
+iloraz $\LongRank/s$ dąży na tej pionowej półprostej do zera. Mimo to
+w kwadratach $1\le n,m\le T$ całej dziedziny parametrów górna gęstość
+$\mathcal E_C$ wynosi $1$. Przy $T=T_j$ cały prostokąt
+$N_j\le n\le T_j$, $1\le m\le T_j$ ma rangę co najmniej $H_j$, rozmiar
+$O(T_j)$ i zajmuje część $1-(N_j-1)/T_j\to1$ kwadratu.
+
+\textbf{Co wiadomo o gęstości dolnej.}
+W przykładzie~\ref{prz:przerwy} spoza BPP funkcja $F$ ma długie przedziały
+małych wartości, wyznaczone przez $M_1=2$, $M_{j+1}=M_j^3$.
+Z obcięć $\pi_k$ w dowodzie tego przykładu wynika, że dla wszystkich $n,m\ge1$ ranga pary
+$((n+m,0),(n,0))$ wynosi $F(n)$. Dla progu $C=1$ cały wiersz odpada,
+gdy $M_j^2\le n<M_j^3$, bo wtedy $F(n)\le2n<1+2n+m$.
+Przy $T=M_j^3-1$ w każdym ustalonym stożku $1\le m\le1+Ln$ udział
+przekroczeń jest co najwyżej $A_L(M_j^2-1)/A_L(T)\to0$.
+Tak więc górna gęstość $1$ może współistnieć z dolną $0$ przy zachowaniu
+monotoniczności brzegu i dolnego ograniczenia rangi w całych wierszach.
+
+\newpage
+\pdfbookmark[1]{Stożek o wierzchołku w zerze}{stozek-zero}
+\begin{dowod}{lem:zero}{Dowód lematu}
+Warunek~\eqref{eq:stozek-zero-warunek} jest równoważny temu, że
+$rb+tX\not\approx rb+t\beta$ dla wszystkich $r,t\ge1$. Istotnie, gdyby
+$rb+tX\approx rb+t\beta$, to dla wszystkich $n\ge r$ i $h\ge1$ mielibyśmy
+$nb+htX\approx nb+ht\beta$. Najpierw dodajemy $(n-r)b$, a potem $h$ razy
+zastępujemy $tX$ przez $t\beta$ przy tym samym $nb$, korzystając z kongruencji
+i przechodniości. Wybór $n=rt$, $h=r$ daje $rt(b+X)\approx rt(b+\beta)$.
+W drugą stronę wystarczy podstawić $r=t=k$.
+
+Dla całkowitego $n\ge1$ para $\widehat z(n,m)$ powstaje z $z(n,m)$ przez dodanie
+$(n-1)c_0$ po obu stronach. Jej ranga nie maleje, a rozmiar rośnie o $2(n-1)|c_0|$.
+W pasie $N_j\le n\le2N_j$ nowe rozmiary nadal są ograniczone liniowo przez $N_j$.
+Jeśli zachodzi~\eqref{eq:stozek-zero-warunek}, to wszystkie te rangi są skończone.
+Dowód twierdzenia~\ref{tw:stozek} daje wypełnianie $K_0$ dla każdego $C>0$.
+Parametry $m,n$ punktu kratowego są całkowite jak poprzednio, bo $b_i=1$ dla każdego $i$ z $e_i=1$.
+
+Jeśli dla pewnych $r,t\ge1$ zachodzi $rb+tX\approx rb+t\beta$, rozważmy
+promień o kierunku $(2t-1,2t)$ w parametrach $(n,m)$. Jest zawarty w $K_0$,
+a jego punkty kratowe mają parametry $(h(2t-1),2ht)$ dla całkowitych $h\ge0$,
+bo $2t-1$ i $2t$ są względnie pierwsze. Dla $h(2t-1)\ge r$ strony są bisymilarne.
+Na tym promieniu tylko skończenie wiele punktów może należeć do $\mathcal E_C$,
+dla dowolnego $C>0$. To dowodzi konieczności warunku.
+
+\emph{Gdy wszystkie typy w $c_0$ są mniejsze od $X$.}
+Z lewej strony $rb+tX$ usuńmy po cichu $(r-1)c_0+(t-1)X$. Zostaje normalna
+konfiguracja $u=c_0+re+X$ z dowodu twierdzenia~\ref{tw:stozek}. Prawa strona
+$rb+t\beta$ jest leksykograficznie mniejsza od $u$, bo po odjęciu $c_0+re$
+zostają po prawej wyłącznie typy mniejsze od $X$. Każda cicha odpowiedź kończy
+się zatem poniżej minimum klasy $u$.
+
+\emph{Gdy każda konfiguracja $kX$ jest normalna.}
+W konstrukcji wagi $W$ z lematu~\ref{lem:waga} wybierzmy dodatkowo $B>|\beta|$.
+Wtedy $W(X)>W(\beta)$. Gdyby dla pewnych $r,t$ zachodziło $rb+tX\approx rb+t\beta$,
+to przez kolejne zastąpienia mielibyśmy $rb+htX\approx rb+ht\beta$ dla każdego $h\ge1$.
+Z lewej strony usuńmy po cichu $rb$, pozostawiając normalne $htX$. Każda odpowiedź
+$q'$ z prawej spełnia $W(\nu(q'))\le W(q')\le W(rb)+htW(\beta)<htW(X)$ dla
+dostatecznie dużego $h$. Wyklucza to $q'\approx htX$. Jeśli $e_X=1$, normalność
+$kX$ wynika z normalności $c_0+ke+X$ przez przejście do podkonfiguracji.
+
+\emph{Przy prawie skracania.}
+Jeżeli $p+c_0\approx q+c_0\Rightarrow p\approx q$ dla wszystkich $p,q$, to z
+ewentualnego $rb+tX\approx rb+t\beta$ po $r-1$ skróceniach wynikłoby
+$c_0+re+tX\approx c_0+re+t\beta$, wbrew lematowi~\ref{lem:powielenie}.
+\end{dowod}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[rysunek,x=1.25cm,y=.42cm]
+  \draw[os] (0,0) -- (7.5,0) node[right] {$n$};
+  \draw[os] (0,0) -- (0,6.8) node[above right] {liczba kopii $c_0$};
+  \draw[->,morski,thick] (0,1) -- (6.8,1) node[right] {$z(n,n)$};
+  \draw[->,rdzawy,thick] (0,0) -- (6.2,6.2) node[right] {$\widehat z(n,n)$};
+  \draw[->,grafit,densely dashed] (4,1.08) -- (4,3.9)
+    node[midway,right] {$+3(c_0,c_0)$};
+  \fill[grafit] (1,1) circle[radius=2.2pt];
+  \node[left] at (0,1) {$1$};
+  \foreach \x in {1,4} \node[below] at (\x,0) {$\x$};
+\end{tikzpicture}
+\caption{Przy $m=n$ para z przesuniętego stożka zawiera jedną wspólną kopię
+$c_0$, a para na promieniu z zera zawiera ich $n$. Przy $n=1$ obie pary się
+pokrywają. Dla $n>1$ dodanie kontekstu zachowuje dolne ograniczenie rangi.}
+\end{figure}
+
+\begin{przyklad}[Dwie kopie kontekstu mogą zrównać strony w BPP]\label{prz:dwie-kopie}
+W gramatyce $A<T$ z regułami
+\[
+  A\xrightarrow{a}A,\qquad A\xrightarrow{\tau}0,\qquad
+  T\xrightarrow{b}T,\qquad T\xrightarrow{\tau}A
+\]
+dla każdego $m\ge1$ zachodzą $T+mA\not\approx T$ oraz $2T+mA\approx2T$.
+W szczególności $T+A\not\approx T$, choć $2(T+A)\approx2T$.
+\end{przyklad}
+\begin{proof}
+Konfiguracja $T+mA$ może wykonać słowo $ab$, a $T$ traci jedyny token zdolny do
+$b$, zanim wykona $a$. Spoiler wygrywa z tej pary w co najwyżej dwóch rundach.
+Dla drugiej pary weźmy podział na cztery klasy wyznaczone przez $0$, dodatnie
+liczności samego $A$, pojedynczy $T$ oraz stany z $T$ o co najmniej dwóch tokenach. Z każdego stanu ostatniej
+klasy każdy z trzech słabych kroków o etykiecie $\tau,a,b$ może skończyć się w każdej
+z czterech klas. W szczególności do wykonania $a$ przy zachowaniu $T$ wystarczy
+użyć obecnego $A$ lub zamienić drugą kopię $T$ na $A$. W klasie samych $A$ etykiety
+$\tau,a$ prowadzą do tej klasy lub do $0$, a $b$ jest niedostępne. Pozostałe klasy
+są jednoelementowe. Równość klas jest więc słabą bisymulacją.
+\end{proof}
+
+Można dodać świeży typ $E$ z regułami $E\xrightarrow{d}0$ i $E\xrightarrow{\tau}0$.
+Wtedy $T+nE+A\not\approx T+nE$ dla każdego $n$ z tego samego powodu (słowo $ab$),
+a dla $b=T+E$ nadal $2(b+A)\approx2b$ przez dodanie wspólnego $2E$.
+
+\textbf{Pozostająca luka.} Z ponadliniowego wzrostu nie wyprowadziliśmy w BPP ani
+istnienia wycisku spełniającego~\eqref{eq:stozek-zero-warunek}, ani istnienia innego
+wypełnionego stożka z zera. Przykład~\ref{prz:dwie-kopie} pokazuje przeszkodę przy
+skalowaniu. Poza BPP przykład~\ref{prz:warstwa} obala implikację nawet dla $C=1$ i jednego promienia.
+
+\newpage
+\pdfbookmark[1]{Co wynika z samych kongruencji}{ograniczenie-kongruencji}
+\begin{przyklad}[Ponadliniowe rangi skupione w jednej warstwie, poza BPP]\label{prz:warstwa}
+Istnieje system przejść na $(\mathbb N^2,+)$, w którym aproksymanty obu gier są
+kongruencjami skończonego indeksu, a pary $((1,n),(1,n+1))$ mają skończoną
+rangę $n^2+2$. Mimo to na każdym promieniu kratowym z $(0,0)$ w przestrzeni par
+co najwyżej jeden punkt ma skończoną rangę większą od swojego rozmiaru.
+\end{przyklad}
+
+\begin{proof}
+Stan $(i,n)$ ma następujące przejścia i nie ma ruchów cichych.
+\[
+ (0,n+1)\xrightarrow{a}(0,n),\qquad
+ (1,n)\xrightarrow{b}(0,n^2),\qquad
+ (i,n)\xrightarrow{c}(0,0)\quad(i\ge2).
+\]
+Każdy stan ma co najwyżej jeden ruch, więc w obu grach Spoiler porównuje dostępne
+słowa. Po $b$ ze stanu $(1,n)$ można wykonać dokładnie $n^2$ kolejnych ruchów $a$
+przed zatrzymaniem. Słowo $ba^{n^2+1}$ odróżnia $(1,n+1)$ od $(1,n)$, a wszystkie
+krótsze słowa są dostępne z obu stron albo z żadnej. Rozmiar tej pary wynosi $2n+4$.
+
+Dla $k\ge1$ stan po $k$ rundach opisuje para
+\[
+ \pi_k(i,n)=\bigl(\min(i,2),\min(n,t_k(i))\bigr),\qquad
+ t_k(0)=k,\quad t_k(1)=\lceil\sqrt{k-1}\rceil,\quad t_k(i)=0\quad(i\ge2).
+\]
+Pierwsza etykieta odróżnia trzy warstwy (stan $(0,0)$ nie ma ruchu).
+W warstwie $i=0$ można policzyć najwyżej $k$ liter $a$, a w warstwie $i=1$
+po $b$ pozostaje $k-1$ rund na porównanie $n^2$ liter $a$. To daje dokładnie
+równość wartości $\pi_k$ jako $k$-ty aproksymant. Ma ona skończony indeks
+i jest kongruencją. Istotnie, dodanie wspólnego $(j,u)$ zachowuje równość
+obciętych pierwszych współrzędnych. Próg dla drugiej współrzędnej może przy tym
+tylko zmaleć, więc po dodaniu $u$ jej obcięte wartości pozostają równe.
+Na poziomie $0$ wszystkie stany są równoważne.
+
+Zapiszmy punkty kratowe promienia z zera jako $h((i,n),(i',n'))$ dla pierwotnego
+kierunku całkowitego i $h\ge0$. Przy $h\ge2$ każda z liczności $hi,hi'$ jest zerem
+lub wynosi co najmniej dwa. Jeśli obie są dodatnie, strony są bisymilarne. Jeśli
+dodatnia jest jedna, rozróżnia je etykieta $c$. Jeśli obie są zerowe, jedyną
+skończoną rangą przy $n\ne n'$ jest $h\min(n,n')+1$, nie większa od rozmiaru
+pary. Wierzchołek też ma strony bisymilarne, więc tylko punkt o $h=1$ może
+przekroczyć próg ze skończoną rangą. Ruch $b$ sprawdza liczność i podnosi ją
+do kwadratu, co wykracza poza reguły BPP.
+\end{proof}
+
+\begin{dowod}{lem:gorna}{Dowód lematu}
+Dla każdego całkowitego $j\ge2$ wybierzmy $m_j$ z $H(m_j)>j^2 S(m_j)$.
+Założenie o $\limsup H(n)/S(n)$ pozwala wybierać je tak, aby $m_{j+1}>j m_j$.
+Dla każdego całkowitego $n\in[m_j,jm_j]$ mamy
+\[
+     H(n)\ge H(m_j)>j^2 S(m_j)\ge j\,S(n),
+\]
+bo $S(n)\le S(jm_j)\le jS(m_j)$. Niech $A$ będzie sumą tych przedziałów
+całkowitoliczbowych. Na $j$-tym przedziale iloraz przekracza $j$,
+więc dąży do nieskończoności wzdłuż $A$. Przy $N=jm_j$ już ostatni
+przedział zajmuje co najmniej $1-1/j$ spośród pierwszych $N$ indeksów.
+Stąd górna gęstość $A$ wynosi $1$. Dla każdego ustalonego $C$ zbiór $E_C$
+zawiera wszystkie przedziały z $j>C$, co daje tę samą gęstość górną.
+\end{dowod}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[rysunek,x=1.25cm,y=.72cm]
+  % Proporcje na osi poziomej odpowiadają j=4.
+  \fill[morski!10] (2,1.05) -- (8,3.15) -- (8,4.55) -- (2,4.55) -- cycle;
+  \draw[pomocnicza] (2,0) -- (2,4.55);
+  \draw[pomocnicza] (8,0) -- (8,4.55);
+  \draw[os] (0,0) -- (8.85,0) node[right] {$n$};
+  \draw[os] (0,0) -- (0,5.25) node[above] {poziom};
+  \draw[rdzawy,thick] (0,.35) -- (8.25,3.2375)
+    node[right,text=rdzawy] {$jS(n)$};
+  \draw[morski,very thick] (2,4.55) -- (8,4.55);
+  \fill[morski] (2,4.55) circle[radius=2.2pt];
+  \node[above right,text=morski] at (2,4.55)
+    {$H(n)\ge H(m_j)>j^2 S(m_j)$};
+  \node[below] at (2,0) {$m_j$};
+  \node[below] at (8,0) {$jm_j$};
+  \fill[grafit!15] (0,-1.15) rectangle (2,-.91);
+  \fill[morski] (2,-1.15) rectangle (8,-.91);
+  \node[below,text=morski] at (5,-1.22) {$\{m_j,\ldots,jm_j\}\subseteq E_j$};
+\end{tikzpicture}
+\caption{Pozioma kreska wskazuje dolne ograniczenie $H(m_j)$ dla $H(n)$
+na całym zaznaczonym przedziale. Nawet przy jego prawym końcu próg
+$jS(n)$ leży niżej. Dla $j=4$ zaznaczony odcinek zajmuje $3/4$ długości paska.}
+\end{figure}
+
+\newpage
+\begin{dowod}{lem:dolna}{Dowód lematu}
+Dla $1\le n\le N$ mamy $S(n)\ge(n/N)S(N)$, bo różnica wynosi $s_0(1-n/N)$.
+Jeśli taki indeks $n$ należy do $E_C$, to
+\[
+     C\,\frac nN S(N)\le C S(n)<H(n)\le H(N).
+\]
+Każdy z policzonych indeksów jest więc mniejszy niż $N H(N)/(C S(N))$. Stąd
+\[
+  \frac{|E_C\cap\{1,\ldots,N\}|}{N}
+     \le \min\!\left\{1,\frac{H(N)}{C S(N)}\right\}.
+\]
+Przejście do dolnej granicy daje $\underline d(E_C)\le\min\{1,L/C\}$.
+Jeżeli $L<\infty$, to dla każdego $C>L$ prawa strona jest mniejsza od $1$.
+Dla $0<C<L$ wszystkie dostatecznie duże indeksy należą do $E_C$ z definicji
+dolnej granicy. Przy $L=\infty$ dotyczy to każdego $C>0$, co dowodzi równoważności.
+
+Załóżmy teraz, że $H(n)/S(n)\to\infty$ wzdłuż $B$ o dodatniej gęstości dolnej.
+Wybierzmy $0<\delta<\underline d(B)$. Dla każdego dostatecznie dużego $N$
+wśród pierwszych $N$ indeksów jest co najmniej $\delta N$ elementów $B$.
+Największy z nich, $m$, spełnia $m\ge\delta N$, zatem
+\[
+  \frac{H(N)}{S(N)}
+  \ \ge\ \frac{H(m)}{S(m)}\,\frac{S(m)}{S(N)}
+  \ \ge\ \delta\,\frac{H(m)}{S(m)}
+  \ \longrightarrow\ \infty . \qedhere
+\]
+\end{dowod}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[rysunek,x=1.05cm,y=.75cm]
+  \fill[grafit!10] (0,0) rectangle (5,.40);
+  \fill[rdzawy!23] (5,0) rectangle (10,.40);
+  \draw[grafit] (0,0) rectangle (10,.40);
+  \draw[rdzawy] (5,0) -- (5,.40);
+  \node[above] at (2.5,.44) {tu mogą leżeć indeksy z $E_{2K}$};
+  \node[above,text=rdzawy] at (7.5,.44) {$H(n)\le H(N)\le 2K S(n)$};
+  \foreach \x/\etykieta in {0/0,5/{N/2},10/N}{
+    \draw[grafit] (\x,0) -- (\x,-.12);
+    \node[below] at (\x,-.12) {$\etykieta$};
+  }
+\end{tikzpicture}
+\caption{Jeśli $H(N)\le K S(N)$ dla pewnego $K>0$, to cała prawa połowa
+przedziału leży poza $E_{2K}$. Jeśli takie $N$ są dowolnie duże, to
+$\underline d(E_{2K})\le 1/2$.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[rysunek,x=.74cm]
+  \draw[grafit!40] (1,0) -- (18,0);
+  \foreach \k in {1,...,18}
+    \draw[grafit,fill=white] (\k,0) circle[radius=2.3pt];
+  \foreach \k in {2,4,5,7,9,10,12,14}
+    \fill[morski] (\k,0) circle[radius=2.7pt];
+  \draw[morski,thick] (14,0) circle[radius=4.5pt];
+  \node[above=5pt,text=morski] at (14,0) {$m=14$};
+  \foreach \k/\etykieta in {1/1,6/{\delta N=6},18/{N=18}}{
+    \draw[grafit] (\k,-.11) -- (\k,-.22);
+    \node[below] at (\k,-.22) {$\etykieta$};
+  }
+  \draw[|-|,morski] (6,-.92) -- (18,-.92)
+    node[midway,below] {$\delta N\le m\le N$};
+\end{tikzpicture}
+\caption{Wypełnione punkty należą do $B$. Dla $\delta=1/3$ i $N=18$
+wystarczy sześć takich punktów, by największy miał indeks co najmniej $6$.
+Na rysunku jest ich osiem.}
+\end{figure}
+
+\textit{Brakujący krok na półprostej BPP.}
+Z~\eqref{eq:porownanie-ilorazow} pełna granica dla jednej rangi daje pełną granicę
+dla drugiej. Wystarczyłoby wybrać rosnący ciąg świadków $n_j$ tak, by
+$H(n_j)/S(n_{j+1})\to\infty$. Dla każdego $n_j\le n\le n_{j+1}$ mamy bowiem
+$H(n)/S(n)\ge H(n_j)/S(n_{j+1})$. Warunek ten zachodzi na przykład wtedy, gdy
+$H(n_j)/S(n_j)\to\infty$ i $n_{j+1}\le K n_j$ dla pewnej stałej $K\ge1$,
+bo $S(n_{j+1})\le K S(n_j)$. W dowodzie twierdzenia~\ref{tw:stozek} wybór podciągu według
+lematu Dicksona nie daje oszacowania rozmiaru następnego świadka przez rangę poprzedniego.
+
+\begin{dowod}{prz:przerwy}{Funkcja z przykładu}
+Przyjmijmy $M_1=2$, $M_{j+1}=M_j^3$ oraz
+$F(1)=1$ i $F(n)=n+M_j^2$ dla $M_j\le n<M_{j+1}$.
+Funkcja $F$ rośnie, a $F(M_j)/M_j=1+M_j\to\infty$.
+Jednak w całym przedziale $[M_j^2,M_j^3)$ zachodzi $F(n)\le2n$.
+Przy $N=M_j^3-1$ udział indeksów spełniających $F(n)>2n$ wynosi więc
+co najwyżej $M_j^2/(M_j^3-1)\to0$. Również dla $S(n)=s_0+bn$ mamy
+$F(M_j)/S(M_j)\to\infty$. Przy $C=2/b$ zachodzi $C S(n)\ge2n$, więc
+zbiór $\{n:F(n)>C S(n)\}$ ma gęstość dolną $0$ i, z lematu~\ref{lem:gorna}, górną $1$.
+\end{dowod}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[rysunek,x=.025cm,y=.36cm]
+  \draw[os] (0,0) -- (537,0) node[right] {$n$};
+  \draw[os] (0,0) -- (0,9.9) node[above] {$F(n)/n$};
+  \draw[rdzawy,dashed] (0,2) -- (520,2) node[above left,text=rdzawy] {próg $2$};
+  \foreach \k in {2,9} \node[left] at (0,\k) {$\k$};
+  \foreach \n in {8,...,63}
+    \fill[morski] (\n,{1+64/\n}) circle[radius=.85pt];
+  \foreach \n in {64,...,511}
+    \fill[grafit] (\n,{1+64/\n}) circle[radius=.65pt];
+  \draw[grafit,fill=white] (64,2) circle[radius=2pt];
+  \foreach \k in {8,64,511}{
+    \draw[grafit] (\k,0) -- (\k,-.27);
+    \node[below] at (\k,-.27) {$\k$};
+  }
+  \node[anchor=west] at (138,6.8) {$\displaystyle\frac{F(n)}n=1+\frac{64}{n},
+    \qquad 8\le n<512$};
+\end{tikzpicture}
+\caption{Jeden blok przykładu liczbowego, dla $M_2=8$. Tylko indeksy
+od $8$ do $63$ przekraczają próg. Przy $n=64$ zachodzi równość, a przez
+resztę bloku iloraz pozostaje poniżej $2$.}
+\end{figure}
+
+\newpage
+\pdfbookmark[1]{Aproksymanty będące kongruencjami}{gra-kongruencje}
+\phantomsection\label{dow:prz:kongruencje}
+\begin{proof}[\textbf{Realizacja funkcji $F$ z przykładu~\ref{prz:przerwy} przez grę}]
+Stan $(i,j)$ ma $i$ tokenów $X$ i $j$ tokenów $Y$. Reguły
+$X\xrightarrow{\tau}0$, $Y\xrightarrow{\tau}0$, $X\xrightarrow{b}X$, $Y\xrightarrow{c}0$
+działają na jednym tokenie. Dla $i\ge2$ dodajemy ruch $(i,j)\xrightarrow{a}(0,F(i)-2)$,
+który odczytuje liczność $X$ i zastępuje całą konfigurację.
+
+\emph{Postać aproksymantów.} Połóżmy $t_0=0$ i
+$t_k=\min\{m\ge1:F(m)>k\}$ dla $k\ge1$. Pokażemy, że w obu grach Duplikator
+przeżywa $k$ rund z pary $(p,q)$ dokładnie wtedy, gdy
+\[
+    \pi_k(p)=\pi_k(q),\qquad
+    \pi_k(i,j)=\bigl(\min(i,t_k),\,\min(j,k)\bigr).
+\]
+Dla $k=0$ obie współrzędne są obcięte do zera. W kroku indukcyjnym oznaczmy przez
+$D(u,v)$ prostokąt $\{0,\ldots,u\}\times\{0,\ldots,v\}$. Ze stanu $(i,j)$ zbiory
+wyników słabych kroków są następujące.
+\[
+\begin{array}{c|cccc}
+ \text{etykieta} & \tau & b & c & a\\ \hline
+ \text{warunek} & \text{zawsze} & i\ge1 & j\ge1 & i\ge2\\
+ \text{wyniki} & D(i,j) & D(i,j) & D(i,j-1) & D(0,F(i)-2)
+\end{array}
+\]
+Można usunąć dowolne tokeny po cichu. W kolumnie $a$ największy wynik uzyskujemy,
+wykonując $a$ od razu, bo $F$ rośnie. Obraz każdego prostokąta przez $\pi_k$
+jest prostokątem o prawym górnym rogu $\pi_k(u,v)$.
+
+Jeśli $\pi_{k+1}(p)=\pi_{k+1}(q)$, dostępne etykiety są takie same, bo
+$t_{k+1}\ge2$ i $k+1\ge1$. W kolumnach $\tau,b$ obcięte rogi są równe, gdyż $t_k\le t_{k+1}$.
+W kolumnie $c$ wystarcza równość liczności $Y$ obciętych na $k+1$. W kolumnie $a$,
+jeśli liczności $X$ są różne, mniejsza z nich, $m$, spełnia $m\ge t_{k+1}$.
+Wówczas $F(m)>k+1$, więc oba wyniki maksymalne mają co najmniej $k$ tokenów $Y$.
+Po każdym słabym ataku Duplikator może zatem wybrać odpowiedź o tej samej wartości
+$\pi_k$ i z założenia indukcyjnego przeżyć pozostałe $k$ rund.
+
+Jeśli wartości $\pi_{k+1}$ są różne na drugiej współrzędnej, mniejsza liczność $Y$
+wynosi $j\le k$. Z drugiej strony Spoiler może zagrać $j+1$ razy $c$, a każda
+słaba odpowiedź zużywa co najmniej jeden $Y$. Jeśli różnią się obcięte liczności $X$,
+oznaczmy mniejszą przez $i$. Dla $i=0$ rozróżnia ruch $b$, a dla $i=1$ ruch $a$.
+Dla $i\ge2$ mamy $i<t_{k+1}$, czyli $F(i)\le k+1$. Z większej strony Spoiler gra $a$,
+a potem $F(i)-1$ razy $c$. Wystarcza mu tokenów $Y$, bo $F$ jest ściśle rosnąca.
+Po odpowiedzi na $a$ mniejsza strona ma ich najwyżej $F(i)-2$. Te silne ataki działają w obu grach.
+
+\emph{Kongruencje i ranga.} Równość wartości $\pi_k$ jest relacją równoważności
+skończonego indeksu. Jest zgodna z dodawaniem w obu argumentach, bo
+$\min(u+v,t)=\min(\min(u,t)+\min(v,t),t)$ w każdej współrzędnej.
+Relacje maleją ściśle na każdym poziomie, gdyż $(0,k)$ i $(0,k+1)$ po raz pierwszy
+różnią się na poziomie $k+1$. Ich przekrojem jest równość, bo $t_k\to\infty$.
+Dla pary $((n,0),(n+1,0))$, $n\ge1$, obcięcia są równe dokładnie wtedy, gdy
+$n\ge t_k$, czyli $k<F(n)$. Pierwszym poziomem rozróżnienia jest więc $F(n)$.
+Rozmiar pary wynosi $2n+2$. Z konstrukcji $F$ i lematu~\ref{lem:gorna}
+zbiór $\{n:F(n)>2n+2\}$ ma gęstość górną $1$ i dolną $0$.
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[rysunek,x=2.65cm,y=.73cm]
+  \foreach \y/\p/\q/\r in {1/{(2,0)}/{(0,4)}/{(0,0)},0/{(3,0)}/{(0,5)}/{(0,1)}}{
+    \node[zachowane] (p\y) at (0,\y) {$\p$};
+    \node (q\y) at (1,\y) {$\q$};
+    \node (r\y) at (2,\y) {$\r$};
+    \draw[->] (p\y) -- node[above] {$a$} (q\y);
+    \draw[->] (q\y) -- node[above] {$c^4$} (r\y);
+  }
+  \node (s) at (3,0) {$(0,0)$};
+  \draw[->,rdzawy,thick] (r0) -- node[above] {$c$} (s);
+\end{tikzpicture}
+\caption{Ranga pary dla $n=2$. Dolna strona może zagrać $a\,c^5$.
+Górna po odpowiedzi na $a$ ma najwyżej cztery tokeny $Y$, stąd przegrywa w szóstej rundzie.}
+\end{figure}
+
+\textit{Wybór innej półprostej w tym systemie.}
+Na każdej półprostej $z_n=(p+nv,q+nv)$ z $p\ne q$ i $v\ne0$ zbiór indeksów,
+dla których ranga przekracza $s(z_n)$, ma dolną gęstość $0$.
+Przy różnych licznościach $Y$ wystarczy o jeden ruch $c$ więcej, niż wynosi mniejsza
+z tych liczności. Przy równych licznościach $Y$ różnią się liczności $X$.
+Jeśli $v_X=0$, ranga jest stała. Jeśli $v_X>0$, ich minimum $i_n=\min(p_X,q_X)+nv_X$
+rośnie i dla $i_n\ge1$ ranga wynosi $F(i_n)$ z postaci $\pi_k$.
+Weźmy ostatnie $N_j$ z $i_{N_j}<M_j^3$. Dla $n\le N_j$ przekroczenie jest możliwe
+tylko przy $i_n<M_j^2$, gdyż potem $F(i_n)\le 2i_n\le s(z_n)$.
+Ponieważ $i_n$ jest postępem arytmetycznym, udział indeksów z $i_n<M_j^2$
+wśród pierwszych $N_j$ dąży do zera.
+
+\begin{dowod}{lem:pierwsza-runda}{Dowód lematu}
+W BPP dostępne etykiety widoczne zależą tylko od zbioru obecnych typów. Dla silnych
+kroków wynika to z postaci reguł. W słabym kroku akcję widoczną wykonuje potomek
+jednego tokenu. Kroki jego rodziny można wykonać z samego tego tokenu i w każdym
+kontekście. Na atak cichy w pierwszej rundzie zawsze wystarcza pusta odpowiedź.
+Dla $n\ge1$ zbiory obecnych typów są stałe po obu stronach, odpowiednio
+$\operatorname{supp}(p)\cup\operatorname{supp}(v)$ i $\operatorname{supp}(q)\cup\operatorname{supp}(v)$.
+\end{dowod}
+$F(1)=1$ i $F(2)=6$ wykluczają dokładną realizację na tak parametryzowanej półprostej BPP.
+Po zmianie $F(1)$ na $2$ można dopuścić ruch $a$ już dla $i=1$. Wtedy dostępność
+$a,b$ zależy tylko od obecności $X$, a dostępność $c$ od obecności $Y$. Obie gęstości
+pozostają takie same. Ruch $a$ wciąż odczytuje całą liczność $X$.
+Realizacja takich gęstości przez gramatykę BPP pozostaje otwarta w tej notatce.
+
+\end{document}

@@ -1,0 +1,310 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[polish]{babel}
+\usepackage[hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\newtheorem{tw}{Twierdzenie}
+\newtheorem{lem}{Lemat}
+\newcommand{\br}{\simeq_{\rm b}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\st}[1]{\xrightarrow{#1}}
+\newcommand{\sil}{\mathrel{\overset{\tau^*}{\Longrightarrow}}}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\hypersetup{pdftitle={Złożoność bisymilarności rozgałęziającej normowanych BPP}}
+\begin{document}
+\begin{center}
+{\LARGE Złożoność bisymilarności rozgałęziającej normowanych BPP\par}
+\end{center}
+\begin{tw}\label{tw:main}
+Dla skończonej gramatyki normowanych BPP i dwóch procesów $p_0,q_0$
+można rozstrzygnąć $p_0\br q_0$ w deterministycznym czasie
+ackermannowskim (klasa $\mathbf F_\omega$). Przy ustalonej liczbie typów
+granica czasu jest pierwotnie rekurencyjna, jednolicie dla wszystkich takich
+gramatyk. Problem jest P-trudny względem redukcji w pamięci logarytmicznej.
+\end{tw}
+Granica ackermannowska oznacza tu czas $F_\omega(h(n))$, gdzie $n$ jest
+długością wejścia, a $h$ jest funkcją pierwotnie rekurencyjną.
+Gramatyka jest częścią wejścia. Prawe strony reguł są wypisane jawnie,
+a liczności procesów mogą być zapisane binarnie. Dopuszczamy dowolną
+cichą generację, typy normy zero i dowolną liczbę rund.
+Odległość między dolną a górną granicą pozostaje niewyjaśniona.
+
+\paragraph{Pomysł dowodu.}
+Zaczynamy od jednego postulowanego równania $p_0=q_0$ i pytamy, czy jego konsekwencje
+już tworzą bisymulację. Jeśli pewien atak wymaga kolejnego równania,
+rozważamy wszystkie ograniczone odpowiedzi Duplikatora. Każda z nich łączy
+dwie dotychczas rozłączne klasy procesów. Jeden z ich najmniejszych
+przedstawicieli traci minimalność na zawsze. Ograniczymy liczbę takich strat
+za pomocą lematu Dicksona.
+
+\section{Co sprawdza jeden krok algorytmu}
+Proces jest wektorem w $\N^m$. Jego $i$-ta współrzędna liczy tokeny typu $X_i$.
+Reguła $X_i\st a\rho$ zastępuje jeden token multizbiorem $\rho$.
+Normowalność oznacza, że każdy typ może dojść do procesu pustego. Symbol
+$\tau$ oznacza akcję cichą, $q\sil u$ dowolny ciąg takich akcji,
+a $\size p$ sumę współrzędnych $p$.
+
+Po ataku $p\st a p'$ z pary $p\br q$ Duplikator wybiera
+$q\sil u\st a v$ z $p\br u$ i $p'\br v$. Dla $a=\tau$ ostatni krok
+może być pusty. Oba porównania są potrzebne, bo Spoiler może wybrać każde
+z nich jako następną parę. To jest warunek rozwinięcia z~\cite[def.~3]{chl}.
+
+\paragraph{Ograniczona odpowiedź (wynik z literatury).}
+Przygotowujemy gramatykę według~\cite[§4.2]{chl}, utożsamiając typy
+wzajemnie osiągalne cicho. Są bisymilarne, a ich zamiana w dowolnym
+kontekście zachowuje klasę procesu. Wzajemną osiągalność dwóch singletonów
+sprawdza opis cichych przebiegów z lematu~\ref{lem:test}. Niech $m\ge1$
+oznacza liczbę pozostałych typów, a $d\ge2$ będzie co najmniej rozmiarem
+gramatyki w kodowaniu CHL. Dla każdej bisymilarnej pary i każdego ataku
+istnieje odpowiedź spełniająca
+\[
+    \max(\size u,\size v)\le b(p,p') =
+        d^{m-1}(\size p+\size{p'})+d .
+\]
+Jest to bezpośrednia konsekwencja nierówności (41) i (43)
+w~\cite[§6.2]{chl}, także dla $p'=0$. Oszacowanie obowiązuje też przed
+utożsamieniem typów, gdyż krok na klasie realizujemy, zamieniając cicho aktywny
+token na odpowiedni typ i wykonując jego regułę. Na obu końcach liczba tokenów
+jest taka sama jak w ilorazie. Użycie początkowych $m,d$ może tylko zwiększyć
+budżet. Pośrednie stany cichej ścieżki mogą być większe. Gdy $m=0$, obydwa procesy są puste.
+
+\paragraph{Brakująca odpowiedź.}
+Dla skończonej listy równań $E$ oznaczmy przez $C_E$ najmniejszą
+kongruencję, która je zawiera. Wolno odwracać równania, składać je
+i dodawać ten sam multizbiór do obu stron. Bisymilarność jest kongruencją.
+Ruch wspólnego tokenu można skopiować, a ruch badanego procesu można
+dopasować, pozostawiając wspólny kontekst na miejscu. Stąd prawdziwość
+wszystkich równań z $E$ daje $C_E\subseteq\mathord{\br}$.
+
+Atak $p\st a p'$ na parze $p\,C_E\,q$ nazwiemy \emph{świadkiem braku},
+jeśli żadna legalna odpowiedź w budżecie $b(p,p')$ nie spełnia obu
+warunków $p\,C_E\,u$ i $p'\,C_E\,v$.
+
+\begin{lem}\label{lem:test}
+Można znaleźć świadka braku albo stwierdzić, że go nie ma. Dla wybranego
+ataku można wypisać wszystkie legalne odpowiedzi w budżecie. Czas, liczba
+odpowiedzi i wartości współrzędnych zwróconych wektorów mają wspólną
+pierwotnie rekurencyjną granicę w długości opisu gramatyki i $E$.
+\end{lem}
+\begin{proof}
+Test jest formułą Presburgera. Jej dwie relacje o nieograniczonej długości
+przebiegu otrzymujemy następująco.
+\begin{enumerate}
+\item \emph{Przynależność do $C_E$.} W pomocniczej sieci Petriego dla każdego
+równania $r=s$ wstawiamy odwracalne przejścia $r\to s$ i $s\to r$. Każdy
+krok jest zastosowaniem równania w kontekście. Wzajemna osiągalność
+to dokładnie $C_E$. Konstrukcja Leroux~\cite[tw.~15]{leroux} podaje formułę
+i ogranicza koszt jej wypisania funkcją pierwotnie rekurencyjną.
+\item \emph{Cicha osiągalność w BPP.} Tworzymy gramatykę bezkontekstową
+z produkcjami $S\to\ell_i X_i S$, $S\to\varepsilon$, $X_i\to r_i$ oraz
+$X_i\to\rho$ dla wszystkich cichych reguł, wypisując $\rho$ w ustalonej
+kolejności. Litery $\ell_i$ liczą korzenie lasu wyprowadzeń, a $r_i$
+jego końcowe tokeny. Cichy przebieg daje taki las. W drugą stronę
+wykonujemy reguły od korzeni do liści. Zatem obraz Parikha języka to
+dokładnie pary $(q,u)$ z $q\sil u$. Formułę tego obrazu daje~\cite[tw.~4]{vss}.
+\end{enumerate}
+Silne kroki i budżet są arytmetyczne. Dla każdej etykiety pytamy o istnienie
+$p,q,p'$ dających świadka braku. Automat dla formuły Presburgera czyta
+synchroniczny zapis binarny jej wolnych zmiennych. Projekcja z obsługą
+dopełnienia zerami realizuje kwantyfikację, a determinizacja z dopełnieniem
+realizuje negację. Koszt ogranicza wieża wykładnicza o wysokości liniowej
+w długości formuły. Najkrótsze słowo niepustego języka ma długość mniejszą
+od liczby stanów. Daje to ograniczenie również na \emph{wartości}
+współrzędnych wybranego świadka. W formalizacji wykorzystujemy liczbowe
+oszacowanie rozmiaru automatu~\cite{klaedtke}: wystarcza wieża dwójek
+o wysokości równej rozmiarowi formuły w zapisie unarnym z liczbą nazw
+i stałym narzutem. Przy każdym kwantyfikatorze podstawiamy bieżące wartości
+wolnych zmiennych i przeszukujemy otrzymany skończony zakres. Koszt jednego
+poziomu i rozmiar kolejnego wywołania ogranicza funkcja pierwotnie
+rekurencyjna. Liczba poziomów nie przekracza głębokości pierwotnej formuły,
+więc także koszt całego testu jest pierwotnie rekurencyjny.
+Sprawdzamy następnie wszystkie $u,v$
+w jego skończonym budżecie.
+\end{proof}
+
+\section{Drzewo równań}
+W korzeniu umieszczamy $E=\{(p_0,q_0)\}$. W każdym węźle testujemy
+całą kongruencję $C_E$, w obu orientacjach jej par.
+\begin{enumerate}
+\item Jeżeli brak świadka, akceptujemy.
+\item W przeciwnym razie ustalamy jeden atak zwrócony przez test.
+Dla każdej legalnej odpowiedzi $(u,v)$ w budżecie tworzymy dziecko
+z listą $E'=E\cup\{(p,u),(p',v)\}$.
+\item Akceptujemy, gdy akceptuje choć jedno dziecko.
+Pusta lista odpowiedzi oznacza odrzucenie.
+\end{enumerate}
+
+\paragraph{Przykład jednego rozszerzenia.}
+Niech jedynymi regułami będą $P\st a R$, $Q\st a S$, $R\st b0$ i $S\st b0$.
+W korzeniu postulujemy $P=Q$. Atak $P\st a R$ ma jedną odpowiedź $Q\st a S$,
+ale z dotychczasowego równania nie wynika $R=S$. Dziecko dopisuje to równanie.
+Od tego miejsca można dopasować ruch każdego tokenu tego samego rodzaju:
+$P,Q$ wykonują $a$ i przechodzą do $R,S$, a $R,S$ wykonują $b$ i znikają.
+Test całej kongruencji kończy się akceptacją.
+
+\begin{lem}[Wektor, który traci minimalność]\label{lem:loss}
+Na kolejnych krawędziach dowolnej gałęzi można wybrać wektory $x_i$
+takie, że $x_i\not\le x_j$ współrzędnie dla $i<j$. Rozmiar $x_i$ nie
+przekracza największego rozmiaru strony równania dodanego na tej krawędzi.
+\end{lem}
+\begin{proof}
+Porządkujemy wektory według liczby tokenów, a przy remisie
+leksykograficznie. Każda klasa ma najmniejszy element. Zbiór $D(C)$ wektorów,
+które nie są najmniejsze w swojej klasie, jest domknięty w górę współrzędnie, bo
+jeśli $y\prec x$ i $y\,C\,x$, to dla każdego $t$ mamy
+$y+t\prec x+t$ i $(y+t)\,C\,(x+t)$. Ponadto $D(C)\subseteq D(C')$,
+gdy $C\subseteq C'$.
+
+Na każdej krawędzi przynajmniej jedno nowe równanie $r=s$ było fałszywe
+w $C_E$. Najmniejsi przedstawiciele klas $r$ i $s$ są więc różni. Weźmy
+większego z nich jako $x_i$. Po dodaniu równania oba należą do jednej
+klasy, zatem $x_i\in D(C_{E'})\setminus D(C_E)$. Porządek najpierw porównuje
+rozmiary, więc $\size{x_i}\le\max(\size r,\size s)$. Na późniejszej krawędzi
+$x_i$ i wszystkie wektory powyżej niego już utraciły minimalność. Dlatego
+kolejny świeżo wybrany wektor nie może leżeć powyżej $x_i$.
+\end{proof}
+
+\begin{lem}[Zakończenie i poprawność]\label{lem:correct}
+Drzewo jest skończone. Korzeń akceptuje wtedy i tylko wtedy, gdy $p_0\br q_0$.
+\end{lem}
+\begin{proof}
+Lemat Dicksona mówi, że każdy nieskończony ciąg w $\N^m$ ma parę $i<j$
+z $x_i\le x_j$. Lemat~\ref{lem:loss} wyklucza więc nieskończoną gałąź.
+Skończone rozgałęzienie daje skończone drzewo.
+
+Jeśli korzeń akceptuje, pewien liść akceptuje. Jego kongruencja przechodzi
+test dla wszystkich swoich par, jest więc bisymulacją zawierającą $(p_0,q_0)$.
+Odwrotnie, załóżmy $p_0\br q_0$. W korzeniu wszystkie równania są prawdziwe.
+Jeśli napotkamy świadka braku, ograniczenie CHL zapewnia odpowiedź, której
+oba nowe równania są prawdziwe. Przechodząc do takiego dziecka, zachowujemy
+prawdziwość całej kongruencji. Ta gałąź kończy się akceptacją.
+\end{proof}
+
+\section{Skąd bierze się granica czasu}
+\begin{lem}\label{lem:time}
+Dla pewnej stałej $c$ i funkcji pierwotnie rekurencyjnej $h$, niezależnych od
+$m$, przeszukanie drzewa zajmuje czas co najwyżej $F_{c+2m}(h(n))$,
+gdzie $n$ jest długością wejścia.
+\end{lem}
+\begin{proof}
+\emph{Usuwanie współrzędnych.}
+Śledzimy jedną gałąź. Na początku jej wektory należą do jednej kopii
+$\N^m$. Po wyborze $w$ w kopii $\N^k$ każdy późniejszy wektor z tej kopii
+ma współrzędną $j$ o wartości $t<w_j$. Używamy pierwszej takiej
+współrzędnej. Wektory o tej samej parze $(j,t)$ tworzą nową kopię
+$\N^{k-1}$, w której usuwamy wspólną współrzędną. W obrębie kopii nadal
+nie ma rosnącej pary. Zastępujemy więc jedną kopię najwyżej
+$k\|w\|_\infty$ kopiami o wymiar mniejszym. Kopia wymiaru zero znika.
+Jest to argument o długości złych ciągów z~\cite{ffss}.
+
+\emph{Koszt bloku.}
+Liczba $z\ge2$ ogranicza długość danych bieżącego węzła, wymiar, dotychczasową
+liczbę kroków i liczbę kopii. Z lematów~\ref{lem:test} i~\ref{lem:loss}
+wynika, że po jednym kroku dla każdej z tych wielkości starcza $g(z)$,
+dla jednej niemalejącej funkcji pierwotnie rekurencyjnej $g(z)\ge z+1$.
+Uwzględniamy w niej także koszt węzła, jego liczbę dzieci oraz czynnik
+$k\le z$ przy tworzeniu kopii. Startowa wartość $z=h_0(n)$ jest pierwotnie
+rekurencyjna. Przez $f^j$ rozumiemy $j$-krotną iterację $f$.
+
+Blok kroków wybierających tylko kopie wymiaru co najwyżej $k$ kończy się
+z parametrem ograniczonym przez $H_k(z)$, gdzie
+\[
+ H_0(z)=g^{z+1}(z),\qquad H_{k+1}(z)=(g\circ H_k)^{z+2}(z).
+\]
+Istotnie, blok wymiaru zero ma najwyżej $z$ wyborów. W bloku dla $k+1$
+żaden krok nie tworzy kopii wymiaru $k+1$. Jest zatem najwyżej $z$ wyborów
+tego wymiaru i najwyżej $z+1$ rozdzielonych nimi bloków niższych wymiarów.
+To uzasadnia rekurencję, także dla prefiksów gałęzi.
+
+\emph{Przejście do hierarchii szybko rosnącej.}
+Niech $F_0(z)=z+1$, $F_{r+1}(z)=F_r^{z+1}(z)$, $F_\omega(z)=F_z(z)$.
+Dla dostatecznie dużego stałego $b$ i dostatecznie dużych argumentów
+mamy $g\le F_b$~\cite{schmitz}. Zwiększamy w razie potrzeby minimalną
+wartość $h_0(n)$. Teraz $H_0\le F_{b+1}$. Jeśli $H_k,g\le F_r$, to
+dla $z\ge2$
+\[
+ H_{k+1}(z)\le F_r^{2(z+2)}(z)\le F_{r+1}^{3}(z)\le F_{r+2}(z).
+\]
+Stąd $M=F_{b+1+2m}(h_0(n))$ ogranicza zarówno głębokość, jak i parametr
+każdego węzła. Przy najwyżej $g(M)$ dzieciach i koszcie węzła co najwyżej
+$g(M)$, całe drzewo kosztuje najwyżej $(g(M)+2)^{M+2}$. To funkcja
+pierwotnie rekurencyjna argumentu $M$. Można ją wchłonąć przez zwiększenie
+stałego indeksu w tezie, ponieważ $F_{r+1}(z)\ge F_r(F_r(z))$ dla $z\ge2$.
+\end{proof}
+
+\begin{proof}[Dowód twierdzenia~\ref{tw:main}]
+Poprawność daje lemat~\ref{lem:correct}. Dla ustalonego $m$ poziom hierarchii
+w lemacie~\ref{lem:time} jest stały. W ogólności $m\le n$, więc dla
+$h_1(n)=\max(h(n),c+2n)$ otrzymujemy czas $F_\omega(h_1(n))$.
+
+Dla dolnej granicy bierzemy P-trudny problem silnej bisymilarności stanów
+skończonego systemu przejść z widocznymi etykietami~\cite{sawa}. Stan $s$
+staje się typem $X_s$, a krawędź $s\st a t$ regułą $X_s\st a X_t$.
+Dodajemy wspólną świeżą akcję $X_s\st{\#}0$ dla każdego $s$. Każdy typ
+ma teraz normę jeden. Bisymulację wejścia przenosimy na singletony i
+dodajemy parę $(0,0)$. Odwrotnie, bisymulacja singletonów musi dopasować
+każdą starą krawędź jej pierwotną etykietą. Nie ma reguł cichych, więc
+otrzymujemy dokładnie silną bisymulację wejścia. Konstrukcja wypisuje
+reguły kolejno w pamięci logarytmicznej.
+\end{proof}
+
+\paragraph{Dlaczego dolna granica dla słabej bisymilarności nie przechodzi wprost.}
+W redukcji z sumy podzbioru~\cite[§4.2.1]{stribrna} dla liczb $1,1$ i celu
+$2$ po rozwinięciu deterministycznych liczników dostajemy
+\[
+ A\st a0,\quad Y\st\tau A,\quad Y\st\tau 2A,\quad
+ P\st\tau 2Y,\quad Q\st\tau P,\quad Q\st\tau 4A .
+\]
+Słaba gra dopuszcza dopasowanie $Q\st\tau4A$ przez $P\sil4A$, a
+pozostałe ruchy dają wspólne stany. W grze rozgałęziającej ostatni krok
+odpowiedzi musi prowadzić od normy $2$ do normy $4$, gdzie norma liczy
+minimum akcji widocznych do opróżnienia procesu. Każdy cichy krok dostępny
+z $P$ lub jego cichych następców zwiększa normę najwyżej o jeden.
+
+\paragraph{Formalizacja.}
+W projekcie Lean plik \path{BranchingComplexity/Main.lean} zawiera
+twierdzenie \texttt{normedBPP\_complexity}. Jego przesłanki obejmują
+ograniczenie CHL i arytmetyczne procedury lokalne wraz z ich kosztem.
+Kod sprawdza poprawność przeszukiwania, jego zakończenie, oszacowanie
+czasu oraz osobno redukcję dolnej granicy. Zależności i polecenie budowania
+opisuje \href{README.md}{\path{README.md}}.
+
+\begin{thebibliography}{9}
+\bibitem{chl}
+W. Czerwiński, P. Hofman, S. Lasota,
+\emph{Decidability of Branching Bisimulation on Normed Commutative
+Context-Free Processes}, Theory of Computing Systems 55 (2014), 136--169.
+\href{https://doi.org/10.1007/s00224-013-9505-9}{Artykuł.}
+\bibitem{leroux}
+J. Leroux, \emph{Compiling Petri Net Mutual Reachability in Presburger},
+2022. \href{https://arxiv.org/abs/2210.09931}{Pełna wersja.}
+\bibitem{vss}
+K. N. Verma, H. Seidl, T. Schwentick,
+\emph{On the Complexity of Equational Horn Clauses}, CADE 2005.
+\href{https://www2.in.tum.de/bib/files/Verma05Complexity.pdf}{Artykuł.}
+\bibitem{klaedtke}
+F. Klaedtke, \emph{Bounds on the Automata Size for Presburger Arithmetic},
+ACM Transactions on Computational Logic 9 (2008).
+\href{https://arxiv.org/abs/cs/0506008}{Artykuł.}
+\bibitem{ffss}
+D. Figueira, S. Figueira, S. Schmitz, P. Schnoebelen,
+\emph{Ackermannian and Primitive-Recursive Bounds with Dickson's Lemma},
+LICS 2011. \href{https://arxiv.org/abs/1007.2989}{Pełna wersja.}
+\bibitem{schmitz}
+S. Schmitz, \emph{Complexity Hierarchies Beyond Elementary},
+ACM Transactions on Computation Theory 8 (2016).
+\href{https://arxiv.org/abs/1312.5686}{Pełna wersja.}
+\bibitem{sawa}
+Z. Sawa, P. Jančar, \emph{Behavioural Equivalences on Finite-State Systems
+are PTIME-hard}, Computing and Informatics 24 (2005), 513--528.
+\href{https://www.cai.sk/ojs/index.php/cai/article/view/397}{Artykuł.}
+\bibitem{stribrna}
+J. Stříbrná, \emph{Decidability and Complexity of Equivalences for Simple
+Process Algebras}, University of Edinburgh, 1998.
+\href{https://www.lfcs.inf.ed.ac.uk/reports/99/ECS-LFCS-99-408/ECS-LFCS-99-408.pdf}{Rozprawa.}
+\end{thebibliography}
+\end{document}

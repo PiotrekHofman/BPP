@@ -1,4 +1,3 @@
-% !TeX program = pdflatex
 % !TeX encoding = UTF-8
 \documentclass[a4paper,10pt]{article}
 \usepackage[T1]{fontenc}
@@ -11,8 +10,8 @@
 \usepackage{microtype}
 \usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{
- pdftitle={Strategie dowodu i pomysły},
- pdfsubject={Norma zero, identyczność słabej bisymilarności i presburgerowska ranga Spoilera},
+ pdftitle={Ground knowledge},
+ pdfsubject={Znane wyniki i założenia dotyczące słabej bisymulacji BPP},
  pdfauthor={},
  pdfkeywords={BPP, słaba bisymulacja, Spoiler, ranga, arytmetyka Presburgera}
 }
@@ -30,7 +29,7 @@
 \begin{document}
 \fontsize{10.5}{12.7}\selectfont
 {\centering\fontsize{16}{19}\selectfont\bfseries
-Strategie dowodu i pomysły\par}
+Ground knowledge\par}
 
 W tym projekcie badamy rozstrzygalność słabej bisymulacji dla BPP
 (Basic Parallel Processes).
@@ -124,21 +123,16 @@ W tym projekcie badamy rozstrzygalność słabej bisymulacji dla BPP
 Jeśli dowodzimy rozstrzygalności to uzasadnione jest ograniczenie się do podklas BPP.
 \begin{itemize}
     \item Norma $0$.
-    \item Brak cichej generacji.
-    \item Bisymulacja równa identyczności. (to założenie można pomijać jeśli szukamy przykładów gramatyk BPP dla niektórych hipotez). 
+    \item Istnieje porządek liniowy na nieterminalach taki, że dla każdej
+    reguły $X\xrightarrow{\tau}\alpha$ zachodzi $\alpha<_{\rm lex}X$.
+    Porównujemy liczności od największego typu. Prawa strona może zawierać
+    wiele tokenów, każdy typu mniejszego od $X$.
+    \item Identyczność słabej bisymilarności jest dodatkowym założeniem
+    roboczym. Przy wynikach korzystających z niego zaznaczamy to jawnie.
 \end{itemize}
 
 
-\section{Pomysły}
-W pracach o BPP wykorzystuje się semiliniowość relacji słabej bisymulacji,
-a więc jej definowalność w arytmetyce Presburgera. Sama ta własność nie daje
-jednak efektywnego opisu relacji ani presburgerowskiej strategii Spoilera.
-Dlatego badamy strategie oraz rangi: funkcje z par konfiguracji w liczby
-porządkowe, które ściśle maleją po rundzie gry zgodnej ze strategią
-wygrywającą Spoilera.
-
-Fakty są opisane tutaj, a konkretne dowody znajdują się w odpowiednich plikach w tym projekcie.
-\subsection{Wyniki dowiedzione i granice obecnych dowodów}
+\section{Ustalone wyniki i granice obecnych dowodów}
 
 \begin{itemize}
     \item \textbf{Ograniczona wysokość aproksymantów nie daje jeszcze algorytmu.}
@@ -187,10 +181,12 @@ Fakty są opisane tutaj, a konkretne dowody znajdują się w odpowiednich plikac
     ma ten sam indeks aproksymacji. Nie należy też zakładać, że przykłady
     dolnych ograniczeń spełniają dodatkowe założenie braku cichej generacji
     ani przenosić ich automatycznie na aproksymanty Parikh.
-    \item \textbf{Brak cichej generacji wymusza stabilizację każdej pary na
-    poziomie $\omega$.} Każda ustalona słaba odpowiedź ma wtedy tylko
-    skończenie wiele wyników: po cichych krokach rozmiar nie rośnie, a
-    pojedynczy widoczny krok zwiększa go najwyżej o stałą zależną od gramatyki.
+    \item \textbf{Spadek leksykograficzny w krokach cichych daje zbieżność
+    aproksymantów na poziomie $\omega$.} Przy numeracji typów od najmniejszego
+    można nadać $X_i$ wagę $B^{i-1}$, gdzie $B\ge2$ przekracza długości
+    prawych stron reguł cichych. Każdy krok cichy zmniejsza sumę wag,
+    a pojedynczy krok widoczny zwiększa ją najwyżej o stałą zależną od gramatyki.
+    Stąd każdy ustalony słaby krok ma skończenie wiele możliwych wyników.
     Operator aproksymacji zachowuje więc przekroje malejących ciągów
     przeliczalnych i $\approx_\omega=\approx$. Nie wynika stąd wspólny
     skończony próg dla wszystkich konfiguracji: w przykładzie z dwiema
@@ -207,35 +203,6 @@ Fakty są opisane tutaj, a konkretne dowody znajdują się w odpowiednich plikac
     \(c\). Z pustej części \(\gamma\) druga kopia \(B\) musi dostarczyć \(C\)
     do ostatniego kroku \(c\), więc wpis \(2\) w tabeli zużycia jest poprawny.
     Ten konkretny zarzut nie obala strategii ani jej ograniczenia dolnego.
-\end{itemize}
-\subsection{Podejścia}
-
-\begin{itemize}
-\item Ranga nie może być funkcją afiniczną zależną od konfiguracji. Patrz EXAMPLES/Gramatyka BPP bez dodatniej rangi liniowej.tex
-\item \textbf{Przykład spełniający brak cichej generacji.}
-W gramatyce z pliku
-\emph{Gramatyka BPP bez dodatniej rangi liniowej.tex} mamy
-$r(p_n,q_n)=n+2$, gdzie $p_n=nA$, $q_n=nB$, dla $n\ge1$.
-Aproksymanty nie mają wspólnego skończonego
-progu, a promień $(nA,nB)$ ma liniową rangę. Przykład nie dowodzi
-uniwersalnej hipotezy. Poprzedni przykład long--long z rangą $\omega$
-zawiera cichą generację i nie spełnia obecnych założeń.
-\item \textbf{Kierunki badania hipotezy liniowego wzrostu.}
-Najbardziej obiecujące są: (i) znaleźć promień w dziedzinie strategii
-przez semiliniowość lub lemat pompowania; (ii) oszacować współczynniki
-kanonicznej rangi aproksymacyjnej, a nie dowolnie przeskalowanej rangi;
-(iii) udowodnić lemat przenoszenia strategii po dodaniu wspólnego
-kontekstu i z niego uzyskać ograniczony przyrost rangi; (iv) wzmocnić
-argument Dicksona o kontrolę rozmiaru konfiguracji. Każdy kierunek ma
-istotną lukę do zamknięcia; szczegóły wraz z ostrzeżeniami są w osobnym
-pliku.
-\item \textbf{Pozostała luka dla braku globalnego progu.}
-Przy braku cichej generacji każda para ma rangę skończoną, ale rangi mogą
-być nieograniczone na całej przestrzeni konfiguracji. Trzeba znaleźć
-promień i wykazać jednostajny przyrost rangi przy dodawaniu kolejnego
-okresu. Skończona liczba odpowiedzi dla każdego ustalonego ataku pomaga,
-lecz nie daje sama ograniczenia $O(n)$. aaa
-
 \end{itemize}
 
 \end{document}

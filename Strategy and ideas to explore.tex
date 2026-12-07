@@ -1,0 +1,792 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[polish]{babel}
+\usepackage[margin=18mm,top=16mm,bottom=16mm]{geometry}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Strategy and ideas to explore},
+ pdfsubject={Otwarte strategie i kierunki dalszego badania},
+ pdfauthor={},
+ pdfkeywords={BPP, słaba bisymulacja, Spoiler, ranga, arytmetyka Presburgera}
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlist[enumerate]{nosep,leftmargin=5mm,label=\arabic*.}
+\newcommand{\sect}[1]{\par\vspace{5pt}\textbf{#1}\par\nobreak}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\ind}{\mathbf{1}}
+\theoremstyle{definition}
+\newtheorem{twierdzenie}{Twierdzenie}
+\newtheorem{lemat}{Lemat}
+\newtheorem{wniosek}{Wniosek}
+\newcommand{\slaby}[1]{\mathrel{\overset{#1}{\Longrightarrow}}}
+\begin{document}
+\fontsize{10.5}{12.7}\selectfont
+{\centering\fontsize{16}{19}\selectfont\bfseries
+Strategy and ideas to explore\par}
+
+\section{Strategia i pomysły do sprawdzenia}
+W pracach o BPP wykorzystuje się semiliniowość relacji słabej bisymulacji,
+a więc jej definowalność w arytmetyce Presburgera. Sama ta własność nie daje
+jednak efektywnego opisu relacji ani presburgerowskiej strategii Spoilera.
+Dlatego badamy strategie oraz rangi: funkcje z par konfiguracji w liczby
+porządkowe, które ściśle maleją po rundzie gry zgodnej ze strategią
+wygrywającą Spoilera.
+
+\subsection{Kierunki badań}
+\begin{itemize}
+\item \textbf{Kierunki badania hipotezy liniowego wzrostu.}
+Najbardziej obiecujące są: (i) znaleźć promień w dziedzinie strategii
+przez semiliniowość lub lemat pompowania; (ii) oszacować współczynniki
+kanonicznej rangi aproksymacyjnej, a nie dowolnie przeskalowanej rangi;
+(iii) udowodnić lemat przenoszenia strategii po dodaniu wspólnego
+kontekstu i z niego uzyskać ograniczony przyrost rangi; (iv) wzmocnić
+argument Dicksona o kontrolę rozmiaru konfiguracji. Każdy kierunek ma
+istotną lukę do zamknięcia; szczegóły wraz z ostrzeżeniami są w osobnym
+pliku.
+\item \textbf{Pozostała luka dla braku globalnego progu.}
+Przy braku cichej generacji każda para ma rangę skończoną, ale rangi mogą
+być nieograniczone na całej przestrzeni konfiguracji. Trzeba znaleźć
+promień i wykazać jednostajny przyrost rangi przy dodawaniu kolejnego
+okresu. Skończona liczba odpowiedzi dla każdego ustalonego ataku pomaga,
+lecz nie daje sama ograniczenia $O(n)$.
+
+
+\item \textbf{Strategia schodzenia po promieniu.}
+Niech $h(p,q)$ będzie kanoniczną rangą Spoilera zdefiniowaną jako
+\[
+ h(p,q)=\min\{k\ge1:(p,q)\notin\approx_k\}
+\]
+dla każdej nierównoważnej pary przy braku cichej generacji. Każdy atak
+świadczący o tej randze po dowolnej odpowiedzi prowadzi do pozycji o
+randze co najwyżej $h(p,q)-1$. Strategię budujemy na półprostej
+\[
+ z_n=z_0+n v,\qquad v\ne0,\qquad n\in\mathbb N,
+\]
+i wymagamy, by przejście od $z_n$ do $z_m$ z $m<n$ trwało co najwyżej
+$C(n-m)$ rund.
+
+Rozważany schemat faz wymaga uzasadnienia dla wszystkich odpowiedzi Duplikatora.
+\begin{enumerate}
+\item \textbf{Normalizuj typ odpowiedzi.}
+      Spoiler wybiera atak i rozbija zbiór możliwych odpowiedzi Duplicatora
+      na skończoną liczbę składników semiliniowych. Dla każdego składnika
+      ustala, jak zmienia się liczba okresów $v$.
+\item \textbf{Usuń jeden okres.}
+      Spoiler powtarza tę samą widoczną akcję, dopóki odpowiedź nie może
+      zastąpić usuniętego okresu innymi kopiami tego samego okresu.
+      Brak cichej generacji ogranicza i unormowuje liczbę możliwych
+      odpowiedzi w jednym bloku.
+\item \textbf{Sprawdź nierównoważność po każdej odpowiedzi.}
+      Jeśli choć jedna odpowiedź prowadzi do pary bisymilarnej, Duplikator
+      może odtąd bronić się bez końca. Trzeba wtedy zmienić wcześniejszy wybór ataku.
+\item \textbf{Pomniejsz indeks $n$.}
+      Po jednym bloku pozycja ma postać $z_{n-c}+u$, gdzie $u$ jest
+      wspólnym, ograniczonym kontekstem, albo ma większy spadek rozmiaru.
+      Powtórzenie bloku usuwa kolejne okresy $v$. Każda odpowiedź prowadzi
+      do pozycji nierównoważnej i o mniejszej randze.
+\end{enumerate}
+
+Jeśli jeden etap $z_n\to z_{n-c}$ trwa co najwyżej $Cc$ rund, indukcja
+daje
+\[
+ h(z_n)\le h(z_{n_0})+C'(n-n_0)=O(n).
+\]
+
+\textbf{Krytyczna luka.}
+Powyższe kroki nie dowodzą istnienia stałej $C$. Potrzebny jest lemat:
+dla pewnej półprostej istnieje atak normalizujący, którego odpowiedzią
+po jednym bloku jest albo pozycja o ściśle mniejszym rozmiarze, albo
+pozycja na tej samej półprostej z indeksem pomniejszonym co najmniej o~$1$.
+Odpowiedź nie może pozostawić bieżącej pary bez nowej rozróżnialności ani
+umożliwiać nieskończonego powrotu do tego samego typu.
+
+\textbf{Konkretna wersja lematu o wyciśnięciu.}
+Niech $\ell(n)=z_0+n(v_p,v_q)$ będzie półprostą i załóżmy, że każdy
+$\ell(n)$ jest rozróżnialny. Wyciśnięciem nazwiemy skończony zbiór rund
+Spoilera o następujących własnościach:
+\[
+ \ell(n)\ \Longrightarrow_{\mathrm{Spoiler}}^*\ \ell(n-c),\qquad c\ge1,
+\]
+gdzie strzałka oznacza, że każda odpowiedź Duplicatora prowadzi albo do
+$\ell(n-c)$, albo do pozycji o ściśle mniejszej randze i wspólnym, ograniczonym
+kontekście. Blok musi ponadto mieć długość ograniczoną przez $c$, ze stałą
+$C$ niezależną od $n$, oraz nie może pozostawić konfiguracji bisymilarnej
+dwóm wcześniejszym konfiguracjom w tym samym bloku.
+
+Takiego wyciśnięcia nie otrzymujemy z samego pompowania konfiguracji.
+Jednocześnie trzeba wymusić pompowanie fragmentu strategii: każda użyta
+reguła cicha lub widoczna jest powtarzana na identycznym wektorze okresu,
+a odpowiedzi przeskakujące z jednego składnika semiliniowego do drugiego
+muszą być dopuszczone tylko skończenie wiele razy. Semiliniowość odpowiedzi
+po ustalonym słabym kroku, wzmocniona obcinaniem do progu zależnego od
+liczby rund, jest naturalnym narzędziem do wydzielenia takiego wspólnego
+okresu.
+
+Niech $T(n,k)$ będzie zbiorem pozycji osiągalnych po $k$ rundach od
+$\ell(n)$. Standardowe wyciśnięcie Dicksona prześledziłoby maksymalne
+składniki $T(n,k)$ dla $n$ rosnącego i zamieniłoby powtarzający się typ
+na okres $v$, usuwając skrajne kopie. Lemat byłby spełniony, gdyby dla
+pewnego $n_0$ można było wybierać ten sam typ dla wszystkich $n\ge n_0$
+i jeśli odpowiedź Duplicatora nie zmniejszała typu, to musiała faktycznie
+pomniejszać jedną z współrzędnych okresu $v$.
+
+\textbf{Schemat dowodu przez wyciśnięcie.}
+\begin{enumerate}
+\item Przy ustalonym $k$ obetnij konfiguracje na progu $c_k$ i znajdź
+      jedno powtarzające się maksimum dla $\ell(n)$ przy $n$ nieskończenie
+      wielu.
+\item Wydziel odpowiedni wektor okresu $v$ i sprawdź, że ten sam okres
+      występuje we wszystkich odpowiedziach na kolejnych blokach.
+\item Usuń jeden egzemplarz $v$ na zmianę wspólnego okresu i usuń z
+      konfiguracji wszystkie odpowiedzi, które powtarzają ten sam typ
+      bisymilarny.
+\item Powtórz wyciśnięcie aż osiągnięty zostanie mały indeks $n_0$.
+      Stała liczba rund na jeden okres daje ograniczenie $O(n-n_0)$.
+\end{enumerate}
+
+To podejście jest obiecujące, ponieważ zamienia dowolnie szybki wzrost
+rangi w powtarzalny diagram stanu i odpowiadającej mu strategii. Nie
+zamienia ono jednak nieudowodnionego pomysłu w twierdzenie: dla BPP trzeba
+pokazać, że wspólny okres odpowiedzi rzeczywiście prowadzi do malejącego
+indeksu $n$ i że wycięcie nie pomija bisymilarnych pozycji.
+
+\textbf{Bardziej dokładna próba: wyciśnięcie aproksymacyjnego
+świadka.}
+Dla $z_n$ i $k<h(z_n)$ Duplikator ma pozycję reagującą na każdy atak
+Spoilera tak, aby przetrwać jeszcze $k-1$ rund. Zbierzmy jeden taki
+naśladujący wybór dla każdej rundy i nazwijmy go świadkiem głębokości
+$k$. W każdym kroku świadek składa się ze skończonej konfiguracji po
+silnym ataku Spoilera i słabym kroku Duplicatora.
+
+Zobowiązanie dowodu brzmiałoby:
+\[
+ \tag{P}
+ \exists n_0,C,\forall n\ge n_0,\ \exists k<n,\ k\ge n-C:
+ \text{ świadek dla }z_n\text{ można zmapować na świadek dla }z_k.
+\]
+Oznaczałoby to, że głębokość strategii na końcu możemy zmniejszać o
+jeden okres, bez zmiany liczby rund ponad stałą. Nie wynika to jednak
+z obcinania $\operatorname{cap}_{c_k}$: obcięcie zachowuje wynik
+aproksymacji dla ustalonego $k$, ale nie mapuje jednej rozgrywki na
+następną, gdy $k$ rośnie wraz z $n$.
+
+Jedną wadliwą próbę można łatwo wskazać. Gdyby przyjmować, że powtarzający
+się stan świadectwa występuje po co najwyżej $d$ rundach, wycięcie jednego
+okresu skracałoby $n$ o~$1$. Ten argument jest tylko restrykcją automatu
+nad wektorami postaci $n v+w$ i nie bierze pod uwagę odpowiedzi
+Duplicatora. Obie strony mogą jednocześnie zmieniać składniki, a powtarzający
+się stan może być osiągnięty dopiero po słabych krokach rozwijających
+inne nietermininale. Zatem powtarzalny stan nie implikuje sam malejącego
+indeksu.
+
+Ograniczenie aproksymacyjne pozwala powiedzieć więcej. Przy ustalonym
+$k$ dla wszystkich dostatecznie dużych $n$ zachodzi
+\[
+ z_n\in\approx_k
+ \quad\text{lub}\quad
+ z_n\notin\approx_k .
+\]
+Próg stabilizacji dla ustalonego $k$ nie kontroluje głębokości
+rozróżnienia w funkcji $n$. Przy przyjętej konwencji $z_n\notin\approx_n$
+oznacza $h(z_n)\le n$, co jest szczególnym liniowym ograniczeniem górnym.
+
+\end{itemize}
+\subsection{Zejście od stożka do małej konfiguracji}
+
+Zakładamy normę zero i ustalony porządek typów, ściśle malejący w każdej
+regule cichej. Piszmy $R=\operatorname{long}$, $s(p,q)=1+|p|+|q|$.
+Z porównania gier w \emph{Currently explored approach} wynika, że do
+hipotezy liniowej dla obu rang wystarczy oszacować $R$. Z lematu o izolacji
+w \emph{Rangach przy cichym kasowaniu} wynika, również dla cichych zamian
+typów, że dla każdego całkowitego $b\ge0$ istnieje skończona stała $B_b$ taka, że
+\[
+  p\not\approx q,\quad \min(|p|,|q|)\le b
+       \quad\Longrightarrow\quad R(p,q)\le B_b .
+\]
+Wystarczy wziąć maksimum ograniczeń dla skończenie wielu konfiguracji rozmiaru
+co najwyżej $b$. Można też stosować to oszacowanie do postaci normalnych,
+bo $R$ zależy tylko od klas bisymilarności.
+
+\textbf{Wszystkie bezpieczne ataki z ustalonej pary.}
+Niech $S_a(x)=\{y:x\overset a\Longrightarrow y\}$ będzie zbiorem celów słabego
+kroku, także dla $a=\tau$. Z lewej strony pary $(p,q)$ bezpieczne są dokładnie
+ataki o etykiecie $a$ i celu
+\[
+ u\in S_a(p),\qquad [u]_\approx\notin\{[v]_\approx:v\in S_a(q)\}.
+\]
+Z prawej zamieniamy $p,q$. W grze \emph{short--long} jedynie pierwszy zbiór
+ograniczamy do wyników silnych kroków. Brak odpowiedzi oznacza natychmiastową
+wygraną. Z pary bisymilarnej zbiór bezpiecznych ataków jest pusty. Z każdej
+nierównoważnej pary zawiera co najmniej atak optymalny.
+
+Jest to algorytm dla każdej podanej pary. Wyliczamy skończone zbiory wyników
+kroków i rozstrzygamy bisymilarność porównywanych celów. Ujemną odpowiedź
+wykryje skończony aproksymant, bo w naszej klasie każdy słaby krok ma skończenie
+wiele wyników. Odpowiedź dodatnią wykrywa półalgorytm dla BPP. Można równolegle
+przeglądać formuły Presburgera i sprawdzać, czy opisują słabą bisymulację
+zawierającą parę. Sama relacja $\approx$ jest semiliniowa, a warunki na kroki
+są efektywnie presburgerowskie. Tę metodę oraz rozstrzygalność skończonych
+aproksymantów opisują \href{https://arxiv.org/pdf/1208.2751}{Hofman i Totzke, §3--4}.
+
+Przy normie zero każdy atak, na który istnieje odpowiedź, dopuszcza też
+odpowiedź do $0$, bo na końcu Duplikator może cicho usunąć pozostałe tokeny. Jeżeli
+atak był bezpieczny, to $u\not\approx0$ i $R(u,0)=1$. Istotnie, z $u$ musi
+być dostępna jakaś słaba akcja widoczna, bo inaczej $u$ i wszystkie jego
+ciche następniki byłyby bisymilarne z $0$.
+
+\emph{Ruch podnoszący rangę.}
+Weźmy $X\xrightarrow{\tau}0$, $X\xrightarrow a0$, $X\xrightarrow b2X$.
+Obie rangi pary $iX,jX$ przy $i>j$ wynoszą $j+1$. Powtarzanie silnego $a$
+daje górne ograniczenie. Dla dolnego wystarcza indukcja dla gry \emph{long--long}.
+Przy co najmniej $k\ge1$ tokenach po obu stronach każdy cel ataku o rozmiarze
+poniżej $k-1$ można dopasować dokładnie. Przy większym celu można odpowiedzieć
+z zachowaniem co najmniej $k-1$ tokenów, bo słabe wyniki z $i>0$ tworzą dla
+etykiet $\tau,a,b$ odpowiednio przedziały $[0,i]$, $[0,i-1]$, $[0,i+1]$.
+Z $((n+1)X,nX)$ dla $n\ge1$ silny atak $b$ do $(n+2)X$ jest bezpieczny.
+Odpowiedź $(n+1)X$ podnosi rangę z $n+1$ do $n+2$, a odpowiedź $0$ daje
+rangę $1$. Powtarzanie pierwszego wyboru daje nieskończoną rozgrywkę z samych
+bezpiecznych ataków, w której $R/s=1/2$ w każdej rundzie.
+
+\emph{Jedna reguła wzdłuż wspólnego kontekstu.}
+Dla $z(n,m)$ z twierdzenia o stożku ustalmy $m\ge1$. Dla $n\ge1$ zbiory
+silnych reguł dostępnych po każdej stronie są stałe, bo nie zmieniają się nośniki
+konfiguracji. Jeśli reguła z wybranej strony dopuszcza bisymilarną odpowiedź
+przy $n$, to dodanie wspólnego $e$ daje taką odpowiedź również przy $n+1$.
+Skończone zbiory bezpiecznych silnych reguł wraz ze stroną ataku maleją więc
+względem $n$. Każdy jest niepusty, gdyż $z(n,m)$ ma skończoną rangę
+\emph{short--long}. Stąd pewna jedna reguła jest bezpieczna ze wskazanej strony
+dla wszystkich $n\ge1$. Wybrana reguła może zależeć od $m$.
+Co więcej, od pewnego $m$ wybór może zależeć tylko od jego reszty modulo
+ustaloną liczbę. Dla każdej reguły i strony zbiór tych $m$, dla których
+atak jest bezpieczny dla wszystkich $n\ge1$, jest bowiem presburgerowski
+z powyższego opisu, a więc ostatecznie okresowy. Wspólny okres skończenie
+wielu tych zbiorów daje tezę. Jest to wybór pierwszego ruchu z zadanej rodziny
+par. Po odpowiedzi przeciwnika nowa para może leżeć poza tą rodziną.
+
+\textbf{Warunek sprzeczności.}
+Z zaprzeczenia hipotezy twierdzenie o stożku daje ciąg $z_j$ taki, że
+$R(z_j)<\infty$ i $R(z_j)/s(z_j)\to\infty$. Z pozycji o randze
+$r\ge2$ na każdy bezpieczny atak istnieje odpowiedź o skończonej randze co
+najmniej $r-1$. Wynika to ze strategii Duplikatora na $r-1$ rund.
+Przy optymalnym ataku Spoilera największa ranga odpowiedzi wynosi dokładnie
+$r-1$. Dla kolejnych tak wybranych odpowiedzi po $t$ rundach mamy
+\[
+                      R(w)\ge R(z_j)-t .
+\]
+Gdyby dla dowolnie dużych $j$ można było wykazać istnienie takiej gałęzi
+z $t\le A s(z_j)$ i $\min(|p_w|,|q_w|)\le b$ dla jednych stałych $A,b$,
+otrzymalibyśmy $B_b\ge R(z_j)-A s(z_j)\to\infty$. Wystarczy zatem ograniczyć
+jedną stronę. Strategia wymuszająca takie zejście przy każdej odpowiedzi
+również wystarczy, o ile gwarantuje wygraną lub nierównoważność na końcu.
+
+\textbf{Udowodniona redukcja przez ruchy ciche.}
+Niech $W$ będzie dodatnią całkowitą wagą z lematu o postaci normalnej
+w \emph{Currently explored approach}. Każdy silny krok cichy zmniejsza $W$
+o co najmniej jeden, a normalizacja nie zwiększa $W$. Dla $z=(p,q)$ połóżmy
+$P(z)=W(p)+W(q)$. Z każdej pary nierównoważnej można w co najwyżej $P(z)$
+rundach dojść po pewnej gałęzi do normalnej pary $w$ takiej, że
+\[
+ R(z)-P(z)\le R(w)<\infty,\qquad P(w)\le P(z),
+\]
+a na każdy atak złożony z co najmniej jednego kroku cichego z którejkolwiek
+strony $w$ istnieje cicha odpowiedź prowadząca do pary bisymilarnej.
+
+\emph{Dowód.} Normalizujemy obie strony. Dopóki istnieje bezpieczny niepusty
+atak cichy, gramy go i wybieramy odpowiedź zachowującą rangę co najmniej
+$r-1$. Przy $r=1$ możemy wybrać pustą odpowiedź, ponieważ atak jest cichy
+i bezpieczny. Ponownie normalizujemy. W każdej takiej rundzie $P$ maleje
+co najmniej o jeden. Zakończenie daje dokładnie żądaną własność. Ponieważ
+$P(z)\le (\max_X W(X))(s(z)-1)$ i $s(w)\le1+P(w)$, zastosowanie redukcji
+do ciągu $z_j$ zachowuje nieograniczony iloraz rangi przez rozmiar, nawet
+gdy otrzymane pary leżą poza stożkiem. W tych parach każdy optymalny atak
+musi być widoczny. Pusty atak cichy można dopasować pozostaniem w tej samej parze.
+
+\textbf{Postać pierwszego ataku po redukcji.}
+W takiej parze każdy bezpieczny atak widoczny z konfiguracji $p$ ma postać
+\[
+ p=c+Y\ \xrightarrow{a}\ c+\alpha\ \xrightarrow{\tau^*}\ c+\gamma,
+ \qquad Y\xrightarrow{a}\alpha,\quad \alpha\xrightarrow{\tau^*}\gamma .
+\]
+Wszystkie tokeny $c$ pozostają na miejscu. Istotnie, gdyby atak miał realizację
+z niepustym cichym początkiem $p\xrightarrow{\tau^+}p'$, druga strona mogłaby
+cicho dojść do klasy $p'$ i z niej dopasować resztę ataku bisymilarnie.
+Jeżeli po akcji $a$ jakiś token kontekstu wykonuje krok cichy, pierwszy taki
+krok można przesunąć przed akcję, bo działa na innym tokenie. Daje to wykluczoną
+realizację z cichym początkiem. Dowód działa w obu kierunkach ataku.
+W szczególności surowy wynik ataku ma rozmiar co najmniej $|p|-1$. Dla każdego
+$Y$ par $(a,\gamma)$ do sprawdzenia jest skończenie wiele i zależą one tylko od
+gramatyki. Po ruchu można znów przejść do postaci normalnych i stosować redukcję
+cichą. Odpowiedź Duplikatora może zmienić wiele tokenów.
+
+Można też wybrać punkt startowy tak, by ograniczyć koszt pierwszej obrony.
+Dla $L\ge1$ weźmy normalną parę o najmniejszej wadze $P$ wśród tych, dla
+których $LP<R<\infty$. Przy ponadliniowym wzroście taka para istnieje dla
+każdego $L$, choć może leżeć poza stożkiem. Każda odpowiedź o skończonej
+randze $R'\ge R-1$ musi po normalizacji mieć wagę $P'\ge P$, ponieważ
+przy $P'<P$ minimalność dałaby $R'\le L(P-1)<R-1$. W szczególności para
+wyjściowa ma opisaną wyżej własność dla ataków cichych. Na pierwszy optymalny
+atak widoczny istnieje więc odpowiedź zachowująca $R-1$, w której łączna
+liczba elementarnych kroków cichych obu stron wynosi co najwyżej $2D$,
+gdzie $D$ ogranicza od góry przyrost wagi na jedną regułę widoczną.
+Istotnie, dwa kroki widoczne mogą dodać najwyżej $2D$ do $P$, a każdy krok
+cichy kosztuje co najmniej jeden. Minimalność wybranej pary pozwala zastosować
+ten argument w pierwszej rundzie.
+
+\textbf{Ograniczenie bezpośredniego zejścia na brzegu stożka.}
+Niech $p_n=p_0+ne$, $q_n=q_0+ne$ będą stronami brzegu $m=1$. Już sama
+nieograniczoność skończonych $R(p_n,q_n)$ wymusza istnienie stałej
+$d\ge1$ takiej, że dla każdego $n\ge d$
+\[
+ q_n\xrightarrow{\tau^*}[p_{n-d}]_\approx,\qquad
+ p_n\xrightarrow{\tau^*}[q_{n-d}]_\approx .
+\]
+Strzałka do klasy oznacza istnienie cichej ścieżki do jej przedstawiciela.
+Gdyby z żadnego $q_f$ nie dało się cicho dojść do klasy $p_0$, Spoiler
+mógłby z $p_n$ usunąć $ne$ i wygrać po każdej odpowiedzi w co najwyżej
+$B_{|p_0|}$ dalszych rundach. To ograniczałoby $R(p_n,q_n)$ dla wszystkich $n$.
+Istnieje więc odpowiednie $f$, a symetrycznie $g$ w przeciwnym kierunku.
+Bierzemy $d=\max(1,f,g)$. Dodatkowe kopie $e$ można usunąć po cichu,
+a następnie dodać wspólny kontekst $(n-d)e$ do obu stron uzyskanej ścieżki
+i użyć kongruencji $\approx$.
+
+W konsekwencji dla $n\ge d$ każdy pojedynczy słaby atak z którejkolwiek strony
+do konfiguracji $u$ takiej, że $|u|+1\le n-d$, dopuszcza odpowiedź bisymilarną.
+Istotnie, prześledźmy potomków początkowych tokenów. Do odtworzenia ataku
+wystarczą te kopie $e$, z których pozostał potomek w $u$, i ewentualnie jedna
+dodatkowa, w której zaszła akcja widoczna. Łącznie jest ich co najwyżej $|u|+1$.
+Z $p_{n-d}$ można więc wykonać ten sam słaby krok do $u$, używając również
+$p_0$ i cicho usuwając zbędne tokeny. Z $q_n$ można najpierw cicho osiągnąć
+klasę $p_{n-d}$, a potem dopasować ten krok słabą bisymulacją. Dowód dla
+ataku z $q_n$ jest symetryczny.
+
+\emph{Przykład.} Weźmy jedynie $X\xrightarrow{\tau}0$ i $X\xrightarrow{a}0$.
+Z pary $((n+1)X,nX)$ każdy niepusty atak cichy można dopasować do identycznej
+konfiguracji. Ranga wynosi $n+1$. Spoiler gra $a$ z większej strony, a obronę
+przez $k$ rund z dwóch stron mających co najmniej $k$ tokenów uzyskujemy
+indukcyjnie. Mały wynik ataku można dopasować dokładnie, a przy wyniku
+co najmniej $k-1$ można pozostawić co najmniej $k-1$ tokenów.
+Po optymalnym pierwszym ataku z większej strony, przy $n\ge1$, odpowiedzi
+$0$ i $(n-1)X$ pozostawiają rangi odpowiednio $1$ i $n$.
+
+\textbf{Pozostająca luka.}
+Trzeba kontrolować rundy widoczne po dojściu do par, w których ruchy ciche
+dopuszczają odpowiedź bisymilarną. Jeżeli $V$ oznacza liczbę widocznych
+rund na gałęzi, $D$ jest maksymalnym dodatnim przyrostem $W$ w jednej regule
+widocznej (lub zerem), a Spoiler pomija puste ataki, to liczba wszystkich rund spełnia
+\[
+                   t\le P(z_j)+(2D+1)V .
+\]
+Każda cicha runda zmniejsza $P$ co najmniej o jeden, a widoczna zwiększa
+je najwyżej o $2D$. Wystarczyłoby więc wzdłuż gałęzi zachowującej wysoką
+skończoną rangę ograniczyć $V$ przez $A s(z_j)$ do chwili, gdy jedna strona
+ma ograniczony rozmiar. Na przykład wystarczyłyby powtarzalne bloki, w których
+po $v_i$ widocznych rundach całkowita waga spada z $P_i$ do $P_{i+1}<P_i$,
+przy $v_i\le A(P_i-P_{i+1})$, aż do osiągnięcia takiej strony. Wtedy
+$\sum_i v_i\le A P(z_j)$. Odpowiedzi użyte w blokach muszą jednocześnie
+zachowywać nierównoważność i tracić co najwyżej jeden poziom rangi na rundę.
+Dotychczasowa redukcja nie daje takiego bloku po przejściu widocznym.
+
+\subsection{Liniowe ograniczenie przy jednym nieograniczonym typie}
+\label{sec:jeden-typ}
+
+Ustalmy skończoną gramatykę BPP o normie zero. Każda reguła cicha zastępuje
+token konfiguracją typów ściśle niższych w ustalonym porządku. Piszemy
+$R=\operatorname{long}$ oraz $s(p,q)=1+|p|+|q|$. Postać normalna $\nu(p)$
+to leksykograficznie najmniejszy przedstawiciel klasy bisymilarności $p$.
+Typ $U$ jest \emph{nieograniczony}, jeśli dla każdego $n$ pewna postać normalna
+zawiera co najmniej $n$ jego kopii. Ponieważ podkonfiguracje postaci normalnych
+są normalne, jest to równoważne normalności $nU$ dla każdego $n\ge0$.
+
+\begin{twierdzenie}[Liniowe ograniczenie rangi]\label{jt:liniowa}
+Jeżeli co najwyżej jeden typ jest nieograniczony, to istnieją stałe gramatyki
+$C,C'$ takie, że dla wszystkich $p\not\approx q$
+\[
+ R(p,q)\le C\bigl(1+\min(|p|,|q|)\bigr),\qquad
+ \operatorname{short}(p,q)\le C'\,s(p,q).
+\]
+\end{twierdzenie}
+
+W dowodzie rozróżniamy po kolei konfiguracje zawierające $0,1,2,\ldots$
+kopii nieograniczonego typu. Wystarczy wykazać, że rozróżnienie kolejnej
+warstwy kosztuje ograniczoną liczbę dodatkowych rund, niezależnie od jej indeksu.
+Pracujemy na grafie klas bisymilarności. Każdą klasę reprezentujemy jej
+postacią normalną, a krawędzią jest słaby krok, także o etykiecie $\tau$.
+
+\begin{lemat}[Półproste postaci normalnych i cele słabego kroku]\label{jt:cele}
+Jeśli $U$ jest jedynym nieograniczonym typem, postacie normalne tworzą
+rozłączną sumę skończonego zbioru $E$ i skończenie wielu półprostych
+$(i,n)=c_i+nU$, gdzie $1\le i\le r$ i $n\ge0$.
+Istnieje wspólny próg $t_0\ge1$ o następującej własności. Ustalmy półprostą
+źródłową $i$ i etykietę $a$. Dla $n\ge t_0$ zbiór celów w $E$ osiągalnych
+z $(i,n)$ jednym słabym krokiem $a$ nie zależy od $n$. Na każdej półprostej $j$ zbiór
+indeksów celów jest albo zawsze pusty, albo równy
+$\{0,\ldots,n+d_{iaj}\}$, gdzie $d_{iaj}$ jest stałe i $t_0+d_{iaj}\ge0$.
+\end{lemat}
+\begin{proof}
+Po usunięciu wszystkich $U$ z postaci normalnej pozostaje jeden ze skończenie
+wielu kontekstów $c$. Dla każdego z nich indeksy $n$, przy których $c+nU$
+jest normalna, tworzą odcinek początkowy. Skończone odcinki dają $E$,
+a nieskończone dają półproste.
+
+Na półprostej docelowej zbiór osiągalnych indeksów też jest odcinkiem
+początkowym. Z osiągniętej klasy $(j,k)$ można bowiem cicho usunąć dowolną
+liczbę spośród $k$ kopii $U$, korzystając z jej normalnego przedstawiciela.
+Jeżeli odcinek jest niepusty, oznaczmy jego koniec przez $f(n)$.
+Dla wagi $W$ z lematu o postaci normalnej w \emph{Currently explored approach}
+oraz ograniczenia $D\ge0$ przyrostu tej wagi w jednej regule widocznej mamy
+\[
+ W(c_j)+f(n)W(U)\le W(c_i)+nW(U)+D.
+\]
+Ta sama nierówność dla każdego osiągalnego indeksu zapewnia istnienie maksimum.
+Dodanie wspólnego $U$ do ruchu daje $f(n+1)\ge f(n)+1$.
+Od pierwszego niepustego odcinka ciąg liczb całkowitych $f(n)-n$ jest zatem
+niemalejący i ograniczony z góry, więc stabilizuje się na wartości $d_{iaj}$.
+Dostępność pojedynczego celu w $E$ także jest niemalejąca względem $n$,
+bo dodatkowe $U$ można usunąć przed ruchem. Skończoność zbioru etykiet,
+półprostych i $E$ daje wspólny próg $t_0$.
+\end{proof}
+
+Dla progu $t$ niech $C_t$ będzie równoważnością, w której każdy element $E$
+i każda konfiguracja $(i,n)$ o $n<t$ tworzą osobną klasę jednoelementową.
+Pozostałe konfiguracje tworzą jedną klasę. Dla relacji $H$ przez $F(H)$
+oznaczamy zbiór par, w których na każdy słaby atak z każdej strony istnieje
+odpowiedź do pary w $H$. Piszemy
+\[
+ P_t^0=C_t,\qquad P_t^{k+1}=C_t\cap F(P_t^k).
+\]
+Jeżeli $H$ jest równoważnością, warunek $F(H)$ oznacza, że dla każdej etykiety
+obie strony mają ten sam zbiór osiągalnych klas $H$. W szczególności wszystkie
+$P_t^k$ są równoważnościami.
+
+\begin{lemat}[Przesunięcie progu]\label{jt:przesuniecie}
+Dla $t\ge t_0$, $n,m\ge t$, $h,k\ge0$ oraz dowolnych półprostych $i,j$ mamy
+\[
+ (i,n)\ P_t^k\ (j,m)
+ \quad\Longleftrightarrow\quad
+ (i,n+h)\ P_{t+h}^k\ (j,m+h).
+\]
+\end{lemat}
+\begin{proof}
+Dla $k=0$ obie strony każdej pary mają indeks co najmniej równy jej progowi,
+więc należą do tej samej klasy. W kroku indukcyjnym ustalmy etykietę
+i porównajmy zbiory klas $P_t^k$ dostępnych po obu stronach.
+
+Dla celów w $E$ wynik porównania zachowuje się po przesunięciu na mocy
+lematu~\ref{jt:cele}. Na ustalonej półprostej docelowej rozważmy najpierw
+indeksy poniżej $t$. Jeśli są na niej cele, to ich część poniżej progu jest
+niepustym odcinkiem od $0$ do $\min(t-1,n+d)$, bo $t_0+d\ge0$.
+Po przesunięciu koniec tego odcinka rośnie dokładnie o $h$, a zbiór pusty
+pozostaje pusty. Ponieważ każdy z tych celów stanowi klasę jednoelementową,
+równość zbiorów klas poniżej progu jest zachowana w obu kierunkach.
+
+Cele o indeksach co najmniej $t$ przechodzą dokładnie na cele o indeksach
+co najmniej $t+h$ przez dodanie $h$ do indeksu. To przesunięcie jest
+bijekcją między zbiorami wszystkich konfiguracji o indeksie co najmniej $t$
+oraz co najmniej $t+h$. Z założenia indukcyjnego zachowuje ono i odzwierciedla równoważność
+ich klas. Równość zbiorów osiągalnych klas zachowuje się więc także w tej części.
+\end{proof}
+
+\begin{lemat}[Koszt rozróżnienia kolejnej warstwy]\label{jt:warstwa}
+Niech $p\equiv_k q$ oznacza, że z pary $(p,q)$ Duplikator może przeżyć $k$ rund
+gry $\operatorname{long}$.
+Istnieją stałe $k_0,K\ge1$ takie, że
+\[
+ \equiv_{k_0+K(t-t_0)}\ \subseteq\ C_t
+ \qquad\text{dla każdego }t\ge t_0.
+\]
+\end{lemat}
+\begin{proof}
+Z lematu o izolacji ustalonej konfiguracji w \emph{Rangach przy cichym kasowaniu}
+można wybrać $k_0$ tak, aby w $\equiv_{k_0}$ wszystkie cele z $E$ i wszystkie
+$(i,n)$ z $n<t_0$ tworzyły klasy jednoelementowe. Można też wybrać $K$ tak,
+aby ten sam warunek w $\equiv_K$ spełniało każde $(i,t_0)$.
+W obu przypadkach bierzemy maksimum dla skończenie wielu konfiguracji.
+
+Mamy $P_{t_0}^K\subseteq\equiv_K$ przez indukcję z monotoniczności $F$
+i $\equiv_{k+1}=F(\equiv_k)$. Stąd $P_{t_0}^K\subseteq C_{t_0+1}$.
+Lemat~\ref{jt:przesuniecie} przenosi rozróżnienie warstwy $t_0$ na każdą
+warstwę $t\ge t_0$, więc $P_t^K\subseteq C_{t+1}$.
+Jeżeli $\equiv_b\subseteq C_t$, to $\equiv_{b+j}\subseteq P_t^j$ dla
+każdego $j\ge0$. Istotnie, aproksymanty maleją, pozostają więc w $C_t$,
+a indukcja po $j$ pozwala zastosować $F$ w każdej kolejnej rundzie.
+Począwszy od $\equiv_{k_0}\subseteq C_{t_0}$, uzyskujemy tezę indukcją po $t$.
+\end{proof}
+
+\begin{proof}[Dowód twierdzenia~\ref{jt:liniowa}]
+Jeżeli każdy typ jest ograniczony, klas jest skończenie wiele i rangi $R$
+nierównoważnych par mają wspólne skończone ograniczenie. W przypadku jednego
+nieograniczonego typu wybierzmy stronę o mniejszym rozmiarze, powiedzmy $p$.
+Gdy $\nu(p)\in E$, bierzemy $t=t_0$. Gdy $\nu(p)=(i,n)$,
+bierzemy $t=\max(t_0,n+1)$. W obu przypadkach $C_t$ rozróżnia $\nu(p)$
+i $\nu(q)$, zatem lemat~\ref{jt:warstwa} ogranicza $R(p,q)$ przez
+$k_0+K(t-t_0)$. Ponieważ $nW(U)\le W(\nu(p))\le W(p)\le |p|\max_X W(X)$,
+otrzymujemy żądane ograniczenie dla $R$. Lemat o porównaniu gier
+w \emph{Currently explored approach} daje
+$\operatorname{short}(p,q)\le W(p)+W(q)+A\,R(p,q)$ ze stałą gramatyki $A$.
+\end{proof}
+
+\begin{lemat}[Normalność konfiguracji z typów nieograniczonych]\label{jt:normalnosc}
+W każdej gramatyce spełniającej założenia podrozdziału każda konfiguracja
+złożona wyłącznie z typów nieograniczonych jest normalna.
+\end{lemat}
+\begin{proof}
+Dla typu $U$ niech $W_{\ge U}$ oznacza sumę wag tokenów typu co najmniej $U$.
+W konstrukcji $W$ z lematu o postaci normalnej każdy krok cichy i każde
+podstawienie normalizujące zmniejsza liczność najwyższego zmienionego typu.
+Waga jednego utraconego tokenu tego typu przewyższa sumę wag tokenów niższych
+na prawej stronie reguły lub podstawienia. Jeśli zmiana zachodzi poniżej $U$,
+wartość $W_{\ge U}$ pozostaje stała. W każdym przypadku $W_{\ge U}$ nie rośnie.
+
+Weźmy dwie różne konfiguracje bisymilarne i oznaczmy przez $U$ najwyższy typ,
+którego liczności się różnią. Zapiszmy te konfiguracje jako $c+\alpha$ i $c+\beta$,
+gdzie $c$ zawiera wszystkie tokeny powyżej $U$ oraz $i=\alpha_U>j=\beta_U$
+po ewentualnej zamianie stron. Kongruencja daje
+$c+n\alpha\approx c+n\beta$ dla każdego $n\ge1$ przez kolejne zastępowanie
+$c+\alpha$ przez $c+\beta$. Z lewej strony można cicho wyizolować $niU$,
+więc prawa może cicho dojść do jego klasy. Gdyby $U$ był nieograniczony,
+konfiguracja $niU$ byłaby normalna. Po tym ruchu i normalizacji mielibyśmy
+\[
+ niW(U)\le W_{\ge U}(c)+njW(U)
+ \qquad\text{dla każdego }n\ge1.
+\]
+Przeczy to $i>j$. Najwyższy typ o różnych licznościach jest więc ograniczony.
+Gdyby konfiguracja złożona z typów nieograniczonych miała leksykograficznie
+mniejszego przedstawiciela, najwyższy zmieniony typ traciłby token w tej
+konfiguracji, więc musiałby być nieograniczony. To daje sprzeczność.
+\end{proof}
+
+\begin{wniosek}[Płaszczyzna postaci normalnych]\label{jt:plaszczyzna}
+Jeżeli dla którejkolwiek z obu rang jej iloraz przez $s(p,q)$ jest nieograniczony
+na parach $p\not\approx q$, to istnieją dwa różne typy $X,Y$, dla których
+wszystkie $iX+jY$, $i,j\ge0$, są normalne i reprezentują parami różne klasy.
+\end{wniosek}
+\begin{proof}
+Twierdzenie~\ref{jt:liniowa} wymusza istnienie co najmniej dwóch typów
+nieograniczonych. Lemat~\ref{jt:normalnosc} daje normalność wszystkich ich
+kombinacji. Różne postacie normalne należą do różnych klas.
+\end{proof}
+
+\subsection{Redukcja do jednej półprostej dla dwóch typów}
+\label{sec:dwa-typy}
+
+Niech $A<X$ będą jedynymi typami gramatyki. Na półprostej najniższego typu
+porównujemy czyste konfiguracje różniące się jednym tokenem. Piszmy
+\[
+                  L_n=R\bigl((n+1)A,nA\bigr),\qquad n\ge0 .
+\]
+
+\begin{twierdzenie}[Redukcja do potęg $A$]\label{dt:redukcja}
+Następujące warunki są równoważne.
+\begin{enumerate}
+\item Istnieje $C_G$ takie, że dla każdych $p\not\approx q$ obie rangi,
+      $R(p,q)$ i $\operatorname{short}(p,q)$, są co najwyżej $C_G s(p,q)$.
+\item Istnieje $C$ takie, że dla każdego $n\ge0$, dla którego
+      $(n+1)A\not\approx nA$, zachodzi $L_n\le C(n+1)$.
+\end{enumerate}
+\end{twierdzenie}
+
+Jeśli dwie różne konfiguracje są bisymilarne, przynajmniej jedna z nich nie
+jest normalna. Wniosek~\ref{jt:plaszczyzna} daje już wtedy warunek~1,
+bo jedyną możliwą płaszczyzną jest zbiór wszystkich $iX+jA$.
+Niech $h$ będzie największym $k$, dla którego $X\slaby{\tau}kA$.
+Gdy $h=0$, wszystkie reguły ciche kasują token i warunek~1 wynika
+z twierdzenia o cichym kasowaniu.
+
+W dalszych lematach dotyczących dwóch typów zakładamy więc, że
+\emph{bisymilarność jest identycznością} i $h\ge1$. Użyjemy oznaczeń
+\[
+   x(p)=p_X,\qquad v(p)=h p_X+p_A,\qquad
+   H_n=R\bigl((n+1)X,nX+hA\bigr).
+\]
+Lemat~\ref{dt:wspolrzedne} sprowadza dowolną parę do porównania na jednej
+z półprostych opisanych przez $L_n$ i $H_n$.
+Lemat~\ref{dt:ciag} wyprowadza liniową granicę dla $H_n$ z granicy dla $L_n$.
+
+\begin{lemat}[Cichy porządek i ranga]\label{dt:porzadek}
+Dla dowolnych konfiguracji $p,r$ zachodzi
+\[
+      p\slaby{\tau}r
+      \quad\Longleftrightarrow\quad x(r)\le x(p)\ \text{ i }\ v(r)\le v(p).
+\]
+Jeżeli $u\slaby{\tau}w\slaby{\tau}z$ i $u\not\approx w$, to $R(u,z)\le R(u,w)$.
+\end{lemat}
+\begin{proof}
+W cichym kroku żadna z dwóch współrzędnych nie rośnie. Dla dowodu w przeciwnym
+kierunku zachowujemy $x(r)$ tokenów $X$, każdy pozostały $X$ zamieniamy na
+$hA$, a następnie kasujemy nadmiar $A$.
+
+Dla każdej etykiety $a$, także $\tau$, zbiory celów $S_a(p)=\{r:p\slaby a r\}$ spełniają
+$S_a(z)\subseteq S_a(w)\subseteq S_a(u)$. Te zawierania zachodzą również
+po przejściu do klas aproksymantu $\equiv_{k-1}$. Jeżeli $u\equiv_k z$ dla
+$k\ge1$, skrajne zbiory klas są równe dla każdej etykiety, więc środkowy jest
+im równy. Zatem $u\equiv_k w$. Przy $k=R(u,w)$ daje to $R(u,z)\le k$.
+\end{proof}
+
+\begin{lemat}[Rozróżnianie dwóch współrzędnych]\label{dt:wspolrzedne}
+Jeżeli $L_t\le C(t+1)$ dla każdego $t\ge0$, to istnieje stała $c$ taka, że
+dla wszystkich $p,q$ zachodzą poniższe oszacowania.
+\begin{enumerate}
+\item Gdy $v(p)\ne v(q)$ i $t=\min(v(p),v(q))$, mamy $R(p,q)\le c(t+1)$.
+\item Gdy $x(p)\ne x(q)$ i $j=\min(x(p),x(q))$, mamy
+      $R(p,q)\le 1+\max\{H_j,\,c(h(j+1)+1)\}$.
+\end{enumerate}
+\end{lemat}
+\begin{proof}
+W pierwszym przypadku Spoiler ze strony o większym $v$ cicho wydziela
+$(t+1)A$. Jeżeli odpowiedź ma postać $iA$, to $i\le t$ i na cichej
+ścieżce od $(t+1)A$ do $iA$ leży $tA$. Lemat~\ref{dt:porzadek} ogranicza
+pozostałą rangę przez $L_t$. Jeżeli odpowiedź zawiera $X$, Spoiler w drugiej
+rundzie wydziela z niej jeden $X$. Odpowiedź z czystej konfiguracji $A$
+różni się od $X$, a więc z lematu o izolacji pozostaje najwyżej $B(X)$ rund.
+Łącznie $R(p,q)\le\max\{1+L_t,\,2+B(X)\}$, skąd wynika pierwsze oszacowanie.
+
+W drugim przypadku Spoiler ze strony o większym $x$ cicho wydziela $(j+1)X$.
+Każda odpowiedź $r$ ma $x(r)\le j$. Jeśli $v(r)\ne h(j+1)$, stosujemy
+pierwsze oszacowanie z $t\le h(j+1)$. Przy $v(r)=h(j+1)$ lemat~\ref{dt:porzadek}
+daje cichą ścieżkę
+\[
+            (j+1)X\slaby{\tau}jX+hA\slaby{\tau}r
+\]
+i ogranicza pozostałą rangę przez $H_j$.
+\end{proof}
+
+\begin{lemat}[Usuwanie wspólnych tokenów ze słabego kroku]\label{dt:krok}
+W dowolnej gramatyce BPP, dla każdej etykiety $a$ (także $\tau$) i $m\ge1$,
+jeśli $p_X\ge m+1$ i $q_X\ge m$, to na konfiguracjach zachodzi
+\[
+               p\slaby a q
+               \quad\Longleftrightarrow\quad p-mX\slaby a q-mX .
+\]
+\end{lemat}
+\begin{proof}
+Wystarczy usunąć jeden token i powtórzyć operację $m$ razy. W lesie
+wyprowadzenia $p\slaby a q$ wybierzmy końcowy liść $X$. Ponieważ początkowych
+tokenów $X$ jest co najmniej dwa, jeden z nich jest korzeniem innego drzewa.
+Przeszczepmy to drzewo w miejsce wybranego liścia. Z początku i z końca
+wyprowadzenia znika po jednym $X$. Wszystkie użyte reguły można wykonać
+w kolejności zgodnej z zależnościami w nowym lesie. Liczba akcji widocznych
+i ich etykieta pozostają takie jak w pierwotnym słabym kroku.
+W przeciwną stronę dodajemy do kroku $m$ nietkniętych tokenów $X$.
+\end{proof}
+
+\begin{lemat}[Zejście do mniejszej liczby tokenów $X$]\label{dt:zejscie}
+Istnieją stałe $k,d$ zależne od gramatyki takie, że dla każdego $n\ge1$
+Spoiler, zaczynając z pary definiującej $H_n$, w co najwyżej $k$ rundach
+wygrywa lub osiąga parę $p\ne q$ spełniającą
+\[
+       \min(x(p),x(q))<n,\qquad \max(v(p),v(q))\le h(n+1)+d .
+\]
+\end{lemat}
+\begin{proof}
+Ustalmy strategię wygrywającą w $k$ rundach z pary $(2X,X+hA)$.
+Dla pary definiującej $H_n$ dodajemy do każdego ataku tej strategii
+wspólny kontekst $(n-1)X$. Na początku obie strony mają co najmniej $n$
+kopii $X$. Po każdej odpowiedzi kontynuujemy symulację, jeżeli obie strony
+nadal spełniają ten warunek.
+
+Źródło odpowiedzi ma zatem co najmniej $n$ kopii $X$. Jeśli jej cel ma
+co najmniej $n-1$ kopii, to lemat~\ref{dt:krok} pozwala odjąć od tej
+odpowiedzi $(n-1)X$ (dla $n=1$ odpowiedź już jest ruchem w grze bazowej).
+Powstaje legalna odpowiedź na atak strategii wygrywającej, więc w grze bazowej
+końce rundy są różne. Po dodaniu kontekstu także są różne.
+Jeśli cel odpowiedzi ma mniej niż $n-1$ kopii, różni się od celu ataku,
+który zachował cały kontekst.
+
+Gdyby w $k$ rundach Duplikator zawsze odpowiadał i obie strony wciąż miały
+co najmniej $n$ kopii $X$, wszystkie odpowiedzi dawałyby obronę przez $k$ rund
+w grze bazowej. Stąd wygrana lub żądany spadek liczności. Początkowa wartość
+$v$ obu stron wynosi $h(n+1)$. W jednym słabym kroku może wzrosnąć najwyżej
+o stałą $D_v=\max(\{0\}\cup\{v(\alpha)-v(Y):Y\xrightarrow a\alpha,\ a\ne\tau\})$.
+Wystarczy przyjąć $d=kD_v$.
+\end{proof}
+
+\begin{lemat}[Oszacowanie ciągu pomocniczego]\label{dt:ciag}
+Jeżeli $L_n=O(n+1)$, to $H_n=O(n+1)$.
+\end{lemat}
+\begin{proof}
+Zastosujmy lemat~\ref{dt:zejscie} dla $n\ge1$. Jeśli gra trwa dalej, to
+$j=\min(x(p),x(q))<n$. Gdy wartości $v$ są różne, pierwsza część
+lematu~\ref{dt:wspolrzedne} daje co najwyżej $c(h(n+1)+d+1)$ dalszych rund.
+Gdy wartości $v$ są równe, liczby $x$ muszą być różne, bo $x,v$ razem
+wyznaczają konfigurację. Druga część tego samego lematu daje najwyżej
+$1+\max\{H_j,c(h(j+1)+1)\}$ dalszych rund. Istnieją więc stałe $a,b\ge0$ takie, że
+\[
+       H_n\le a+\max\bigl\{b(n+1),\ \max_{0\le j<n}H_j\bigr\}.
+\]
+Ustalmy $M\ge\max\{H_0,a+b\}$. Jeżeli $H_j\le M(j+1)$ dla $j<n$, to
+$H_n\le\max\{a+b(n+1),\,a+Mn\}\le M(n+1)$. Indukcja daje tezę.
+\end{proof}
+
+\begin{proof}[Dowód twierdzenia~\ref{dt:redukcja}]
+Warunek~1 daje warunek~2, bo $s((n+1)A,nA)=2(n+1)$.
+Załóżmy warunek~2. Przypadki nieidentycznej bisymilarności i $h=0$
+rozstrzygnęliśmy bezpośrednio po sformułowaniu twierdzenia. W pozostałym
+przypadku $L_n=O(n+1)$ dla każdego $n$, więc z lematu~\ref{dt:ciag} mamy
+$H_n=O(n+1)$. Każda para różnych konfiguracji różni się w $x$ lub $v$.
+W lemacie~\ref{dt:wspolrzedne} mamy
+$t\le h\min(|p|,|q|)$ i $j\le\min(|p|,|q|)$. Zatem
+$R(p,q)=O(1+\min(|p|,|q|))$. Porównanie gier daje
+$\operatorname{short}(p,q)=O(s(p,q))$.
+\end{proof}
+
+\begin{wniosek}[Gdy reguły widoczne z $A$ nie tworzą $X$]\label{dt:os-a}
+Jeżeli żadna widoczna reguła z $A$ nie tworzy $X$, to obie rangi spełniają
+globalne ograniczenie liniowe. Przy bisymilarności identycznościowej
+zachodzi ponadto $L_n\le n+1$ dla każdego $n$.
+\end{wniosek}
+\begin{proof}
+Przypadek bisymilarnych różnych konfiguracji wynika z wniosku~\ref{jt:plaszczyzna}.
+W przypadku identyczności gra z czystych potęg $A$ pozostaje na osi $A$.
+Gdyby dla każdej etykiety widocznej dostępnej z $A$ istniał z $A$ ruch
+pozostawiający choć jedno $A$, wszystkie dodatnie potęgi $A$ byłyby bisymilarne.
+Istotnie, podział osi na zero i liczności dodatnie byłby bisymulacją. Z każdej
+dodatniej liczności dostępne byłyby dla każdej takiej etykiety oba bloki
+podziału, podobnie dla kroku cichego. Istnieje więc etykieta widoczna,
+dla której jedynym wynikiem z $A$ jest zero. Spoiler powtarza ją po stronie
+z $n+1$ kopiami, zużywając jedną w każdej rundzie. Każda odpowiedź zużywa
+co najmniej jedną kopię po stronie z $n$. Stąd $L_n\le n+1$, a
+twierdzenie~\ref{dt:redukcja} daje ograniczenie globalne.
+\end{proof}
+
+\paragraph{Granica argumentu o przesunięciu.}
+Warunek dotyczący celu w lemacie~\ref{dt:krok} ma znaczenie na osiach.
+Weźmy reguły $X\xrightarrow{\tau}2A$, $A\xrightarrow{\tau}0$,
+$X\xrightarrow b0$, $A\xrightarrow a0$. Maksymalne długości ciągów samych
+$b$ i samych $a$ wynoszą $p_X$ i $2p_X+p_A$, więc rozróżniają wszystkie
+konfiguracje. Z $nX$ cele ciche na osi $A$ mają indeksy $0,\ldots,2n$.
+Po dodaniu jednego $X$ prawy koniec tego odcinka rośnie o dwa. Nie można tu
+przesunąć progu i celów o ten sam indeks jak w dowodzie dla jednego
+nieograniczonego typu.
+
+\paragraph{Otwarte oszacowanie.}
+Dla dwóch typów pozostaje udowodnić $L_n=O(n+1)$, gdy bisymilarność jest
+identycznością, $h\ge1$ i pewna widoczna reguła z $A$ tworzy $X$.
+Wtedy gra rozpoczęta na osi $A$ może ją opuścić, a późniejsza cicha zamiana
+$X$ może ponownie zwiększyć liczbę $A$.
+
+\subsection{Warunek presburgerowski}
+Alternatywną, mocniejszą przesłanką byłoby wykazanie, że graf kanonicznej
+rangi $h$ jest presburgerowski na dziedzinie $W$. Dla $h:W\to\mathbb N$
+wynikałoby wtedy z liniowego oszacowania funkcji Presburgerowskich
+\[
+ h(z_n)=O(n)
+\]
+na każdym promieniu. Jako jeden kandydat $W$ można przyjąć zbiór wszystkich
+nierównoważnych par. Jest to silniejszy wynik o konkretnym $h$, który
+trzeba skonstruować i zdefiniować efektywnie; transfinitarne ograniczenie
+$\omega^{2d}$ ani osobna Presburgerowskość poziomów $\approx_k$ tego nie
+ustanawiają.
+
+\end{document}
