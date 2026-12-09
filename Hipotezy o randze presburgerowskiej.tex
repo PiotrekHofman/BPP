@@ -1,0 +1,705 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=22mm,top=19mm,bottom=20mm]{geometry}
+\usepackage{array,booktabs,tabularx,xcolor}
+\definecolor{akcent}{HTML}{18574F}
+\usepackage[unicode,colorlinks,linkcolor=akcent,urlcolor=akcent,citecolor=akcent]{hyperref}
+\hypersetup{pdftitle={Dziesięć hipotez o presburgerowskiej randze Spoilera w BPP}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eqw}{\mathrel{\approx}}
+\newcommand{\wstep}[1]{\mathrel{\xRightarrow{#1}}}
+\newcommand{\lexlt}{<_{\mathrm{lex}}}
+\newcommand{\SL}{\mathrm{S}}
+\newcommand{\LL}{\mathrm{L}}
+\newcommand{\rankS}{h_{\SL}}
+\newcommand{\rankL}{h_{\LL}}
+\newcommand{\cert}{\operatorname{Cert}}
+\newcommand{\hyp}[3]{\subsection*{H#1.\enspace #2}\label{h#1}%
+  \noindent\textcolor{akcent}{\textbf{#3.}}\enspace\ignorespaces}
+\newcommand{\HH}[1]{\hyperref[h#1]{H#1}}
+\newcommand{\sr}[1]{\textit{#1}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Dziesięć hipotez o presburgerowskiej\\[2pt]
+randze Spoilera w BPP\par}
+\vspace{4pt}
+{\large Certyfikaty lokalne, wspólny kontekst i słabe kroki}
+\end{center}
+
+\textbf{Wynik.}
+Dla każdej gramatyki opisanej poniżej określamy skończoną rodzinę
+półprostych. Globalny certyfikat wymiaru $m$ istnieje dokładnie wtedy,
+gdy każdą półprostą z tej rodziny obejmuje certyfikat tego samego
+wymiaru (\HH{9}). Dziedzina lokalnego certyfikatu musi zawierać także
+wszystkie wyniki odpowiedzi na wybrane ataki. Istnienie takich certyfikatów
+dla każdej gramatyki pozostaje otwarte (\HH{10}).
+
+\textbf{Wspólne założenia H1--H10.}
+Gramatyka BPP $G$ ma $d\ge1$ typów i skończenie wiele reguł
+$X\xrightarrow{a}\alpha$, które zastępują jeden token multizbiorem. Konfiguracje to wektory w
+$\N^d$, gdzie $0\in\N$, a $|p|=\sum_i p_i$.
+Każdy typ spełnia $X\xrightarrow{\tau^*}0$. Ustalony porządek
+$X_1<\cdots<X_d$ spełnia warunek, że prawa strona każdej reguły
+$X\xrightarrow{\tau}\alpha$ zawiera wyłącznie typy mniejsze od $X$.
+Reguły widoczne mogą produkować dowolne multizbiory. $\Sigma_G$ jest
+zbiorem ich etykiet. Piszemy $\D_G=\{(p,q):p\not\eqw q\}$, gdzie
+$\eqw$ oznacza słabą bisymilarność w $G$. Przy ustalonym $G$ pomijamy indeks gramatyki.
+
+\textbf{Dwie funkcje.}
+W każdej rundzie Spoiler wybiera jedną ze stron pary. W grze short--long (S)
+atakuje krokiem silnym, a w long--long (L) krokiem słabym. Duplikator
+odpowiada z drugiej strony tą samą etykietą, tzn. przez
+$\tau^*$ dla etykiety $\tau$ lub $\tau^*a\tau^*$ dla widocznej $a$.
+Niech $h_V^G(z)$ będzie najmniejszym $k\ge1$, dla którego Spoiler ma
+w wariancie $V\in\{\SL,\LL\}$ strategię wymuszającą atak bez odpowiedzi
+najpóźniej w rundzie $k$. Przy braku takiego $k$ przyjmujemy $h_V^G(z)=\infty$.
+
+Zapis $\cert_V^m(U,r)$ oznacza, że $U\subseteq\D_G$, $m\ge1$, funkcja
+$r:U\to\N^m$ ma graf definiowalny w arytmetyce Presburgera (PA) i spełnia warunek
+\[
+ \forall z\in U\quad\exists\ \text{legalny atak w }V\quad
+ \forall z'\ \text{po odpowiedzi na ten atak}\quad
+       z'\in U\ \land\ r(z')\lexlt r(z).
+\]
+Dziedzina $U$ jest PA jako rzut grafu. Atak bez odpowiedzi spełnia warunek.
+Certyfikat jest \emph{globalny}, gdy $U=\D_G$, a \emph{skalarny}, gdy $m=1$.
+Każdy certyfikat skalarny spełnia $h_V^G(z)\le r(z)+1$ dla każdego $z\in U$.
+
+\smallskip
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+ & Teza & Rozstrzygnięcie\\ \midrule
+\HH{1} & Dla jednego typu $\rankS=\rankL$ w trzech przypadkach z tabeli & dowód\\
+\HH{2} & Rozłączne bloki z odrębnymi etykietami mają $h_V=\min_i h_{V,i}$ & dowód\\
+\HH{3} & Różne skończone pojemności dla litery dają certyfikat skalarny & dowód na poddziedzinie\\
+\HH{4} & Każdą parę z $\D_G$ odróżnia skończony ślad widoczny & obalona w BPP\\
+\HH{5} & Spadek $f$ wymuszany w co najwyżej $b$ rund daje certyfikat skalarny & dowód implikacji\\
+\HH{6} & Gry S i L dopuszczają te same wymiary globalnego certyfikatu & dowód\\
+\HH{7} & Odjęcie kontekstu, nasycenie i skończona suma zachowują wymiar & dowód dla L\\
+\HH{8} & Granica liniowa dla $h_V$ na $\D_G$ jest równoważna granicom na wybranych półprostych & dowód\\
+\HH{9} & Przy ustalonym $m$ lokalne certyfikaty dla tych półprostych są równoważne globalnemu & dowód\\
+\HH{10} & Każda $G$ dopuszcza wymiar $m$ wspólny dla certyfikatów wszystkich wybranych półprostych & otwarta\\
+\bottomrule
+\end{tabularx}
+
+\newpage
+\section*{Dokładne rangi w podklasach}
+\hyp{1}{Dla jednego typu obie gry mają tę samą dokładną liczbę rund}{Udowodniona}
+Niech $X$ będzie jedynym typem $G$. Dla każdej $a\in\Sigma_G$ połóżmy
+$K_a=\max\{j\in\N:X\xrightarrow{a}jX\}$. Dla wszystkich $u,v\in\N$
+zachodzi $h_{\SL}(uX,vX)=h_{\LL}(uX,vX)$. Tabela podaje podział
+wszystkich liczności na klasy $\eqw$ oraz dokładną wartość wspólnej
+rangi, gdy $u,v$ leżą w różnych klasach. W tej samej klasie wartością
+jest $\infty$. Zatem graf skończonych wartości obu rang jest PA.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}X l l@{}}
+\toprule
+Warunek na $G$ & Klasy liczności & Ranga na różnych klasach\\ \midrule
+$\Sigma_G=\varnothing$ & jedna klasa $\N$ & brak takich par\\
+$\Sigma_G\ne\varnothing$ i $\forall a\in\Sigma_G\ K_a\ge1$ & $\{0\},\,\N_{>0}$ & $1$\\
+$\exists a\in\Sigma_G\ K_a=0$ & wszystkie $\{n\}$, $n\in\N$ & $\min(u,v)+1$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\begin{proof}
+Jedyną możliwą regułą cichą jest $X\to0$, a norma zero wymusza jej
+obecność. Słabe cele ciche z $n$ tworzą przedział całkowity $[0,n]$.
+Dla $n>0$ słabe cele etykiety $a$ to $[0,n-1+K_a]$. Maksimum
+osiągamy regułą o najdłuższej prawej stronie, po czym można po cichu
+usunąć dowolną liczbę tokenów. Bez reguł widocznych relacja pełna jest
+bisymulacją. W drugim przypadku z każdego stanu dodatniego każdą
+występującą etykietą, także cichą, można słabo osiągnąć obie klasy.
+Stan dodatni od zera odróżnia natychmiast silna akcja widoczna.
+
+W trzecim przypadku wybierzmy $a$ z $K_a=0$. Z większej strony
+Spoiler powtarza silne $a$. Każda odpowiedź zużywa przynajmniej
+jeden token, co daje górne ograniczenie $\min(u,v)+1$.
+Dla granicy dolnej pokażemy indukcyjnie, że równość
+$\min(u,k)=\min(v,k)$ wystarcza do przeżycia $k$ rund nawet w L.
+Poziom $0$ jest oczywisty, a z równych stanów można kopiować ataki.
+Gdy $u,v\ge k\ge1$, dla każdej etykiety oba przedziały celów zawierają
+$[0,k-1]$. Po obcięciu na $k-1$ dają więc ten sam zbiór. Każdy atak
+ma odpowiedź spełniającą założenie indukcyjne. Wystarczy podstawić
+$k=\min(u,v)$.
+\end{proof}
+
+\textbf{Niezależna kontrola obliczeniowa.}
+Dla dwóch etykiet $a,b$ i każdej z nich dowolnego podzbioru prawych
+stron $\{0,X,2X\}$ otrzymujemy $8^2=64$ gramatyki. Dla każdej
+sprawdziliśmy obie gry, wszystkie $0\le u<v\le6$ i $0\le k\le7$.
+Najpierw wyznaczyliśmy domknięcie ciche przeszukiwaniem z danego
+stanu. Przed każdym silnym krokiem widocznym i po nim złożyliśmy te
+domknięcia, uzyskując zbiór słabych celów. Następnie dla każdej gry
+policzyliśmy $U_0(u,v)=1$ oraz
+\[
+ U_{k+1}(u,v)=
+ \bigwedge_{(x,y)\in\{(u,v),(v,u)\}}\ 
+ \bigwedge_{x\mathrel{\stackrel{\ell}{\longmapsto}}x'}
+ \ \bigvee_{y\wstep{\ell}y'} U_k(x',y'),
+\]
+gdzie $\longmapsto$ oznacza atak danej gry. Ograniczenie do sześciu
+tokenów dotyczyło tylko stanów początkowych. Wśród $21\,504$
+porównań z przewidywaniem $k<h(u,v)$ uzyskaliśmy $14\,112$ wyników
+prawdziwych i $7\,392$ fałszywe, wszystkie zgodne ze wzorem.
+W trzech wierszach tabeli znalazło się odpowiednio $1,48,15$ gramatyk.
+Dowód powyżej obejmuje również produkcje i głębokości spoza testu.
+
+\newpage
+\hyp{2}{Przy rozłącznych alfabetach bloków o liczbie rund decyduje ich minimum}{Udowodniona}
+Niech $B_1,\ldots,B_t$ będzie podziałem typów $G$ na $t\ge1$ niepustych
+bloków. Dla każdej reguły $X\xrightarrow{a}\alpha$ z $X\in B_i$ wymagamy
+$\operatorname{supp}(\alpha)\subseteq B_i$. Niech $G_i$ będzie gramatyką
+reguł tego bloku i załóżmy $\Sigma_{G_i}\cap\Sigma_{G_j}=\varnothing$ dla
+$i\ne j$. Dla $z=(p,q)$ oznaczmy $z_i=(p|_{B_i},q|_{B_i})$. Wówczas
+\[
+ \forall V\in\{\SL,\LL\}\quad \forall z\in(\N^d)^2\qquad
+ h_V^G(z)=\min_{1\le i\le t} h_V^{G_i}(z_i),\qquad \min\{\infty\}=\infty .
+\]
+Dla ustalonych $V,m$ i globalnych certyfikatów $r_i:\D_{G_i}\to\N^m$
+w tym samym wariancie $V$ funkcja $r(z)=\min_{\rm lex}\{r_i(z_i):z_i\in\D_{G_i}\}$
+jest globalnym certyfikatem w $G$. Minimum bierzemy dla $z\in\D_G$,
+więc co najmniej jeden blok należy do zbioru indeksów.
+\begin{proof}
+Strategię wygrywającą w bloku można wykonać w całej grze. Rzut
+każdej odpowiedzi na ten blok zachowuje etykietę, ponieważ tylko ten
+blok może wykonać daną akcję widoczną. Atak cichy dostaje w rzucie
+legalną odpowiedź cichą, także pustą. Daje to ograniczenie z góry.
+
+Odwrotnie, załóżmy, że z każdej pary $z_i$ można przeżyć $k\ge1$
+rund. Rozłóżmy atak według bloków. Przy silnym ataku działa tylko
+jeden blok. Przy słabym ataku co najwyżej jeden rzut ma akcję
+widoczną. Duplikator odpowiada lokalnie na każdy niepusty rzut, a w
+pozostałych blokach pozostaje na miejscu. W każdym bloku może teraz
+przeżyć $k-1$ rund. Odpowiedzi można złożyć, gdyż razem zawierają
+tyle samo akcji widocznych co atak i mają tę samą etykietę słabą.
+Indukcja od $k=0$ daje dolne ograniczenie. Dla certyfikatów bierzemy
+minimum leksykograficzne rang po nierównoważnych blokach. Wykonujemy
+atak w bloku osiągającym minimum. Po każdej odpowiedzi jego ranga
+maleje, a nowe minimum jest co najwyżej tak duże jak ta ranga.
+\end{proof}
+\textbf{Rola alfabetu.}
+Gdy $X,Y$ mają te same reguły usunięcia z etykietami $a,\tau$, zachodzi
+$X\eqw Y$ (równość łącznej liczby tokenów jest bisymulacją).
+Każdy z dwóch rzutów porównuje jeden token z zerem i ma rangę $1$.
+
+\hyp{3}{Różne skończone pojemności dla litery dają rangę skalarną}{Udowodniona}
+Dla $a\in\Sigma_G$ niech $H_a(p)\in\N\cup\{\infty\}$ będzie supremum
+liczb $k$ takich, że pewna skończona ścieżka z $p$ po usunięciu
+wszystkich $\tau$ ma słowo $a^k$. Niech $A\subseteq\Sigma_G$ spełnia
+$H_a(X)<\infty$ dla \emph{każdego} $a\in A$ i \emph{każdego} typu $X$.
+Wtedy $S_A=\{(p,q):\exists a\in A\ H_a(p)\ne H_a(q)\}$ jest
+dziedziną PA zawartą w $\D_G$.
+
+Wybierzmy dowolną addytywną wagę całkowitą $w$, dodatnią na typach i malejącą na każdym
+kroku cichym. Wystarczy $w(X_i)=B^{i-1}$, gdzie $B\ge2$ przekracza
+długości cichych prawych stron. Połóżmy $P(z)=w(p)+w(q)$, a przez $D$
+oznaczmy maksimum z zera i przyrostów $w$ na regułach widocznych.
+Wówczas oba warunki $\cert_{\SL}^1(S_A,r)$ i $\cert_{\LL}^1(S_A,r)$
+spełnia funkcja zadana dla $z=(p,q)\in S_A$ wzorem
+\[
+ r(z)=1+P(z)+(2D+1)t(z),\qquad
+ t(z)=\min_{\substack{a\in A\\ H_a(p)\ne H_a(q)}}\min(H_a(p),H_a(q)).
+\]
+\begin{proof}
+Pojemność jest addytywna. Rozdzielając ścieżkę między początkowe
+tokeny, dostajemy $H_a(p)\le\sum_X p_X H_a(X)$. Złożenie ścieżek
+osiągających maksima daje równość. Stąd $S_A,t,r$ są PA. Różnica pojemności
+odróżnia strony słowem $a^j$, więc $S_A\subseteq\D$.
+Wybierzmy literę realizującą $t$. Ze strony o większej pojemności
+wykonajmy pierwszy silny krok ścieżki osiągającej maksimum i kończącej
+się ostatnim $a$. Przy ataku $\tau$ pojemność tej strony pozostaje
+taka sama, a u odpowiadającego nie rośnie. Zatem nierówność trwa,
+$t'\le t$ i $P'\le P-1$. Przy ataku $a$ większa pojemność maleje
+dokładnie o jeden, a mniejsza po każdej odpowiedzi co najmniej o
+jeden (dołączamy odpowiedź do ścieżki osiągającej nowe maksimum).
+Ta sama litera nadal odróżnia strony, $t'\le t-1$ oraz $P'\le P+2D$.
+W obu przypadkach $r'<r$.
+\end{proof}
+
+\newpage
+\hyp{4}{Każdą słabo nierównoważną parę odróżnia skończony ślad widoczny}{Obalona w BPP}
+Niech $\operatorname{Tr}_G(p)$ będzie zbiorem słów otrzymanych ze
+skończonych ścieżek z $p$ przez usunięcie wszystkich $\tau$. Stan
+końcowy jest dowolny, a pusta ścieżka daje $\varepsilon$.
+Badana teza głosi, że dla każdej $G$ i każdej $(p,q)\in\D_G$
+istnieje słowo $u\in\Sigma_G^*$ należące do dokładnie jednego ze zbiorów
+$\operatorname{Tr}_G(p),\operatorname{Tr}_G(q)$.
+
+\textbf{Kontrprzykład.} Rozważmy gramatykę
+\[
+ X\xrightarrow{a}B,\quad X\xrightarrow{a}C,\quad
+ Y\xrightarrow{a}E,\qquad
+ B\xrightarrow{b}0,\quad C\xrightarrow{c}0,\quad
+ E\xrightarrow{b}0,\quad E\xrightarrow{c}0 .
+\]
+Każdy typ ma dodatkowo regułę $\xrightarrow{\tau}0$ i żadnych innych
+reguł. Wszystkie założenia o ciszy są spełnione.
+Konfiguracje $X,Y$ mają dokładnie te same słabe ślady skończone
+$\varepsilon,a,ab,ac$ (widoczne słowa ścieżek, z dopuszczeniem
+zatrzymania po dowolnym prefiksie). W szczególności wszystkie
+pojemności z \HH{3} są skończone i równe na tej parze.
+
+Spoiler atakuje jednak $Y\xrightarrow{a}E$. Odpowiedź z $X$ kończy
+się w $B,C$ lub $0$. Z $E$ wystarczy odpowiednio $c,b$ lub $b$.
+Obie strony przeżywają jedną rundę, bo początkowo mają dokładnie
+te same etykiety słabe i każdy silny atak też można dopasować.
+Zatem $\rankS(X,Y)=\rankL(X,Y)=2$. Druga akcja zależy od odpowiedzi
+Duplikatora. Przykład wyznacza granicę zastosowania \HH{3}.
+
+\hyp{5}{Spadek w jednolicie ograniczonej liczbie rund daje certyfikat skalarny}{Udowodniona implikacja}
+Ustalmy $V\in\{\SL,\LL\}$, dziedzinę PA $S\subseteq\D_G$ i funkcję PA
+$f:S\to\N_{\ge1}$. Załóżmy, że istnieje $b\ge1$ takie, że
+\emph{dla każdego} $x\in S$ Spoiler ma strategię w $V$, przy której
+\emph{każda} rozgrywka z $x$ w ciągu pierwszych $b$ rund
+kończy się atakiem bez odpowiedzi albo osiąga pozycję
+$y\in S$ z $f(y)<f(x)$. Wszystkie pozycje do tego zdarzenia mają
+leżeć w $S$. Strategia może zależeć od $x$, a numer rundy także od
+odpowiedzi Duplikatora. Wtedy istnieje $r:S\to\N$ spełniająca
+$\cert_V^1(S,r)$.
+\begin{proof}
+Dla $T\subseteq S$ niech $\mathcal A(T)$ oznacza pozycje w $S$, w
+których istnieje legalny atak o wszystkich wynikach w $T$. Atak bez
+odpowiedzi również się kwalifikuje. Relacje silnego i słabego kroku
+BPP są PA \cite[lemat 3.6 i dowód twierdzenia 3.7]{HT}.
+Dlatego $\mathcal A$ przekształca rodziny PA w rodziny PA z tymi
+samymi parametrami. Dla $t\in\N$ połóżmy
+\[
+ B_0(t)=\{y\in S:f(y)\le t\},\qquad
+ B_{j+1}(t)=B_j(t)\cup\mathcal A(B_j(t)).
+\]
+Wybierzmy leksykograficznie najmniejszą parę $(t,j)$ taką, że
+$0\le j<b$ oraz $x\in B_j(t)$. Istnieje, bo dopuszczalna jest
+$(f(x),0)$. Dla ustalonego $b$ wszystkie potrzebne formuły otrzymujemy
+przez skończone rozwinięcie. Najmniejszość też wyraża formuła PA.
+Twierdzimy, że $r(x)=bt+j+1$ jest certyfikatem.
+
+Gdy $j>0$, minimalność wymusza atak do $B_{j-1}(t)$, więc każdy
+nowy kod jest mniejszy. Gdy $j=0$, koniecznie $t=f(x)\ge1$.
+Hipoteza o bloku daje $x\in B_b(t-1)$. Minimalność wyklucza
+$x\in B_{b-1}(t-1)$, zatem istnieje atak do $B_{b-1}(t-1)$.
+Każdy nowy kod wynosi najwyżej $b(t-1)+(b-1)+1=bt<r(x)$.
+\end{proof}
+\textbf{Co musi zapewnić blok.}
+Wystąpienie jednej odpowiedzi o mniejszym indeksie na półprostej
+nie wystarcza do tej indukcji. Trzeba także objąć strategią pozostałe
+odpowiedzi i wskazać wartość $f$ na ich pozycjach. Zastosowanie do
+\HH{10} wymaga dobrania $S$, $f$ i wspólnego $b$ dla całej dziedziny
+zawierającej rozpatrywaną półprostą.
+
+\newpage
+\section*{Od słabego ataku do pojedynczej reguły}
+\hyp{6}{Gry S i L dopuszczają te same wymiary globalnego certyfikatu}{Udowodniona}
+Dla każdej $G$ i każdej liczby całkowitej $m\ge1$ zachodzi
+\[
+ \bigl(\exists r_{\SL}:\D_G\to\N^m\quad \cert_{\SL}^m(\D_G,r_{\SL})\bigr)
+ \quad\Longleftrightarrow\quad
+ \bigl(\exists r_{\LL}:\D_G\to\N^m\quad \cert_{\LL}^m(\D_G,r_{\LL})\bigr).
+\]
+W kierunku z S do L można wziąć $r_{\LL}=r_{\SL}$. W kierunku z L do S
+z danego $r_{\LL}$ konstruujemy funkcję $r_{\SL}$ malejącą po każdej
+odpowiedzi na wybrany silny atak. Obie funkcje mają tę samą dziedzinę
+i wymiar, a ich wartości mogą się różnić.
+
+\begin{proof}
+Certyfikat z S działa od razu w L. W odwrotnym kierunku ustalmy
+certyfikat $r$ dla L i próg $\gamma\in\N^m$. W pozycji $z$ rozważmy
+wybór strony, etykiety i celu \emph{niepustej} słabej ścieżki ataku
+taki, że każda słaba odpowiedź prowadzi do $y\in\D$ z $r(y)\lexlt\gamma$.
+Nazwijmy taki wybór dopuszczalnym dla $\gamma$. Warunek jest PA.
+Dla etykiety cichej wymóg niepustości ataku zapisujemy jako jeden
+silny krok $\tau$ i potem $\tau^*$, dopuszczając pustą odpowiedź.
+W każdym $z\in\D$ istnieje wybór dla $\gamma=r(z)$, bo pusty atak
+miałby pustą odpowiedź pozostawiającą $z$.
+
+Niech $e=1$ dla etykiety widocznej i $e=0$ dla cichej. Z wagami
+$P,D$ z \HH{3} ustalmy $J=2D+1$, $K=2J+1$. Spośród wszystkich
+dopuszczalnych wyborów i progów zdefiniujmy
+\[
+ R(z)=\min_{\rm lex}
+   \big(\gamma_1,\ldots,\gamma_{m-1},\
+               K\gamma_m+P(z)+Je+1\big).
+\]
+Dla $m=1$ prefiks jest pusty. Minimum istnieje w dobrym porządku
+leksykograficznym na $\N^m$. Równość $R(z)=u$ zachodzi, gdy
+dopuszczalny wybór w $z$ daje wektor $u$, a żaden wybór nie daje
+mniejszego wektora. Oba warunki wyraża formuła PA.
+
+Zrealizujmy pierwszy silny krok ścieżki osiągającej minimum.
+Ustalmy dowolną słabą odpowiedź i oznaczmy nową pozycję przez $z'$.
+Jeżeli \emph{pozostał niepusty sufiks}, jest on dopuszczalny w $z'$
+przy tym samym $\gamma$. Każda odpowiedź na sufiks, dołączona do
+otrzymanej już odpowiedzi, jest bowiem odpowiedzią na cały atak i
+kończy się w $\D$ poniżej $\gamma$. Także samo $z'$ należy do $\D$.
+W przeciwnym razie bisymilarność dałaby odpowiedź na sufiks
+prowadzącą do pary bisymilarnej. Jeśli pierwszy krok był cichy, to
+$P(z')\le P(z)-1$ i wskaźnik widoczności nie rośnie. Jeśli był
+widoczny, to $P(z')\le P(z)+2D$, ale sufiks jest czysto cichy i
+składnik $Je$ maleje o $J>2D$. Klucz sufiksu jest więc mniejszy
+od $R(z)$, a $R(z')$ jest co najwyżej tym kluczem.
+
+Jeżeli \emph{sufiks jest pusty}, uzyskaliśmy $z'\in\D$ i
+$r(z')\lexlt\gamma$. W $z'$ istnieje dopuszczalny wybór z progiem
+$r(z')$. Gdy pierwsza różnica leży w prefiksie, jego klucz jest
+mniejszy bez względu na ostatnią współrzędną. W przeciwnym razie
+ostatnia współrzędna progu spada co najmniej o $1$.
+Przyrost $P+Je$ jest najwyżej $2D+J<K$, więc i wtedy $R(z')\lexlt R(z)$.
+Wszystkie odpowiedzi na wybrany silny krok spełniają warunek certyfikatu.
+\end{proof}
+
+\textbf{Dlaczego potrzebna jest konstrukcja.}
+Słaby atak może wymagać wielu kroków cichych. Znajomość wartości
+$r$ przed nim i na jego końcu pozostawia wartości pośrednie
+nieokreślone. Minimum po możliwych sufiksach opisuje dalszy plan
+bez zapamiętywania poprzedniej pozycji. Ścisły spadek wagi na
+cichych krokach jest użyty właśnie w tych rundach, w których próg
+pozostaje ten sam.
+
+\newpage
+\section*{Konstrukcja z certyfikatów lokalnych}
+\hyp{7}{Odjęcie kontekstu, nasycenie i skończona suma zachowują wymiar w L}{Udowodniona}
+Ustalmy $G$, $m\ge1$ i dowolny certyfikat $\cert_{\LL}^m(S,F)$.
+Każdy z poniższych trzech zbiorów $U$ dopuszcza funkcję
+$r_U:U\to\N^m$ spełniającą $\cert_{\LL}^m(U,r_U)$.
+\[
+\begin{aligned}
+ S^- &= \{(p,q):\exists c\in\N^d\ (p+c,q+c)\in S\},\\
+ S^{\rm sym} &= S\cup\{(q,p):(p,q)\in S\},\\
+ S^{\approx} &= \{(p,q):\exists (u,v)\in S\quad p\eqw u\ \land\ q\eqw v\}.
+\end{aligned}
+\]
+Na $S^{\approx}$ można dobrać wartości $r_U(p,q)$ zależne wyłącznie od uporządkowanej
+pary klas $([p]_{\eqw},[q]_{\eqw})$. Ponadto dla dowolnej skończonej
+rodziny certyfikatów $\cert_{\LL}^m(U_i,r_i)$ certyfikatem na
+$\bigcup_i U_i$ jest $r(z)=\min_{\rm lex}\{r_i(z):z\in U_i\}$.
+Wszystkie operacje można zatem stosować kolejno, dobierając funkcję
+na każdej nowej dziedzinie.
+\begin{proof}
+Na $S^-$ bierzemy minimum leksykograficzne wartości $F(p+c,q+c)$
+po dopuszczalnych $c$. Kongruencja $\eqw$ gwarantuje $S^-\subseteq\D$.
+Wybierzmy kontekst osiągający minimum i atak gwarantujący spadek $F$ w
+większej parze. Załóżmy, że pochodzi z $p+c$. Rozdzielmy ścieżkę na
+kroki potomków $p$ oraz potomków $c$. W drugiej kopii $c$ można
+odtworzyć jej część identycznie, uzyskując ten sam końcowy kontekst
+$c'$. Jeśli rzut ataku na $p$ jest pusty, samo skopiowanie ruchu
+kontekstu daje nową parę $(p+c',q+c')\in S$ o mniejszym $F$.
+Przeczy to minimalności dla tej samej pary $(p,q)$.
+
+Wykonajmy więc niepusty rzut na $p$. Każdą rzeczywistą odpowiedź z
+$q$ łączymy z ustaloną odpowiedzią kopii $c$. Po złożeniu mamy legalną
+odpowiedź na cały atak, bo najwyżej jedna z części zawiera akcję
+widoczną. Dotyczy to także przypadku, gdy rzut na $p$ jest cichy,
+a jedyna akcja widoczna zaszła w $c$. Zatem $(p'+c',q'+c')\in S$
+ma mniejsze $F$. Para $(p',q')$ należy do $S^-$ z wartością co najwyżej
+$F(p'+c',q'+c')$. Druga strona jest symetryczna.
+
+Przy zamianie stron przenosimy funkcję razem z atakiem.
+Przy nasyceniu klasami bierzemy minimum po dopuszczalnych
+przedstawicielach. W L z równoważnych stanów dostępne są te same
+etykiety i klasy wyników słabych kroków, ponieważ można złożyć
+odpowiedzi na kolejne silne kroki ścieżki. Atak z przedstawiciela osiągającego
+minimum można zatem przenieść na rzeczywistą stronę, a każdą
+rzeczywistą odpowiedź przenieść z powrotem do tej samej klasy
+wyniku. Minimum w klasie następców jest ściśle mniejsze.
+
+Na skończonej sumie dziedzin bierzemy minimum wśród funkcji
+określonych w danym punkcie. Gra zgodna z funkcją osiągającą
+minimum pozostaje w jej dziedzinie i obniża również nowe minimum.
+Wszystkie opisane dziedziny i minima są PA. Używamy tu faktu, że
+słaba bisymilarność BPP jest kongruencją na $\N^d$ o semiliniowym
+grafie \cite[wprowadzenie]{HT}, oraz równoważności semiliniowości z PA
+\cite{GS}. Wystarcza istnienie formuły dla ustalonej gramatyki.
+\end{proof}
+\textbf{Kierunek przenoszenia.}
+Certyfikat dla rodziny większych par daje świadków po usunięciu
+wspólnego kontekstu. Odwrócenie kierunku wymagałoby zapanowania nad
+nowymi odpowiedziami Duplikatora. W \HH{8} i \HH{9} wybierzemy
+półproste tak, by potrzebny był wyłącznie dowiedziony kierunek.
+
+\newpage
+\section*{Rodzina półprostych używana w H8--H10}
+Ustalmy $G$ z podanym porządkiem typów. Niech $\nu(p)$ będzie
+leksykograficznie najmniejszym elementem klasy $[p]_{\eqw}$, licząc od
+największego typu. Wybierzmy wagę addytywną $w(X_i)=B^{i-1}$, gdzie
+całkowite $B\ge2$ przekracza
+długości wszystkich cichych prawych stron i $w(\nu(p))\le w(p)$ dla
+każdego $p$. Istnienie takiej podstawy wynika z dowodu lematu
+\sr{Waga i postać normalna} w notatce \sr{Currently explored approach}.
+Dla jednoznaczności bierzemy najmniejsze takie $B$. Niech $M=\max_X w(X)$.
+
+Dla każdego typu $X$ i każdego $\beta\in\N^d$ o $|\beta|\le M+1$,
+zawierającego wyłącznie typy $Y<X$, rozważmy zbiór kontekstów
+$B_{X,\beta}=\{c\in\N^d:c+X\not\eqw c+\beta\}$. Jest on domknięty
+w dół, gdyż $\eqw$ jest kongruencją. Niech $T$ będzie zbiorem minimalnych
+elementów jego dopełnienia. Lemat Dicksona daje skończoność $T$ oraz
+\[
+ c\in B_{X,\beta}\quad\Longleftrightarrow\quad
+       \bigwedge_{a\in T}\ \bigvee_{i:\,a_i>0}(c_i\le a_i-1).
+\]
+Wybierając po jednym ograniczeniu dla każdego $a\in T$ na wszystkie
+możliwe sposoby, otrzymujemy skończenie wiele prostokątów
+$Q=\prod_i[0,b_i]$ w $\N^d$. Za $b_i$ przyjmujemy najmniejszą z wybranych
+granic na $c_i$, a przy braku ograniczeń na $c_i$ przyjmujemy $\infty$.
+Suma prostokątów to $B_{X,\beta}$. Przy $T=\varnothing$ dostajemy całe $\N^d$,
+a przy $0\in T$ nie dostajemy żadnego prostokąta. Dla każdego
+nieograniczonego $Q$ bierzemy jedną półprostą
+\[
+ \ell_{X,\beta,Q}(n)=(c_Q(n)+X,c_Q(n)+\beta),\qquad
+ (c_Q(n))_i=\begin{cases} b_i & b_i<\infty,\\ n & b_i=\infty.\end{cases}
+\]
+Przez $\mathcal L_G$ rozumiemy zbiór wszystkich tak otrzymanych
+półprostych. Jest skończony i każda $\ell\in\mathcal L_G$ spełnia
+$\ell(\N)\subseteq\D_G$. Konstrukcja wykorzystuje porządek typów i
+relację $\eqw$ dla $G$, więc tę samą rodzinę stosujemy w trzech tezach.
+
+\hyp{8}{Granica liniowa na wszystkich parach a granice na wybranych półprostych}{Udowodniona równoważność}
+Niech $s(p,q)=1+|p|+|q|$. Dla każdej $G$ oraz niezależnie wybranych
+$V,V'\in\{\SL,\LL\}$ zachodzi
+\[
+ \bigl[\exists C\ge1\ \forall z\in\D_G\quad h_V^G(z)\le C\,s(z)\bigr]
+ \quad\Longleftrightarrow\quad
+ \bigl[\forall\ell\in\mathcal L_G\ \exists C_\ell\ge1\ \forall n\in\N
+ \quad h_{V'}^G(\ell(n))\le C_\ell(1+n)\bigr].
+\]
+Stałe są całkowite. $C$ jest wspólne dla wszystkich pozycji, a $C_\ell$
+może zależeć od półprostej.
+\begin{proof}
+Wystarczy rozważyć L. Lemat \sr{Porównanie gier} z przywołanej notatki daje
+na $\D_G$ nierówności $\rankL\le\rankS\le P+A\rankL<\infty$, gdzie
+$A$ zależy od $G$, a $P(z)=w(p)+w(q)\le M(s(z)-1)$. Na każdej z
+półprostych mamy $s(\ell(n))=O(1+n)$. Daje to kierunek od lewej do
+prawej i pozwala zamienić wariant gry po każdej stronie równoważności.
+
+Załóżmy granice na półprostych. Dla $c$ w nieograniczonym $Q$ weźmy
+$n=\max_{i:b_i=\infty}c_i$. Wówczas $c\le c_Q(n)$ i $n\le|c|$.
+Dodanie wspólnego kontekstu nie obniża $\rankL$, zatem ranga
+$(c+X,c+\beta)$ jest co najwyżej $C_\ell(1+|c|)$. W ograniczonych
+prostokątach występuje łącznie skończenie wiele par o skończonej randze.
+Otrzymujemy jedną granicę liniową dla wszystkich nierównoważnych
+wycisków $v=(c+X,c+\beta)$ o rozpatrywanych kształtach. Lemat
+\sr{Redukcja do wycisku} daje dla każdego $z\in\D_G$ taki $v$ o
+$s(v)\le1+P(z)$ i $\rankL(z)\le P(z)+\rankL(v)$, co kończy dowód.
+\end{proof}
+
+\newpage
+\hyp{9}{Dla ustalonego wymiaru certyfikat globalny istnieje dokładnie wtedy, gdy każdą wybraną półprostą obejmuje certyfikat lokalny}{Udowodniona}
+Ustalmy $G$, rodzinę $\mathcal L_G$ skonstruowaną przed \HH{8} oraz
+$m\ge1$. Następujące dwa zdania są równoważne.
+\begin{enumerate}
+\item Istnieje $r:\D_G\to\N^m$ spełniająca $\cert_{\SL}^m(\D_G,r)$.
+\item Dla każdej $\ell\in\mathcal L_G$ istnieją dziedzina PA
+      $U_\ell\subseteq\D_G$ i funkcja $r_\ell:U_\ell\to\N^m$ takie, że
+      $\cert_{\LL}^m(U_\ell,r_\ell)$ i $\forall n\in\N\ \ell(n)\in U_\ell$.
+\end{enumerate}
+Warunek spadku w punkcie 2 obowiązuje na \emph{całym} $U_\ell$,
+także w pozycjach poza $\ell(\N)$. Dziedzina i funkcja mogą zależeć
+od $\ell$, a ten sam ich wybór musi działać dla wszystkich $n$.
+
+\begin{proof}
+Z globalnego certyfikatu wynika drugi warunek, bo silne ataki są
+dozwolone w L. Załóżmy drugi warunek. Dla każdego ograniczonego
+prostokąta z \HH{8} dołączmy osobny certyfikat dla pary w jego górnym
+wierzchołku. Taki certyfikat zawsze istnieje. Z tej pozycji Spoiler
+wygrywa w skończenie wielu rundach, a każda odpowiedź pochodzi ze
+skończonego zbioru wyników (ich waga jest ograniczona). Drzewo
+wybranej strategii do tej głębokości jest skończone. Na zbiorze jego
+pozycji weźmy najmniejszą wysokość poddrzewa z daną pozycją w korzeniu,
+licząc atak końcowy. Atak z węzła minimalnej wysokości zmniejsza
+wartość po każdej odpowiedzi. Skończony graf jest PA i rangę można
+dopełnić zerami do wymiaru $m$.
+
+Zastosujmy \HH{7} do wszystkich certyfikatów i weźmy ich sumę
+dziedzin $S$ z funkcją $F$. Każdy kontekst wycisku jest zdominowany
+przez punkt odpowiedniej półprostej lub wierzchołek ograniczonego
+prostokąta. Zatem $S$ obejmuje wszystkie nierównoważne wyciski w
+obu orientacjach. Jest nasycony klasami, a $F$ zależy tylko od klas.
+
+Niech $P_\nu(z)=w(\nu(p))+w(\nu(q))$. Funkcja $\nu$ jest PA, gdyż
+jest minimum leksykograficznym w klasie relacji PA. Istnieje całkowita
+stała $K\ge1$ taka, że $F_1(z)\le K(1+P_\nu(z))$ na $S$.
+Wystarczy oszacować wzrost funkcji skalarnej PA w normie argumentu.
+W semiliniowym grafie okres o zerowej części
+wejściowej ma zerową część wyjściową przez funkcyjność, a ilorazy
+przyrostu wyjścia przez niezerową normę wejścia mają skończone
+maksimum. Stała pochłania również skończenie wiele baz. Stosujemy
+to do $F_1$ na \emph{normalnych} przedstawicielach, dla których
+$|p|+|q|\le P_\nu$. Na $\D$ zdefiniujmy funkcję PA
+\[
+ R(z)=
+ \begin{cases}
+ F(z),& z\in S,\\
+ \big((K+1)(1+P_\nu(z)),0,\ldots,0\big),& z\in\D\setminus S.
+ \end{cases}
+\]
+W $S$ stosujemy dotychczasowy atak. Poza $S$ przejdźmy do normalnych
+przedstawicieli. Każda ich podkonfiguracja jest normalna na mocy
+lematu \sr{Waga i postać normalna}. Po zamianie stron zapiszmy $p=c+X+\alpha$,
+$q=c+\beta$, gdzie $X$ jest największym typem o różnych licznościach,
+$c$ obejmuje wyższe typy i wspólne kopie $X$, typy w $\alpha$ są
+$\le X$, a w $\beta$ są $<X$. Jeśli $\alpha\ne0$, usuńmy ją po
+cichu. Wynik $c+X$ jest normalny, a każda odpowiedź ma wynik
+leksykograficznie co najwyżej $q\lexlt c+X$, więc nierównoważny.
+Jeśli $\alpha=0$, koniecznie $|\beta|\ge M+2$, gdyż mniejszy wycisk
+już leży w $S$. Usuńmy po cichu jeden token z $\beta$. Normalny
+wynik ma wagę co najmniej $w(c)+M+1>w(p)$. Każda odpowiedź z $p$
+ma wagę najwyżej $w(p)$, więc nawet po normalizacji nie może być
+w klasie tego wyniku. W obu przypadkach atak usuwa niepusty składnik,
+a odpowiedź cicha i normalizacja nie zwiększają wag. Każdy wynik leży
+zatem w $\D$ i ma $P_\nu'\le P_\nu-1$.
+
+W L przenosimy ten atak z powrotem na rzeczywistą stronę jak w \HH{7}.
+Klasy wszystkich wyników spełniają to samo oszacowanie. Poza $S$
+maleje pierwsza współrzędna $R$, a przy wejściu do $S$ mamy
+$F_1(z')\le K(1+P_\nu(z'))<R_1(z)$. To daje globalny certyfikat w L.
+Z \HH{6} otrzymujemy go w S przy tym samym $m$.
+\end{proof}
+
+\newpage
+\section*{Pozostała hipoteza i granice argumentu}
+\hyp{10}{Każda gramatyka dopuszcza wspólny wymiar certyfikatów dla wszystkich wybranych półprostych}{Otwarta}
+\textbf{Wersja wektorowa.} Dla gramatyk ze wspólnych założeń i rodziny
+$\mathcal L_G$ skonstruowanej przed \HH{8} hipoteza ma postać
+\[
+\begin{gathered}
+ \forall G\quad \exists m\in\N_{\ge1}\quad \forall\ell\in\mathcal L_G
+ \quad \exists U_\ell\subseteq\D_G\quad \exists r_\ell:U_\ell\to\N^m\\[-1pt]
+ \bigl[\ \cert_{\LL}^m(U_\ell,r_\ell)\ \land\
+                 \forall n\in\N\ \ell(n)\in U_\ell\ \bigr].
+\end{gathered}
+\]
+Wymiar $m$ może zależeć od $G$. Dla każdej półprostej wybiera się
+jedną dziedzinę i jeden graf PA przed wyborem $n$.
+\textbf{Wersja skalarna} wymaga, aby powyższe zdanie zachodziło
+z $m=1$ dla każdej $G$. Na mocy \HH{9} wersje te są odpowiednio
+równoważne istnieniu globalnego certyfikatu w pewnym skończonym
+wymiarze oraz istnieniu globalnego certyfikatu skalarnego dla każdej $G$.
+
+\textbf{Jak daleko sięga dowód.}
+Dla ustalonej $\ell\in\mathcal L_G$ argument o skończonym drzewie z
+\HH{9} daje
+\[
+ \forall n\in\N\quad\exists U_n\ \text{skończony}\quad\exists r_n:U_n\to\N
+ \qquad [\,\ell(n)\in U_n\ \land\ \cert_{\LL}^1(U_n,r_n)\,].
+\]
+Tutaj można dobierać $U_n$ i $r_n$ osobno dla każdego punktu.
+W \HH{10} trzeba objąć wszystkie te punkty jednym certyfikatem.
+\HH{3} daje taki opis na przykład wtedy, gdy któraś z rozważanych
+skończonych pojemności spełnia $H_a(X)\ne H_a(\beta)$ dla danego
+kształtu wycisku, gdyż addytywność zachowuje tę różnicę w każdym
+wspólnym kontekście. \HH{4} pokazuje parę poza zasięgiem nawet
+wszystkich testów śladowych. Dla ogólnego wycisku nie znaleźliśmy
+ani wymaganego certyfikatu, ani gramatyki wykluczającej jego istnienie.
+
+\textbf{Dwie próby uproszczenia gry.}
+Pierwsza polega na zdefiniowaniu funkcji tylko na samej półprostej.
+Dla $X\xrightarrow{a}0$, $X\xrightarrow{\tau}0$ weźmy
+$\ell(n)=((n+1)X,nX)$. Z \HH{1} jej dokładna ranga wynosi $n+1$.
+Dla $n\ge2$ w S tylko atak $a$ z większej strony nie dopuszcza
+odpowiedzi do pary identycznej. Na ten atak Duplikator może wykonać
+$a$ i skasować po cichu resztę, co daje $(nX,0)$ poza półprostą.
+Ścisła kontrola liczby rund na półprostej pozostawia więc rzeczywiste
+zobowiązanie dowodowe na jej zewnętrzu.
+
+Druga próba polega na sprawdzaniu tylko ekstremalnych odpowiedzi
+w przedziale wyników. Weźmy reguły $X\xrightarrow{\tau}0$,
+$X\xrightarrow{a}0$, $X\xrightarrow{a}X$ i $X\xrightarrow{b}0$.
+Z nierównoważnej pary $(2X,3X)$ wykonajmy $2X\xrightarrow{a}X$.
+Słabe wyniki z $3X$ to $0,X,2X,3X$. Oba końce przedziału prowadzą
+do par o rangach $1$ i $2$, mniejszych niż początkowa $3$ (\HH{1}).
+Wewnętrzna odpowiedź $X$ daje jednak parę identyczną. Zatem test
+samych ekstremów uznałby przegrywający atak za świadectwo spadku.
+
+\textbf{Co mogłoby obalić wersję skalarną.}
+Skalarna ranga PA jest ograniczona liniowo i jeśli jej wartość wynosi
+$t$, Spoiler wygrywa w najwyżej $t+1$ rundach (ranga może wynosić
+zero przed ostatnim atakiem). Równość
+$\limsup_{n\to\infty}h(\ell(n))/(1+n)=\infty$ na jednej
+z półprostych z \HH{8} wykluczyłaby więc rangę skalarną.
+Dla rang leksykograficznych po
+spadku wcześniejszej współrzędnej późniejsza może wzrosnąć, więc
+ten argument ich nie wyklucza.
+
+\textbf{Zależności.}
+\HH{1} i \HH{2} dają dokładne rangi w rozłącznych układach liczników.
+\HH{3} i \HH{5} dostarczają dwóch sposobów budowy dziedzin lokalnych.
+\HH{8} wybiera półproste z lematu Dicksona i lematów o wycisku z notatek.
+\HH{7} rozszerza certyfikaty z tych półprostych na wyciski, a \HH{6}
+kończy przejście od \HH{9} do pierwotnej gry. Wybór rodziny korzysta
+z relacji $\eqw$ i wagi kontrolującej normalizację. Konstrukcja formuł
+rang lokalnych pozostaje osobnym zadaniem.
+
+\newpage
+\section*{Dlaczego same oszacowania liczbowe nie zamykają dowodu}
+\textbf{Kontrmodel poza BPP.}
+W jednej grze z ruchami definiowalnymi w PA można jednocześnie uzyskać
+liniowe ograniczenie wysokości na \emph{wszystkich} pozycjach, dokładną
+afiniczną wysokość na wybranej półprostej i brak certyfikatu PA
+dowolnego skończonego wymiaru obejmującego tę półprostą. Ten przykład
+wskazuje, gdzie przy próbie przejścia od \HH{8} do \HH{10} trzeba
+wykorzystać postać reguł BPP lub inną własność badanej gry.
+
+Rozważmy abstrakcyjną grę osiągalności. Tak jak poprzednio przegrywa
+Duplikator, gdy brakuje odpowiedzi. Stan początkowy $I(n)$ ma parametr
+$n\ge1$. Pozostałe stany i reguły gry opisuje tabela. Przy słowie
+„wymuszony” obaj gracze mają po jednym wyborze.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Pozycja & Runda\\ \midrule
+$I(n)$ & Spoiler wybiera bit $b\in\{0,1\}$. Duplikator wybiera
+         $L(n,n)$ lub $U(n,n,b)$.\\
+$L(n,j)$, $1\le j\le n$ & Wymuszony ruch do $L(n,j-1)$.\\
+$L(n,0)$ & Atak bez odpowiedzi.\\
+$U(n,x,b)$, $x$ parzyste, $1\le x\le n$ &
+         Wymuszony ruch do $U(n,x/2,1-b)$.\\
+$U(n,x,0)$, $x$ nieparzyste, $1\le x\le n$ & Atak bez odpowiedzi.\\
+$U(n,x,1)$, $x$ nieparzyste, $1\le x\le n$ & Wymuszony ruch do $I(n)$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Relacje ruchów są PA, bo połowienie na liczbach parzystych zapisujemy
+równaniem $x=2x'$. Znaczniki $I,L,U$ kodujemy stałymi. Pozycje
+$I(n)$ tworzą półprostą przy takim kodowaniu.
+
+\begin{proof}[Wysokość i brak certyfikatu]
+Niech $v_2(x)$ oznacza największe $t$ takie, że $2^t$ dzieli dodatnie
+$x$. Z $I(n)$ Spoiler może obrać $b=v_2(n)\bmod 2$. Po $v_2(n)$
+połowieniach stan $U$ ma nieparzyste $x$ i bit $0$.
+Od wejścia do tej gałęzi gra trwa $v_2(n)+1\le n+1$ rund. Gałąź $L$
+trwa dokładnie $n+1$ rund. Duplikator zawsze może ją wybrać, stąd
+$h(I(n))=n+2$. Z dowolnego $U(n,x,b)$ w co najwyżej $v_2(x)+1$
+rund następuje wygrana albo powrót do $I(n)$. Wszystkie wysokości są
+zatem $O(n+1)$.
+
+Przypuśćmy, że jeden certyfikat PA obejmuje wszystkie $I(n)$. Zły
+bit w $I(n)$ umożliwia Duplikatorowi wybór $U$ i wymuszony powrót
+do dokładnie tej samej pozycji. Taki bit nie może świadczyć o spadku
+rangi, bo wówczas na całej pętli dziedzina musiałaby być zachowana,
+a ranga ściśle maleć. Zatem bit $0$ świadczy o spadku dokładnie wtedy, gdy
+$v_2(n)$ jest parzyste. Z definicji certyfikatu i reguł jego poprawność
+jest warunkiem PA z jedną zmienną $n$. Każdy taki zbiór jest od
+pewnego miejsca okresowy \cite{GS}. Tymczasem dla każdego okresu
+$s\ge1$ liczby $s2^t$ i $s2^{t+1}$ są obie podzielne przez $s$,
+lecz mają przeciwną parzystość $v_2$. Można wybrać $t$ dowolnie duże.
+Sprzeczność działa w każdym ustalonym wymiarze $m$.
+\end{proof}
+W tym modelu jedna reguła odczytuje parzystość całej liczności i
+przekształca ją w jej połowę. Reguła BPP działa na pojedynczym
+tokenie. Status \HH{10} dla BPP pozostaje więc otwarty.
+
+\begin{thebibliography}{2}\small
+\bibitem{HT} P.~Hofman, P.~Totzke, \emph{Approximating Weak Bisimilarity of
+Basic Parallel Processes}, EPTCS 89 (2012), 99--113.
+\href{https://doi.org/10.4204/EPTCS.89.8}{doi:10.4204/EPTCS.89.8}.
+\bibitem{GS} S.~Ginsburg, E.~H.~Spanier, \emph{Semigroups, Presburger
+Formulas, and Languages}, Pacific J. Math. 16 (1966), 285--296.
+\href{https://doi.org/10.2140/pjm.1966.16.285}{doi:10.2140/pjm.1966.16.285}.
+\end{thebibliography}
+\end{document}
