@@ -1,0 +1,6 @@
+name = "branching_complexity"
+version = "0.1.0"
+defaultTargets = ["BranchingComplexity"]
+
+[[lean_lib]]
+name = "BranchingComplexity"

@@ -1,0 +1,390 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[polish]{babel}
+\usepackage[hmargin=24mm,vmargin=22mm]{geometry}
+\usepackage{microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Koncepcje związane z bisymulacją rozgałęziającą BPP}}
+\theoremstyle{definition}
+\newtheorem{tw}{Twierdzenie}
+\newtheorem{lem}{Lemat}
+\newtheorem{wn}{Wniosek}
+\newtheorem{prz}{Przykład}
+\DeclareMathOperator{\nf}{nf}
+\newcommand{\br}{\simeq_{\mathrm b}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\st}[1]{\xrightarrow{#1}}
+\newcommand{\sil}{\mathrel{\overset{\tau^*}{\Longrightarrow}}}
+\newcommand{\silz}{\mathrel{\overset{\tau^*}{\Longrightarrow}_{0}}}
+\newcommand{\N}{\mathbb N}
+\title{Koncepcje związane z bisymulacją rozgałęziającą BPP\\[3pt]
+\large Wyciski i addytywny narzut w odpowiedzi Duplikatora}
+\author{}\date{}
+\begin{document}
+\maketitle
+
+\section{Co ograniczamy}
+
+Ustalmy skończoną gramatykę normowanych BPP. Każdy typ może dojść do procesu
+pustego $0$. Norma $\eta(p)$ jest najmniejszą liczbą akcji widocznych na takiej
+drodze. Jest addytywna w sumie równoległej i stała na klasach bisymilarności
+rozgałęziającej $\br$. Typy normy zero mogą generować zachowania widoczne.
+Rozmiar $\card p$ liczy wszystkie tokeny, także te normy zero. Dopuszczamy
+cichą generację. Po utożsamieniu typów wzajemnie osiągalnych cicho stosujemy
+dopuszczalny porządek $X_1>\cdots>X_m$ w sensie CHL~\cite[§4.2]{chl}.
+Identyfikacja zachowuje liczbę tokenów. Ruch na utożsamionym typie można
+zrealizować w pierwotnej gramatyce, cicho zamieniając pojedynczy aktywny
+token na przedstawiciela wymaganego przez regułę, a następnie ją wykonując.
+Przed właściwą akcją znów jest to jeden token. Odwrotnie, każdy pierwotny
+ruch przechodzi na ruch w ilorazie. Takie dopasowania dają bisymulację
+rozgałęziającą między procesem i jego obrazem i przenoszą oszacowania
+rozmiarów końców z ilorazu do pierwotnej gramatyki.
+
+Z pary $p\br q$ Spoiler wykonuje silny krok $p\st a p'$. Poprawna odpowiedź ma postać
+\[
+                 q\sil u\st a v,\qquad p\br u,\quad p'\br v .
+\]
+Dla $a=\tau$ ostatni krok może być pusty. Spoiler może kontynuować grę z
+$(p,u)$ albo z $(p',v)$, więc trzeba ograniczyć \emph{jednocześnie} $u$ i $v$.
+Twierdzenie~6 CHL daje efektywny współczynnik liniowy ograniczający rozmiar
+odpowiedzi. Punktem wyjścia będzie dokładniejsza konstrukcja obu stanów
+w §6.2, w szczególności (40)--(43) i stwierdzenie~50.
+Oszacowania poniżej obejmują również cel $p'=0$.
+Dowód oszacowania złożoności dla gry bez limitu rund oraz jego formalizacja
+w Lean znajdują się w katalogu \path{branching-complexity}.
+\href{../branching-complexity/wynik.pdf}{\emph{Złożoność bisymilarności
+rozgałęziającej normowanych BPP} (PDF).}
+
+\begin{tw}[Addytywny narzut zależny od procesu]\label{tw:glowne}
+Z gramatyki można wyznaczyć nieujemne całkowite współczynniki $e_i$ i stałą
+$K_G$. Połóżmy $E(p)=\sum_i e_i p_i$. Dla każdego $p\br q$ i każdego ataku
+$p\st a p'$ istnieje poprawna odpowiedź z
+\begin{equation}\label{eq:addytywne}
+       \card u\le \card p+E(p)+K_G,\qquad
+       \card v\le \card{p'}+E(p')+K_G .
+\end{equation}
+Współczynniki $e_i$ wyznaczamy z możliwych wyników wycisków i z typów
+generowanych po cichu. Dla $e_i=0$ każda dodatkowa kopia $X_i$ powiększa
+odpowiedni budżet dokładnie o jeden.
+\end{tw}
+
+Waga $W(p)=\card p+E(p)$ jest addytywna. W~\eqref{eq:addytywne} jej
+współczynnik wynosi jeden, a $K_G$ jest wspólne dla wszystkich konfiguracji.
+Po lewej mierzymy rzeczywistą liczbę tokenów Duplikatora.
+Przykład~\ref{prz:konieczny} pokaże, dlaczego samo $\card p+K_G$ jest za małe.
+
+\section{Jak wycisk zmienia wagę}
+
+Forma normalna $\nf(p)$ to leksykograficznie najmniejszy przedstawiciel
+klasy $p$. Wycisk rozumiemy zgodnie z definicjami~34 i~36 CHL. Przy
+ustalonym prefiksie $\gamma$ z typów wyższych od $X_i$, po osiągnięciu
+największego jednoznacznego rozszerzenia $\gamma+kX_i$, jeden dalszy $X_i$
+można zastąpić konfiguracją $\delta$ niższych typów,
+\[
+             \gamma+(k+1)X_i\ \br\ \gamma+kX_i+\delta .
+\]
+To zastąpienie zachowuje klasę także w dodatkowym kontekście. W szczególności
+$\eta(\delta)=\eta(X_i)$. Przy normalizacji wybiera się kolejno takie
+zastąpienia przy pierwszej niejednoznacznej współrzędnej. Proces kończy się
+w $\nf(p)$ na mocy lematu~38 CHL. Wycisk jest równaniem procesów w kontekście.
+Nie wymaga reguły przejścia $X_i\st\tau\delta$.
+
+Niech $d\ge2$ będzie co najmniej rozmiarem gramatyki w kodowaniu CHL,
+$D_i=d^{m-i}$ oraz $D(p)=\sum_i D_i p_i$. Dla każdego $i$ wybieramy
+skończoną rodzinę $\mathcal S_i$ złożoną z konfiguracji niższych typów.
+Ma ona zawierać przynajmniej jeden dopuszczalny wycisk dla każdego prefiksu
+wymagającego zastąpienia $X_i$. Jeden efektywny wybór to
+\begin{equation}\label{eq:obwiednia}
+   \mathcal S_i=\{\delta\in\N^{\{X_{i+1},\ldots,X_m\}}:
+        D(\delta)\le D_i,\ \eta(\delta)=\eta(X_i)\}.
+\end{equation}
+Pokrycie wszystkich potrzebnych prefiksów wynika z lematu~43 CHL.
+Zbiór~\eqref{eq:obwiednia} może zawierać nadmiarowe konfiguracje. Mniejszej
+rodziny można użyć po wykazaniu tego samego pokrycia. Odtąd do normalizacji
+wybieramy wyciski należące do tych rodzin.
+
+Zapis $r\silz s$ oznacza cichą ścieżkę zachowującą normę.
+Zgodnie z CHL typ $X$ generuje $Y$, gdy $X\silz X+Y$.
+Równoważnie, $X\sil X+Y$ i $\eta(Y)=0$. Istotnie, przy tej ostatniej równości
+normy końców są równe, a norma nie maleje w kroku cichym.
+Niech $T$ będzie najmniejszym zbiorem
+typów zawierającym wszystkie tak generowane $Y$ i spełniającym warunek
+\[
+     X_i\in T,\ \delta\in\mathcal S_i
+                \quad\Longrightarrow\quad \operatorname{supp}(\delta)\subseteq T .
+\]
+Przy wyborze~\eqref{eq:obwiednia} cały $T$ ma normę zero. Testy
+$X\silz X+Y$ są testami osiągalności w gramatyce zawężonej do reguł cichych
+zachowujących normę
+\cite{esparza}. Domknięcie wyznaczamy na skończonym zbiorze typów.
+Oznaczmy przez $z_T(p)$ liczbę tokenów $p$ o typach w $T$.
+
+\begin{lem}[Koszt zastąpienia jednego tokenu]\label{lem:wagi}
+Obliczmy od $i=m$ do $1$ dwa układy wag i rozszerzmy je addytywnie na procesy,
+\begin{align*}
+ U_i&=\max\bigl(\{1\}\cup\{U(\delta):\delta\in\mathcal S_i\}\bigr),\qquad
+       U(p)=\sum_i U_i p_i,\\
+ J_i&=\max\bigl(\{\mathbf{1}_{X_i\in T}\}\cup
+                   \{J(\delta):\delta\in\mathcal S_i\}\bigr),\qquad
+       J(p)=\sum_i J_i p_i .
+\end{align*}
+Wtedy $\card{\nf(p)}\le U(p)$ i $z_T(\nf(p))\le J(p)$.
+Dla rodzin z~\eqref{eq:obwiednia} obie wagi pojedynczego tokenu są co najwyżej $D_i$.
+\end{lem}
+\begin{proof}
+W jednym wycisku $X_i\mapsto\delta$ rozmiar zmienia się o $\card\delta-1$,
+a waga $U$ o $U(\delta)-U_i\le0$. Dokładniej, rezerwa
+$F(p)=U(p)-\card p$ zmienia się tak, że
+\[
+     F(p)-F(p_{\rm po})=\card\delta-1+U_i-U(\delta)\ge\card\delta-1 .
+\]
+Wzrost liczby tokenów zużywa więc co najmniej tyle samo rezerwy.
+Tak samo $J$ nie rośnie przy zastąpieniu, a $J(p)\ge z_T(p)$ już z definicji.
+Iterujemy do postaci normalnej. Oszacowania $U_i,J_i\le D_i$ wynikają
+z indukcji po niższych typach i z $D(\delta)\le D_i$.
+\end{proof}
+
+\section{Które tokeny muszą pozostać w odpowiedzi}
+
+Piszemy $x\le y$ dla zawierania multizbiorów. Proces $b$ jest minimalny
+względem zawierania w swojej klasie, jeśli $c\le b$ i $c\br b$ implikuje
+$c=b$. Takie minimum lokalne może różnić się od $\nf(b)$.
+
+\begin{lem}[Tokeny z $T$ przy minimalizacji]\label{lem:min}
+Jeżeli $b$ jest minimalny względem zawierania w swojej klasie, to
+\[
+           \card b\le\card{\nf(b)},\qquad z_T(b)\le z_T(\nf(b)).
+\]
+\end{lem}
+\begin{proof}
+Pierwsza nierówność to lemat~40 CHL. Dla drugiej używamy szczegółu z dowodu
+ich lematu~39. W kroku złożonym z wycisku minimalnego procesu i minimalizacji
+wyniku można zachować wszystkie stare tokeny z wyjątkiem zastępowanego $X_i$.
+W jego miejsce pozostaje \emph{niepusty} podmultizbiór wycisku $\delta$.
+W oznaczeniach dowodu CHL są to równości $b=a$, $\bar\delta=\delta$ dla
+dawnego kontekstu oraz niepustość zredukowanego wycisku.
+Jeśli $X_i\in T$, każdy token jego wycisku należy do $T$, więc pozostaje
+przynajmniej jeden. Jeśli $X_i\notin T$, wszystkie stare tokeny z $T$ zostają.
+Zatem $z_T$ nie maleje w żadnym kroku tej procedury. Jej wynik końcowy to
+$\nf(b)$, jak w dowodzie lematu~40 CHL.
+\end{proof}
+
+\begin{lem}[Odpowiedź z zachowaniem potrzebnych tokenów]\label{lem:rdzen}
+Niech $L_a$ będzie maksimum z $1$ i rozmiarów prawych stron reguł o etykiecie $a$.
+Na atak $p\st a p'$ z pary $p\br q$ istnieje poprawna odpowiedź
+$q\sil u\st a v$ spełniająca
+\begin{align*}
+ \card u&\le\card{\nf(p)}+z_T(\nf(p'))+1,\\
+ \card v&\le\card{\nf(p)}+z_T(\nf(p'))+L_a .
+\end{align*}
+\end{lem}
+\begin{proof}
+Korzystamy z dwóch faktów z §6.2 CHL poprzedzających stwierdzenie~50.
+Można najpierw cicho dojść z $q$ do $b\br q$, minimalnego dla porządku CHL
+łączącego spadek leksykograficzny z cichą osiągalnością. Takie $b$ jest
+również minimalne względem zawierania w swojej klasie. Po poprawnej
+odpowiedzi z $b$ stan przed ostatnią akcją ma postać $s=b+g$, gdzie każdy
+typ w $g$ jest generowany przez jakiś token $b$ (lemat~49 i jego dowód).
+W szczególności $\operatorname{supp}(g)\subseteq T$ i każdy token $g$
+może po cichu zniknąć. Jeżeli ostatni krok jest umownym staniem w miejscu,
+$p\br p'$ i możemy odpowiedzieć, stojąc w $b$ po dojściu do niego.
+
+W pozostałym przypadku ostatni krok używa reguły $Y\st a\rho$.
+Niech $s'=s-Y+\rho$. Wybierzmy minimalne względem zawierania
+$t\le s'$ z $t\br s'$. Różnica $s'-t$ ma normę zero przez addytywność
+normy. Zapis $(r-\rho)^+$ oznacza obcięcie ujemnych współrzędnych do zera,
+a $\vee$ jest maksimum po współrzędnych. Zachowujemy w odpowiedzi
+\[
+        u=b\vee\bigl(Y+(t-\rho)^+\bigr),\qquad v=u-Y+\rho .
+\]
+Oba składniki maksimum są zawarte w $s$. Stąd
+$b\le u\le s$ oraz $t\le v\le s'$. Mamy ciche ścieżki
+$s\sil u\sil b$ i $s'\sil v\sil t$, uzyskane przez usuwanie tokenów
+normy zero. Końce każdej ścieżki są bisymilarne. Lemat~15 CHL daje
+$u\br s$ oraz $v\br s'$. Dojście $q\sil b\sil s\sil u$ oraz krok
+$u\st a v$ są zatem jedną poprawną odpowiedzią.
+
+Nadwyżka $u-b$ jest zawarta w $g$, więc leży w $T$. Z konstrukcji maksimum
+jej liczność wynosi co najwyżej $1+z_T(t)$, bo dodatkowo może być potrzebny
+token wykonujący akcję i co najwyżej tyle tokenów z $T$, ile wymaga $t$.
+Po akcji $\card v=\card u-1+\card\rho$. Lemat~\ref{lem:min} zastosowany do
+$b\br p$ i $t\br p'$ daje oba oszacowania.
+\end{proof}
+
+\begin{proof}[Dowód twierdzenia~\ref{tw:glowne}]
+Z lematów~\ref{lem:wagi} i~\ref{lem:rdzen} wynika wspólna dla obu końców
+granica $U(p)+J(p')+L_a$. Połóżmy $W=U+J$, $e_i=U_i+J_i-1$ oraz
+\[
+ K_G=\max_a L_a+\max\bigl(\{0\}\cup
+    \{J(\rho)-J(Y),\ U(Y)-U(\rho):Y\st b\rho\text{ jest regułą}\}\bigr).
+\]
+Zmiana wagi w kroku Spoilera dotyczy jednego tokenu. Dla granicy przed
+akcją zastępujemy $J(p')$ przez $J(p)$ z narzutem najwyżej
+$K_G-L_a$. Dla granicy po akcji zastępujemy $U(p)$ przez $U(p')$ z takim
+samym narzutem. Przy umownym pustym kroku zmiany wag wynoszą zero.
+Otrzymujemy~\eqref{eq:addytywne}. Rodziny~\eqref{eq:obwiednia} są skończone
+i wyliczalne. Normy typów można wyznaczyć jako minimalne koszty drzew
+wyprowadzenia do $0$, z kosztem zero dla reguły cichej i jeden dla widocznej.
+To daje efektywny wybór wszystkich stałych.
+\end{proof}
+
+\begin{wn}[Brak cichej generacji]\label{wn:bez}
+Jeżeli nie istnieją typy $X,Y$ z $X\silz X+Y$, można przyjąć $T=\varnothing$
+i $J=0$. Wtedy w jednym dopasowaniu
+\[
+           \card u\le\card{\nf(p)}\le U(p),\qquad
+           \card v\le U(p)+L_a-1 .
+\]
+\end{wn}
+\begin{proof}
+W dowodzie lematu~\ref{lem:rdzen} mamy teraz $g=0$. Ostatnią regułę wykonujemy
+z samego $b$. Przy umownym postoju $u=v=b$. W obu przypadkach
+$\card b\le\card{\nf(p)}$.
+\end{proof}
+W szczególności wniosek stosuje się do wcześniejszej klasy z repozytorium,
+w której reguły ciche zastępują token wyłącznie niższymi typami.
+Dodatnia waga ściśle malejąca w takich regułach wyklucza $X\sil X+Y$.
+
+\begin{wn}[Ta sama waga w kolejnych rundach bez cichej generacji]\label{wn:iteracja}
+Przy założeniu wniosku~\ref{wn:bez} istnieje dodatnia addytywna waga $V$,
+która nie rośnie przy wybranych wyciskach, oraz stała $D_G$ o następującej
+własności. W grze zachowującej bisymilarność można wymagać, aby po każdej
+rundzie maksimum wag obu stron wzrosło najwyżej o $D_G$. Po $k$ rundach
+jest ono zatem ograniczone przez $\max(V(p),V(q))+kD_G$.
+\end{wn}
+\begin{proof}
+W prefiksie cichym poprawnej odpowiedzi norma początkowa i końcowa są równe,
+gdyż $q\br p\br u$. Norma nie maleje w kroku cichym, więc można ograniczyć
+prefiksy do reguł zachowujących normę. Według lematów~19--20 CHL każda taka
+reguła, poza pętlą identycznościową, zastępuje token typami niższymi, o ile
+nie ma cichej generacji. W rekurencji dla $U_i$ z lematu~\ref{lem:wagi}
+dołączmy do $\mathcal S_i$ prawe strony tych reguł z $X_i$. Otrzymana
+waga $V$ nie rośnie w cichym prefiksie ani w wycisku. Weźmy
+$D_G=\max(\{0\}\cup\{V(\rho)-V(Y):Y\st a\rho\text{ jest regułą}\})$.
+Atak i ostatnia akcja odpowiedzi zwiększają wagę każdej strony najwyżej
+o $D_G$. Dotyczy to obu wyborów kontynuacji. Ograniczenia sumują się po
+kolejnych rundach. Wagi odnoszą się do przygotowanego ilorazu, więc granica
+dotyczy stanów gry na końcach rund również po powrocie do pierwotnych typów.
+\end{proof}
+
+\section{Dlaczego występuje narzut}
+
+\begin{prz}[Liniowa rezerwa bywa konieczna]\label{prz:konieczny}
+Weźmy dwie reguły $X\st a A$, $A\st a0$. Każdy ruch zmniejsza
+$H(p)=2p_X+p_A$ o jeden i jest możliwy, dopóki $H(p)>0$. Równość $H$
+jest bisymulacją, a różne wartości rozróżnia liczba powtórzeń $a$.
+Dla porządku $X>A$ mamy wycisk $X\mapsto 2A$ i $J=0$.
+Przy ataku $nX\st a(n-1)X+A$, $n\ge1$, z pary $nX\br 2nA$ jedyna
+odpowiedź ma $u=2nA$ i $v=(2n-1)A$. Przed akcją nadwyżka
+$\card u-\card p=n$, po akcji $\card v-\card{p'}=n-1$.
+W tej jednej gramatyce żadna stała $K_G$ nie wystarcza do zastąpienia $E$.
+Waga $U(X)=2$, $U(A)=1$ osiąga właściwą granicę. Dla $p=nX+rA$
+narzut $E(p)=n$ pozostaje taki sam przy dowolnej liczbie $r$.
+\end{prz}
+
+\begin{prz}[Dwa konteksty tego samego wycisku]\label{prz:konteksty}
+Rozważmy normowaną gramatykę
+\[
+\begin{array}{lll}
+ P\st\tau P+A,& P\st s Q,& C\st\tau A+B,\\
+ Q\st\tau Q+B,& Q\st d 0,&\\
+ A\st\tau0,& A\st a0,& B\st\tau0,\quad B\st b0 .
+\end{array}
+\]
+Mamy $C\br A+B$, bo $C$ ma tylko ciche rozwinięcie do $A+B$.
+W kontekście $P$ można cicho dodać i usunąć $A$, a w kontekście $Q$
+można tak samo dodać i usunąć $B$. Zatem
+$P+C\br P+B$ oraz $Q+C\br Q+A$.
+Przy porządku $P>Q>C>B>A$ odpowiednimi wyciskami $C$ są tu pojedyncze
+$B$ i $A$, podczas gdy w pustym kontekście wyciskiem $C$ jest $A+B$.
+Istotnie, liczba $P$ jest maksymalną liczbą liter $s$ w śladzie, a liczba
+$P$ i $Q$ łącznie jest maksymalną liczbą liter $d$. Te liczniki ustalają
+prefiksy sterujące. W kontekście $P$ po usunięciu $C$ liczba samych $b$
+wyznacza liczbę $B$, a w kontekście $Q$ liczba samych $a$ wyznacza liczbę $A$.
+
+Niech Spoiler gra $P+nC\st s Q+nC$ przeciwko $P+nB$. Przed $s$ odpowiadający
+proces ma postać $P+iA+jB$. Musi mieć $j=n$, bo tyle wynosi maksymalna
+długość śladu samych $b$ z $P+nC$. Po $s$ ma postać $Q+iA+jB$ i musi
+mieć $i=n$, co widać po śladzie samych $a$ z $Q+nC$. Taka odpowiedź
+istnieje przez ciche wygenerowanie $nA$. Oba jej końce mają dokładnie
+$2n+1$ tokenów, podczas gdy $p$ i $p'$ mają po $n+1$.
+Ich formy normalne to $P+nB$ i $Q+nA$. Można do nich przejść wyciskami
+zachowującymi liczność w każdym kroku. Stąd suma dodatnich przyrostów
+rozmiaru tylko na tych dwóch ścieżkach normalizacji wynosi zero i nie
+pokrywa nadwyżki $n$. Maksimum po kontekstach w konstrukcji wag uwzględnia
+również wycisk $C\mapsto A+B$. Przykład wyklucza także granicę
+$\max(\card{\nf(p)},\card{\nf(p')})+K_G$.
+\end{prz}
+
+\section{Gra z ograniczonymi odpowiedziami}
+
+Przy ataku $p\st a p'$ połóżmy $B=U(p)+J(p')+L_a$.
+Algorytm może ograniczyć odpowiedzi do $\card u,\card v\le B$.
+Lemat~\ref{lem:rdzen} gwarantuje zachowanie prawdziwej bisymilarności.
+W drugą stronę każda odpowiedź w ograniczonej grze jest również legalna
+w zwykłej grze. Największe relacje wygrywające Duplikatora są więc równe.
+Na jedną etykietę wystarcza sprawdzić co najwyżej
+$(1+\#\text{reguł o etykiecie }a)\binom{B+m}{m}$ kandydatów,
+gdyż wybór $u$ oraz ostatniej reguły wyznacza $v$. Sprawdzamy osiągalność
+$q\sil u$ w samym podsystemie cichym. Ograniczenie dotyczy końców
+odpowiedzi. Pośrednie stany cichej ścieżki mogą być większe.
+
+\begin{wn}[Gra z zadanym horyzontem]
+Dla horyzontu $k$ zapisanego unarnie wynik gry z powyższym ograniczeniem
+odpowiedzi i rodzinami~\eqref{eq:obwiednia} można obliczyć w PSPACE.
+Na wejściu podajemy gramatykę z jawnymi prawymi stronami i dwa wektory
+liczności zapisane binarnie. Wybieramy $d$ równe większej z liczb $2$ i
+rozmiaru gramatyki CHL, a remisy w porządku dopuszczalnym rozstrzygamy
+według kolejności typów na wejściu. Aproksymanty gry z ograniczonymi
+odpowiedziami mogą różnić się od zwykłych na tym samym poziomie.
+\end{wn}
+\begin{proof}
+Najpierw wyznaczamy stałe. Cichą osiągalność między singletonami sprawdzamy
+w BPP. Normy liczymy przez minimalizację kosztu drzew wyprowadzeń o wysokości
+co najwyżej liczbie typów. W najmniejszym drzewie optymalnym typ nie powtarza
+się na ścieżce od korzenia. Poddrzewo przy jego drugim wystąpieniu mogłoby
+zastąpić pierwsze, przy koszcie co najwyżej dotychczasowym. Liczby w tej
+procedurze mają wielomianowo wiele bitów. Porządek CHL wyznaczamy testami
+osiągalności między singletonami w BPP zachowującym tylko reguły ciche
+zachowujące normę oraz widoczne zmniejszające ją o jeden. Po wstępnym
+utożsamieniu typów można ten porządek posortować topologicznie.
+Zbiory~\eqref{eq:obwiednia} przeglądamy wielokrotnie, po jednym kandydacie,
+przy domykaniu $T$ i przy obliczaniu obu maksimów. Każda współrzędna
+kandydata i każda waga z lematu~\ref{lem:wagi} ma co najwyżej $O(1+m\log d)$
+bitów. Testy osiągalności należą do NP~\cite{esparza}, więc cały etap
+mieści się w PSPACE.
+
+Niech $S$ ogranicza rozmiar obu bieżących procesów, $L=\max_a L_a$ i
+$w=\max_i(U_i+J_i)\ge1$. Po rundzie wystarcza
+$S'\le w(S+L)+K_G+L$, na mocy ograniczeń dla ataku i dopuszczonych
+odpowiedzi (dla budżetu $B$ używamy $B\le W(p)+K_G$).
+Po $k$ rundach logarytm rozmiaru jest więc wielomianowy w długości wejścia
+i w $k$. Można przechodzić drzewo w głąb, trzymając stos $k$ par wektorów
+i liczników wyliczających kolejne ataki, odpowiedzi i obie kontynuacje.
+Osiągalność w BPP należy do NP~\cite{esparza}, więc każdy test cichego
+prefiksu mieści się w przestrzeni wielomianowej. Pamięć po powrocie z gałęzi
+można wykorzystać ponownie.
+\end{proof}
+
+\paragraph{Koszt rozwijania gry runda po rundzie.}
+Już dla $A\st a0$ para $(nA,(n+1)A)$ wymaga $n+1$ rund, choć zapis binarny
+$n$ ma długość $O(\log(n+1))$. Ponadto~\eqref{eq:addytywne} mierzy $u,v$
+liczbą tokenów. Do iterowania nierówności z przyrostem \emph{tej samej wagi}
+o $O(1)$ w każdej rundzie potrzebny byłby osobny dowód dla $W(u),W(v)$.
+
+\begin{thebibliography}{9}
+\bibitem{chl}
+W. Czerwiński, P. Hofman, S. Lasota,
+\emph{Decidability of Branching Bisimulation on Normed Commutative
+Context-Free Processes}, Theory of Computing Systems 55 (2014), 136--169.
+\href{https://doi.org/10.1007/s00224-013-9505-9}{Artykuł.}
+\bibitem{esparza}
+J. Esparza, \emph{Petri Nets, Commutative Context-Free Grammars, and Basic
+Parallel Processes}, Fundamenta Informaticae 31 (1997), 13--25.
+\href{https://doi.org/10.3233/FI-1997-3112}{Artykuł.}
+\end{thebibliography}
+\end{document}

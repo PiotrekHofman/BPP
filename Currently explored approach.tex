@@ -3,8 +3,8 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[polish]{babel}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage[polish]{babel}
 \usepackage[margin=18mm,top=16mm,bottom=16mm]{geometry}
 \usepackage{microtype}
 \usepackage{tikz}
@@ -26,7 +26,7 @@
   pomocnicza/.style={draw=grafit!55, densely dashed, thin}
 }
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Ponadliniowy wzrost na półprostej i w stożku}}
+\hypersetup{pdftitle={Ponadliniowy wzrost rang w stożku}}
 \newtheoremstyle{wyniki}{8pt}{3pt}{\normalfont}{}{\bfseries}{}{\newline}%
   {\thmname{#1}\thmnumber{ #2}\thmnote{\enspace---\enspace #3}}
 \theoremstyle{wyniki}
@@ -48,7 +48,7 @@
 
 \pdfbookmark[0]{Udowodnione wyniki}{wyniki}
 \begin{center}
-  \Large\bfseries Ponadliniowy wzrost na półprostej i w stożku\\[3pt]
+  \Large\bfseries Ponadliniowy wzrost rang w stożku\\[3pt]
   \normalfont\large Udowodnione wyniki
 \end{center}
 
@@ -65,20 +65,67 @@ Spoilera odpowiednio w grach \emph{short--long} i \emph{long--long}.
 Duplikator odpowiada słabo w obu grach. Spoiler w pierwszej atakuje jednym
 krokiem, w drugiej słabym krokiem. Poziom wynosi $\infty$, gdy brak skończonego progu wygranej.
 
-\begin{twierdzenie}[Ponadliniowy wzrost obu rang na jednej półprostej]\label{tw:prosta}
-Jeżeli choć jeden z ilorazów $\ShortRank(z)/s(z)$ i $\LongRank(z)/s(z)$
-jest nieograniczony na parach $p\not\approx q$, to
-istnieją $a,b\in\mathbb N^d$ i $0\ne v\in\{0,1\}^d$ takie, że
-na półprostej $\ell(n)=(a+nv,b+nv)$ zachodzi $a+nv\not\approx b+nv$
-dla wszystkich całkowitych $n\ge0$. Dla każdego $C>0$ i każdej liczby naturalnej $N\ge1$ istnieje
-całkowite $n\ge N$, dla którego obie rangi przekraczają ten sam próg
+Dla $C>0$ oznaczmy przez $\mathcal E_C$ zbiór par $z=(p,q)$, dla których
+$p\not\approx q$ i $\LongRank(z)>C\,s(z)$. Na tych samych parach próg przekracza
+również $\ShortRank$. \emph{Promień kratowy} to ciąg $z_0+t w$ dla
+$t\in\mathbb N$, z całkowitym początkiem $z_0$ i niezerowym całkowitym kierunkiem $w$.
+Zbiór \emph{wypełnia} stożek, jeśli ma nieskończenie wiele punktów na każdym jego promieniu
+kratowym. Promień o kierunku nieproporcjonalnym do wektora całkowitego ma co najwyżej jeden punkt kraty.
+
+\begin{twierdzenie}[Wypełnianie i gęstość w stożku]\label{tw:stozek}
+Załóżmy, że na parach $p\not\approx q$ choć jeden z ilorazów
+$\ShortRank(z)/s(z)$ i $\LongRank(z)/s(z)$ jest nieograniczony.
+Istnieją $c_0\in\mathbb N^d$, $0\ne e\in\{0,1\}^d$, token $X$ i konfiguracja $\beta$
+złożona z typów mniejszych od $X$, takie, że dla każdych $L,C>0$ zbiór
+$\mathcal E_C$ wypełnia dwuwymiarowy stożek przesunięty
 \[
-  C\,s(\ell(n)) < \LongRank(\ell(n)) \le \ShortRank(\ell(n)).
+  K_L=\{z(n,m): n,m\in\mathbb R,\ n\ge0,\ 1\le m\le1+Ln\},\qquad
+  z(n,m)=(c_0+ne+mX,\ c_0+ne+m\beta).
 \]
-Podstawą są lematy \ref{lem:kontekst}--\ref{lem:prosta}. \odsylacz{tw:prosta}
-Wersja dla stożka jest w twierdzeniu~\ref{tw:stozek} na s.~\pageref{tw:stozek}.
+Wszystkie punkty kratowe $K_L$ mają nierównoważne strony. W obcięciu $n\le T$
+górna względna gęstość $\mathcal E_C$ wśród tych punktów wynosi $1$.
+
+Dokładniej, istnieją całkowite $1\le N_j\le T_j<N_{j+1}$ z $T_j/N_j\to\infty$.
+Dla każdych ustalonych $L,C>0$ i wszystkich dostatecznie dużych $j$
+\emph{każdy} punkt kratowy $K_L$ o $N_j\le n\le T_j$ należy do $\mathcal E_C$.
+Te same pasy dają górną gęstość $1$ także na każdym promieniu kratowym w $K_L$.
+\odsylacz{tw:stozek}
 \end{twierdzenie}
 
+Brzeg $m=1$ jest półprostą $(c_0+X+ne,c_0+\beta+ne)$ o wspólnym kierunku $e$.
+Stożek o wierzchołku $(c_0,c_0)$ dany przez $0\le n\le m\le2n$ także jest
+wypełniany, bo każdy jego punkt kratowy poza wierzchołkiem należy do $K_2$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[rysunek,x=.86cm,y=.30cm]
+  \fill[grafit!7] (0,0) -- (10,0) -- (10,20) -- cycle;
+  \foreach \a/\b in {1/2,4/8}{
+    \fill[morski!26] (\a,0) -- (\b,0) -- (\b,{2*\b}) -- (\a,{2*\a}) -- cycle;
+    \draw[morski] (\a,0) -- (\a,{2*\a}) (\b,0) -- (\b,{2*\b});
+  }
+  \draw[os] (0,0) -- (11.4,0) node[right] {$n$};
+  \draw[os] (0,0) -- (0,21) node[above] {$m-1$};
+  \node[above right] at (9.8,0) {$m=1$};
+  \draw[->,grafit] (0,0) -- (10,20) node[right] {$m=1+2n$};
+  \draw[->,rdzawy,thick] (0,0) -- (10,15) node[right] {$m=1+3n/2$};
+  \foreach \x in {2,4,6,8}
+    \fill[rdzawy] (\x,{1.5*\x}) circle[radius=2.3pt];
+  \foreach \x/\etykieta in {1/{N_j},2/{T_j},4/{N_{j+1}},8/{T_{j+1}}}{
+    \draw[grafit] (\x,0) -- (\x,-.25);
+    \node[below] at (\x,0) {$\etykieta$};
+  }
+\end{tikzpicture}
+\caption{Stożek $K_2$ w parametrach $(n,m-1)$. Na każdym zielonym pasie dolne ograniczenie
+rangi z jego lewego brzegu obowiązuje aż do prawego brzegu. Na zaznaczonym promieniu
+punkt kratowy występuje dla każdego parzystego $n$, więc każdy dostatecznie szeroki pas
+zawiera taki punkt. Skala pasów jest schematyczna.}
+\end{figure}
+
+Odległości między dobrymi pasami pozostają nieoszacowane. Dolna względna gęstość w BPP pozostaje otwarta.
+
+\newpage
+\pdfbookmark[1]{Lematy}{lematy}
 \begin{lemat}[Waga i postać normalna]\label{lem:waga}
 Niech $\nu(p)$ będzie najmniejszym leksykograficznie przedstawicielem klasy $p$.
 Istnieje addytywna waga całkowita $W$ z $W(X)\ge1$ dla każdego typu, taka że
@@ -105,19 +152,38 @@ $\ShortRank(w)\ge \bigl(\ShortRank(z)-(A+1)P(z)\bigr)/A$. Używamy lematów \ref
 \odsylacz{lem:wycisk}
 \end{lemat}
 
-\begin{lemat}[Jedna półprosta przy ustalonej różnicy stron]\label{lem:prosta}
-Ustalmy $u,v\in\mathbb N^d$. Jeżeli dla pewnych $c_j$ pary
-$w_j=(u+c_j,v+c_j)$ mają skończone poziomy i $\ShortRank(w_j)/s(w_j)\to\infty$,
-to istnieją $c_*\in\mathbb N^d$ i $0\ne e\in\{0,1\}^d$ takie, że wszystkie pary
-$\ell(n)=(u+c_*+ne,v+c_*+ne)$ mają skończone poziomy oraz
-$\limsup_{n\to\infty}\ShortRank(\ell(n))/s(\ell(n))=\infty$.
-Podstawą są lemat Dicksona i lemat~\ref{lem:kontekst}. \odsylacz{lem:prosta}
+\begin{lemat}[Powielenie różnicy w wycisku]\label{lem:powielenie}
+Niech $c+X$ będzie normalna i niech $\beta$ zawiera tylko typy mniejsze od $X$.
+Dla każdego całkowitego $m\ge1$ mamy $c+mX\not\approx c+m\beta$ oraz
+\[
+   \LongRank(c+mX,c+m\beta)\ \ge\ \LongRank(c+X,c+\beta).
+\]
+Liczba kopii $m$ może być dowolna przy tym samym $c$. \odsylacz{lem:powielenie}
 \end{lemat}
+
+\begin{lemat}[Kryterium dla stożka o wierzchołku w zerze]\label{lem:zero}
+Dla danych z dowodu twierdzenia~\ref{tw:stozek} połóżmy $b=c_0+e$ i rozważmy stożek
+\[
+ K_0=\{\widehat z(n,m)=(nb+mX,nb+m\beta):\ 0\le n\le m\le2n\}.
+\]
+Zbiór $\mathcal E_C$ wypełnia $K_0$ dla pewnego $C>0$ wtedy i tylko wtedy, gdy
+\begin{equation}\label{eq:stozek-zero-warunek}
+   k(b+X)\not\approx k(b+\beta)\qquad\text{dla każdego całkowitego }k\ge1.
+\end{equation}
+Wówczas $\mathcal E_C$ wypełnia ten sam $K_0$ dla każdego $C>0$.
+Warunek~\eqref{eq:stozek-zero-warunek} zachodzi, jeśli wszystkie typy w $c_0$ są
+mniejsze od $X$ (w tym gdy $c_0=0$) lub jeśli $kX$ jest normalna dla każdego $k\ge1$
+(w szczególności gdy $e_X=1$). Wystarcza też prawo skracania wspólnego $c_0$ względem $\approx$.
+\odsylacz{lem:zero}
+\end{lemat}
+
+Istnienie wypełnionego stożka z wierzchołkiem w zerze przy samych założeniach
+twierdzenia~\ref{tw:stozek} pozostaje otwarte.
 
 \textbf{Gęstość na półprostej.}
 W dwóch kolejnych lematach $H(n)$ jest funkcją niemalejącą o skończonych
 wartościach nieujemnych, a $S(n)=s_0+bn$ dla $n\ge1$, gdzie $s_0,b>0$.
-Na półprostej z twierdzenia~\ref{tw:prosta} bierzemy $S(n)=s(\ell(n))$
+Na brzegu $\ell(n)=z(n,1)$ stożka z twierdzenia~\ref{tw:stozek} bierzemy $S(n)=s(\ell(n))$
 i $H(n)=R(\ell(n))$ dla $R\in\{\ShortRank,\LongRank\}$ (lemat~\ref{lem:kontekst}).
 Obie rangi jednocześnie przekraczają próg dokładnie wtedy, gdy przekracza go $\LongRank$.
 Gęstości $\overline d(A)$ i $\underline d(A)$ to odpowiednio $\limsup$
@@ -151,97 +217,9 @@ $R(p+nv,q+nv)=1$ ma tę samą wartość logiczną dla wszystkich $n\ge1$. \odsyl
 \end{lemat}
 
 \textbf{Otwarte dla BPP.} Czy $\ShortRank/s$ bywa nieograniczony na parach nierównoważnych?
-Czy wtedy istnieje półprosta z twierdzenia~\ref{tw:prosta} o dolnej gęstości $1$ dla każdego progu?
-
-\newpage
-\pdfbookmark[1]{Wypełnianie stożka}{wynik-stozek}
-\begin{center}
-  \Large\bfseries Wypełnianie stożka
-\end{center}
-
-Dla $C>0$ oznaczmy przez $\mathcal E_C$ zbiór par $z=(p,q)$, dla których
-$p\not\approx q$ i $\LongRank(z)>C\,s(z)$. Na tych samych parach próg przekracza
-również $\ShortRank$. \emph{Promień kratowy} to ciąg $z_0+t w$ dla
-$t\in\mathbb N$, z całkowitym początkiem $z_0$ i niezerowym całkowitym kierunkiem $w$.
-Zbiór \emph{wypełnia} stożek, jeśli ma nieskończenie wiele punktów na każdym jego promieniu
-kratowym. Promień o kierunku nieproporcjonalnym do wektora całkowitego ma co najwyżej jeden punkt kraty.
-
-\textbf{Wierzchołek $(0,0)$.} Przy samych założeniach notatki istnienie takiego
-stożka pozostaje nieudowodnione. Lemat~\ref{lem:zero} daje kryterium dla stożka
-z wierzchołkiem w zerze i dwa przypadki, w których wystarcza porządek typów i normalność.
-
-\begin{twierdzenie}[Jeden stożek dwuwymiarowy dla wszystkich progów]\label{tw:stozek}
-Przy założeniu twierdzenia~\ref{tw:prosta} istnieje domknięty wypukły stożek
-przesunięty $K$ wymiaru $2$, który $\mathcal E_C$ wypełnia dla każdego $C>0$.
-Można go zapisać jako
-\[
- z(n,m)=(c_0+n e+mX,\ c_0+n e+m\beta),\qquad
- K=\{z(n,m): n,m\in\mathbb R,\ 0\le n\le m\le 2n\}.
-\]
-Tutaj $c_0\in\mathbb N^d$, $0\ne e\in\{0,1\}^d$, $X$ jest jednym tokenem,
-a w $\beta$ występują tylko typy mniejsze od $X$. Wszystkie punkty kratowe $K$
-poza wierzchołkiem $(c_0,c_0)$ mają skończone rangi.
-
-Istnieją całkowite $1\le N_1<N_2<\cdots$, $N_{j+1}>2N_j$, takie że dla każdego
-$C>0$ i każdego dostatecznie dużego $j$ \emph{wszystkie} punkty kratowe pasa
-$N_j\le n\le 2N_j$ w $K$ należą do $\mathcal E_C$.
-Podstawą są lematy \ref{lem:waga}--\ref{lem:prosta} i~\ref{lem:powielenie}. \odsylacz{tw:stozek}
-\end{twierdzenie}
-
-\begin{lemat}[Powielenie różnicy w wycisku]\label{lem:powielenie}
-Niech $c+X$ będzie normalna i niech $\beta$ zawiera tylko typy mniejsze od $X$.
-Dla każdego całkowitego $m\ge1$ mamy $c+mX\not\approx c+m\beta$ oraz
-\[
-   \LongRank(c+mX,c+m\beta)\ \ge\ \LongRank(c+X,c+\beta).
-\]
-Liczba kopii $m$ może być dowolna przy tym samym $c$. \odsylacz{lem:powielenie}
-\end{lemat}
-
-\begin{lemat}[Kryterium dla stożka o wierzchołku w zerze]\label{lem:zero}
-Dla danych z dowodu twierdzenia~\ref{tw:stozek} połóżmy $b=c_0+e$ i rozważmy stożek
-\[
- K_0=\{\widehat z(n,m)=(nb+mX,nb+m\beta):\ 0\le n\le m\le2n\}.
-\]
-Zbiór $\mathcal E_C$ wypełnia $K_0$ dla pewnego $C>0$ wtedy i tylko wtedy, gdy
-\begin{equation}\label{eq:stozek-zero-warunek}
-   k(b+X)\not\approx k(b+\beta)\qquad\text{dla każdego całkowitego }k\ge1.
-\end{equation}
-Wówczas $\mathcal E_C$ wypełnia ten sam $K_0$ dla każdego $C>0$.
-Warunek~\eqref{eq:stozek-zero-warunek} zachodzi, jeśli wszystkie typy w $c_0$ są
-mniejsze od $X$ (w tym gdy $c_0=0$) lub jeśli $kX$ jest normalna dla każdego $k\ge1$
-(w szczególności gdy $e_X=1$). Wystarcza też prawo skracania wspólnego $c_0$ względem $\approx$.
-\odsylacz{lem:zero}
-\end{lemat}
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[rysunek,x=.86cm,y=.30cm]
-  \fill[grafit!7] (0,0) -- (10,10) -- (10,20) -- cycle;
-  \foreach \a/\b in {1/2,4/8}{
-    \fill[morski!26] (\a,\a) -- (\b,\b) -- (\b,{2*\b}) -- (\a,{2*\a}) -- cycle;
-    \draw[morski] (\a,\a) -- (\a,{2*\a}) (\b,\b) -- (\b,{2*\b});
-  }
-  \draw[os] (0,0) -- (11.4,0) node[right] {$n$};
-  \draw[os] (0,0) -- (0,21) node[above] {$m$};
-  \draw[->,grafit] (0,0) -- (10,10) node[right] {$m=n$};
-  \draw[->,grafit] (0,0) -- (10,20) node[right] {$m=2n$};
-  \draw[->,rdzawy,thick] (0,0) -- (10,15) node[right] {$m=3n/2$};
-  \foreach \x in {2,4,6,8}
-    \fill[rdzawy] (\x,{1.5*\x}) circle[radius=2.3pt];
-  \foreach \x/\etykieta in {1/{N_j},2/{2N_j},4/{N_{j+1}},8/{2N_{j+1}}}{
-    \draw[pomocnicza] (\x,0) -- (\x,\x);
-    \node[below] at (\x,0) {$\etykieta$};
-  }
-\end{tikzpicture}
-\caption{Stożek w parametrach $(n,m)$. Na każdym zielonym pasie dolne ograniczenie
-rangi z jego lewego brzegu obowiązuje aż do prawego brzegu. Na zaznaczonym promieniu
-punkt kratowy występuje dla każdego parzystego $n$, więc każdy dostatecznie szeroki pas
-zawiera taki punkt. Skala pasów jest schematyczna.}
-\end{figure}
-
-Usunięcie dowolnego skończonego zbioru punktów zachowuje wypełnianie.
-Skończoność zbioru wyjątków na każdym promieniu, a tym bardziej w całym stożku, byłaby
-mocniejszą tezą. O punktach pomiędzy wskazanymi pasami dowód nie rozstrzyga.
+Jeśli tak, czy istnieje półprosta $\ell(n)=(a+nv,b+nv)$ z $0\ne v\in\{0,1\}^d$
+o nierównoważnych stronach dla wszystkich $n\ge0$, na której dla każdego $C>0$
+zbiór $\{n\ge1:\ell(n)\in\mathcal E_C\}$ ma dolną gęstość $1$?
 
 \newpage
 \pdfbookmark[0]{Dowody i rysunki}{dowody}
@@ -454,98 +432,6 @@ ma skończony poziom rozróżnienia. Wycisk z
 Hofmana i Lasoty} służy do zastąpienia tokenu z zachowaniem klasy bisymilarności.
 
 \newpage
-\begin{dowod}{lem:prosta}{Dowód lematu}
-Z lematu Dicksona wybierzmy podciąg niemalejących współrzędnie kontekstów
-$c_j$. Po pominięciu skończenie wielu wyrazów każda ograniczona współrzędna
-jest stała. Zbiór $I$ pozostałych współrzędnych jest niepusty, gdyż
-$\ShortRank(w_j)/s(w_j)\to\infty$, a każda para $w_j$ ma skończony poziom.
-Niech $c_*$ zachowuje stałe współrzędne i ma zero na $I$. Wtedy
-$r(n)=c_*+n\mathbf1_I$ zachowuje stałe współrzędne i ma wartość $n$ na $I$.
-Pary $\ell(n)=(r(n)+u,r(n)+v)$ tworzą półprostą o kierunku
-$(\mathbf1_I,\mathbf1_I)$. Dla każdego $n$ mamy $r(n)\le c_m$ dla pewnego $m$.
-Gdyby strony $\ell(n)$ były bisymilarne, dodanie wspólnego kontekstu
-$c_m-r(n)$ dałoby bisymilarność stron $w_m$, wbrew ich skończonemu $\ShortRank(w_m)$
-(lemat~\ref{lem:kontekst}).
-
-Weźmy $n_j=\|c_j\|_\infty$. Aby przejść z $w_j$ do $\ell(n_j)$, wystarczy
-dodać po obu stronach $x_j=r(n_j)-c_j\ge0$. Z lematu~\ref{lem:kontekst}
-poziom $\ShortRank$ nie maleje. Rozmiar rośnie najwyżej $d$ razy, bo
-$|r(n_j)|\le d n_j\le d|c_j|$. Zatem $n_j\to\infty$ oraz
-\[
-  \frac{\ShortRank(\ell(n_j))}{s(\ell(n_j))}
-  \ \ge\ \frac{\ShortRank(w_j)}{d\,s(w_j)}
-  \ \longrightarrow\ \infty . \qedhere
-\]
-\end{dowod}
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[rysunek,x=.76cm,y=.76cm]
-  \draw[step=.76cm,grafit!14,very thin] (0,0) grid (7,7);
-  \draw[os] (0,0) -- (7.5,0) node[right] {$c^{(1)}$};
-  \draw[os] (0,0) -- (0,7.5) node[above] {$c^{(2)}$};
-  \foreach \k in {2,4,6}{
-    \node[below] at (\k,0) {$\k$};
-    \node[left] at (0,\k) {$\k$};
-  }
-  \draw[->,morski,thick] (0,0) -- (7.05,7.05);
-  \foreach \x/\y/\n/\i in {2/1/2/1,4/2/4/2,5/6/6/3}{
-    \draw[->,rdzawy,thick,shorten >=3pt] (\x,\y) -- (\n,\n);
-    \fill[grafit] (\x,\y) circle[radius=2.2pt];
-    \node[below left,inner sep=2pt] at (\x,\y) {$c_{\i}$};
-    \draw[morski,fill=white,thick] (\n,\n) circle[radius=2.6pt];
-  }
-  \node[anchor=west,text=morski] at (8.3,5.75) {$r(n)=(n,n)$};
-  \node[anchor=west] at (8.3,4.35) {$c_2=(4,2)$};
-  \draw[->,rdzawy,thick] (8.85,3.98) -- (8.85,2.95)
-    node[midway,right] {dodaj $x_2=(0,2)$};
-  \node[anchor=west] at (8.3,2.5) {$r(4)=(4,4)$};
-  \node[anchor=west] at (8.3,1.2) {$\ShortRank(\ell(4))\ge \ShortRank(w_2)$};
-  \node[anchor=west] at (8.3,.55) {$s(\ell(4))=s(w_2)+4$};
-\end{tikzpicture}
-\caption{Każda kropka oznacza kontekst wycisku $(c_j+X,c_j+\beta)$.
-W przykładzie z dwiema rosnącymi współrzędnymi wystarczy wyrównać mniejszą
-z nich do większej. Kółka na przekątnej wyznaczają konteksty par
-na tej samej półprostej.}
-\end{figure}
-
-\begin{dowod}{tw:prosta}{Dowód twierdzenia}
-Dla każdej pary nierównoważnej $z$ lemat~\ref{lem:kontekst} i oszacowanie
-$P(z)\le M s(z)$ dają
-\begin{equation}\label{eq:porownanie-ilorazow}
-  \frac{\LongRank(z)}{s(z)}
-  \le \frac{\ShortRank(z)}{s(z)}
-  \le M + A\,\frac{\LongRank(z)}{s(z)} .
-\end{equation}
-Wybierzmy ciąg $z_j$, na którym iloraz z przesłanki dąży do nieskończoności.
-Z \eqref{eq:porownanie-ilorazow} oba ilorazy dążą do nieskończoności na tym
-samym ciągu. Lemat~\ref{lem:wycisk} daje wyciski
-$w_j=(c_j+X_j,c_j+\beta_j)$ o skończonych poziomach, dla których
-\[
-  \ShortRank(w_j)\ge \LongRank(w_j)\ge \LongRank(z_j)-P(z_j),\qquad
-  s(w_j)\le1+P(z_j)\le M s(z_j).
-\]
-Stąd $\ShortRank(w_j)/s(w_j)\to\infty$. Ponieważ $|\beta_j|\le M+1$,
-możliwości dla $(X_j,\beta_j)$ jest skończenie wiele. Na nieskończonym
-podciągu ustalamy jedną parę $(X,\beta)$. Lemat~\ref{lem:prosta}
-zastosowany do $u=X$, $v=\beta$ daje półprostą $\ell$ wśród par nierównoważnych,
-na której $\limsup_{n\to\infty}\ShortRank(\ell(n))/s(\ell(n))=\infty$.
-
-Ustalmy $C>0$ i $N\ge1$. Na tej półprostej wybierzmy $n\ge N$ tak, by
-$\ShortRank(\ell(n))/s(\ell(n))>M+AC$. Prawa nierówność
-w \eqref{eq:porownanie-ilorazow} daje wtedy $\LongRank(\ell(n))/s(\ell(n))>C$,
-a lewa daje ten sam wniosek dla $\ShortRank$ przy tym samym $n$.
-Ponieważ $s(\ell(n))=s(\ell(0))+2|v|n$ i $|v|>0$, oba poziomy mają także
-nieograniczony iloraz przez $n$ na tej półprostej.
-\end{dowod}
-
-\textit{Gdzie potrzebna jest redukcja.}
-Sam rosnący podciąg par początkowych mógłby mieć wciąż różne różnice stron,
-jak $(j,j^2)$ dla $j\ge1$. Dodawanie $(x,x)$ zachowuje różnicę, więc do
-lematu~\ref{lem:prosta} potrzebujemy świadków o jednej ustalonej różnicy.
-
-\newpage
-\pdfbookmark[1]{Dowód twierdzenia o stożku}{dowod-stozek}
 \begin{dowod}{lem:powielenie}{Dowód lematu}
 Piszmy $p\equiv_k q$, jeśli Duplikator przeżywa $k$ rund \emph{long--long}.
 Każda $\equiv_k$ jest relacją równoważności. Dla $k=0$ to relacja pełna.
@@ -568,42 +454,128 @@ Lemat~\ref{lem:kontekst} daje skończoność obu rang. Biorąc
 $k=\LongRank(c+X,c+\beta)-1$ w pierwszej części dowodu, dostajemy żądaną nierówność.
 \end{dowod}
 
+\pdfbookmark[1]{Dowód twierdzenia o stożku}{dowod-stozek}
 \begin{dowod}{tw:stozek}{Dowód twierdzenia}
-Weźmy wyciski $(c_j+X,c_j+\beta)$ z dowodu twierdzenia~\ref{tw:prosta}, już po
-ustaleniu $X,\beta$. W lemacie~\ref{lem:wycisk} obie strony końcowego wycisku
-są w postaci normalnej. Na podciągu Dicksona z dowodu lematu~\ref{lem:prosta}
-konteksty $c_j$ są niemalejące. Niech $e$ będzie wskaźnikiem współrzędnych
-nieograniczonych, a $c_0$ niech zachowuje wartości ustalone na pozostałych
-współrzędnych i ma zera na nośniku $e$. Dla każdego $n$ istnieje $j$ taki, że
-$c_0+ne\le c_j$. Z lematu~\ref{lem:waga} konfiguracja $c_0+ne+X$ jest więc
-normalna jako podkonfiguracja $c_j+X$. To właśnie dla tej półprostej w dowodzie
-twierdzenia~\ref{tw:prosta} uzyskaliśmy nieograniczoność $\LongRank(z(n,1))/n$.
-Wybierzmy $N_j\ge1$ tak, by $N_{j+1}>2N_j$ oraz $H_j/N_j\to\infty$ dla
-$H_j=\LongRank(z(N_j,1))$.
+\emph{Wybór jednej różnicy stron.}
+Niech $M=\max_X W(X)$. Z lematu~\ref{lem:kontekst} oraz $P(z)\le M s(z)$ mamy
+dla każdej pary nierównoważnej
+\begin{equation}\label{eq:porownanie-ilorazow}
+  \frac{\LongRank(z)}{s(z)}
+  \le \frac{\ShortRank(z)}{s(z)}
+  \le M + A\,\frac{\LongRank(z)}{s(z)} .
+\end{equation}
+Istnieje więc ciąg par $z_j$ o skończonych rangach, dla którego
+$\LongRank(z_j)/s(z_j)\to\infty$. Z lematu~\ref{lem:wycisk} dostajemy wyciski
+$w_j=(c_j+X_j,c_j+\beta_j)$ o normalnych stronach. Ponieważ
+$\LongRank(w_j)\ge\LongRank(z_j)-P(z_j)$ oraz $s(w_j)\le M s(z_j)$,
+także $\LongRank(w_j)/s(w_j)\to\infty$. Dodawanie wspólnego kontekstu zachowuje
+różnicę stron. W parach wyjściowych różnice mogły być wszystkie inne, lecz
+$|\beta_j|\le M+1$, więc na nieskończonym podciągu możemy ustalić $(X_j,\beta_j)=(X,\beta)$.
 
-Ustalmy całkowite $N_j\le n\le2N_j$ i $n\le m\le2n$. Dodanie $(n-N_j)e$
+\emph{Wybór kontekstu.}
+Z lematu Dicksona wybierzmy podciąg, na którym konteksty $c_j$ są niemalejące
+współrzędnie. Pomijając skończony początek, ustalmy wartości wszystkich ograniczonych
+współrzędnych. Co najmniej jedna współrzędna jest nieograniczona, bo dla stałego
+$w_j$ iloraz rang przez rozmiar byłby stały i skończony. Niech $e$ będzie wskaźnikiem
+nieograniczonych współrzędnych, a $c_0$ niech zachowuje ustalone wartości i ma zera
+na nośniku $e$. Dla każdego całkowitego $n\ge0$ istnieje $j$ taki, że $r(n)=c_0+ne\le c_j$.
+Stąd $r(n)+X$ jest normalna jako podkonfiguracja $c_j+X$ (lemat~\ref{lem:waga}).
+Lemat~\ref{lem:powielenie} daje skończoność obu rang dla wszystkich całkowitych $n\ge0$, $m\ge1$.
+
+Dla $n_j=\|c_j\|_\infty$ mamy z kolei $c_j\le r(n_j)$.
+Dodanie $r(n_j)-c_j$ do obu stron $w_j$ daje $z(n_j,1)$, więc z lematu~\ref{lem:kontekst}
+jej ranga $\LongRank$ nie maleje. Ponieważ $|r(n_j)|\le d n_j\le d|c_j|$, zachodzi
+$s(z(n_j,1))\le d\,s(w_j)$. W konsekwencji
+$\LongRank(z(n_j,1))/s(z(n_j,1))\to\infty$.
+Mamy $n_j\to\infty$ i $s(z(n,1))=s(z(0,1))+2n|e|$ z $|e|>0$.
+Wybierzmy podciąg $N_j\ge1$ z $H_j/N_j\to\infty$, gdzie
+$H_j=\LongRank(z(N_j,1))$. Dla $T_j=\lfloor\sqrt{N_jH_j}\rfloor$ mamy
+$T_j/N_j\to\infty$ oraz $H_j/T_j\to\infty$. Na podciągu możemy przyjąć
+$2N_j\le T_j<N_{j+1}$.
+
+\emph{Wspólne pasy.}
+Dla wszystkich całkowitych $n\ge N_j$, $m\ge1$ dodanie $(n-N_j)e$
 po obu stronach, a następnie lemat~\ref{lem:powielenie} dla $c=c_0+ne$ dają
 \[
  H_j \ \le\ \LongRank(z(n,1))\ \le\ \LongRank(z(n,m))\ \le\ \ShortRank(z(n,m))<\infty.
 \]
-Ten sam lemat daje nierównoważność dla wszystkich $n,m\ge1$. W rozważanym pasie
+Dla ustalonego $L>0$, gdy $N_j\le n\le T_j$, $1\le m\le1+Ln$, mamy
 \[
  s(z(n,m))=1+2|c_0|+2n|e|+m(1+|\beta|)
- \ \le\ 1+2|c_0|+4N_j\bigl(|e|+1+|\beta|\bigr).
+ \ \le\ s(z(0,1))+T_j\bigl(2|e|+L(1+|\beta|)\bigr).
 \]
-Dolne ograniczenie ilorazu rangi przez rozmiar dąży zatem do nieskończoności
-jednostajnie w całym pasie.
+Zatem dolne ograniczenie $\LongRank/s$ dąży do nieskończoności jednostajnie w tym pasie.
 
-Kierunki $(e,e)$ i $(X,\beta)$ są liniowo niezależne, bo tylko drugi ma niezerową
-różnicę stron. Obraz klina $n\le m\le2n$, $n\ge0$, jest więc dwuwymiarowym
-wypukłym stożkiem o dwóch całkowitych kierunkach brzegowych. Punkt $z(n,m)$ jest
-kratowy dokładnie dla całkowitych $n,m$. Liczbę $m$ odczytujemy z różnicy stron
+\emph{Liczenie punktów.}
+Wektory $(e,e)$ i $(X,\beta)$ są liniowo niezależne, bo tylko drugi ma niezerową
+różnicę stron. W punkcie kratowym z tej płaszczyzny $m$ odczytujemy z różnicy stron
 na współrzędnej $X$, a $n$ z dowolnej współrzędnej $e_i=1$ po odjęciu $c_0+mX$
-od lewej strony. Na każdym promieniu kratowym zawartym w $K$ wartość $n$ rośnie
-o ustaloną liczbę całkowitą $a\ge1$ na krok. Dlatego dla dostatecznie dużego $j$
-promień trafia w przedział $[N_j,2N_j]$. Pasy są rozłączne, co daje nieskończenie
-wiele różnych punktów z $\mathcal E_C$, także na obu brzegach stożka.
+od lewej strony. Oba parametry są więc całkowite. Liczba punktów kratowych
+$K_L$ do wiersza $T$ wynosi
+\[
+ A_L(T)=\sum_{n=0}^{T}(1+\lfloor Ln\rfloor)=\tfrac L2 T^2+O_L(T+1).
+\]
+Przy $T=T_j$ wyjątki od progu $C$ dla dużych $j$ mogą wystąpić tylko przed
+wierszem $N_j$. Ich udział jest co najwyżej $A_L(N_j-1)/A_L(T_j)\to0$.
+Na dowolnym promieniu kratowym zawartym w $K_L$ parametr $n$ rośnie w każdym
+kroku o tę samą dodatnią liczbę całkowitą, gdyż przekroje przy stałym $n$ są
+ograniczone. W obcięciu tego postępu do $T_j$ udział indeksów przed $N_j$
+również dąży do zera. To dowodzi obu twierdzeń o gęstości i wypełniania.
 \end{dowod}
+
+\textbf{Bezpieczny ruch wewnątrz stożka.}
+Niech $c=c_0+ne$ i $1\le m'<m$. Spoiler może z lewej strony cicho usunąć
+$(m-m')X$. Wynik $c+m'X$ może nadal cicho dojść do normalnej konfiguracji $c+X$.
+Z prawej strony każdy cichy następnik i wszystkie jego dalsze ciche następniki
+są leksykograficznie mniejsze od $c+X$. Zatem żadna odpowiedź nie jest
+bisymilarna z wynikiem ataku. Jedną z odpowiedzi jest usunięcie $(m-m')\beta$,
+które daje dokładnie parę $z(n,m')$. W szczególności cały wiersz wysokiego pasa
+można w ten sposób skierować do jednego punktu $z(n,1)$. Liczenie takich odpowiedzi
+wielokrotnie policzyłoby ten sam punkt.
+
+\textbf{Dodatkowe kierunki wspólnego kontekstu.}
+Niech $I=\operatorname{supp}(e)$ oraz $J=\{Y:Y<X\}\setminus I$.
+Wybierzmy $Y_0\in I$ i zastąpmy w obu stronach $z(n,m)$ składnik $ne$ przez
+\[
+ v+h,\qquad v=\sum_{Y\in I}t_Y Y,\quad h=\sum_{Y\in J}h_Y Y,\qquad
+ t_{Y_0}=n,\quad n\le t_Y\le(1+L)n,\quad 0\le h_Y\le Ln .
+\]
+Przy $n\ge0$, $1\le m\le1+Ln$ otrzymujemy stożek o wymiarze $|I|+|J|+1$.
+Wektory wspólnych przyrostów poszczególnych typów są niezależne, a kierunek
+$(X,\beta)$ zmienia różnicę stron. Parametry punktu kratowego są całkowite,
+bo najpierw odczytujemy $m$ z różnicy stron, a potem współrzędne wspólnego kontekstu.
+
+Dodanie wspólnego $(v-ne)+h$ zachowuje dolne ograniczenie rangi. Aby wykazać
+nierównoważność, Spoiler z lewej usuwa $h+(m-1)X$. Pozostaje $c_0+v+X$,
+normalna podkonfiguracja $c_0+(\max_Y t_Y)e+X$. Każda cicha odpowiedź z prawej
+kończy się poniżej $c_0+v+X$ leksykograficznie, gdyż $h$ i $\beta$ zawierają
+tylko typy poniżej $X$. W całym pasie $N_j\le n\le T_j$ rozmiary są nadal
+$O_L(T_j)$, więc pas jest jednostajnie wysoki. W wierszu $n$ liczba punktów
+wynosi $(1+\lfloor Ln\rfloor)^{|I|+|J|}$, zatem udział wierszy $n<N_j$
+w obcięciu do $T_j$ znów dąży do zera. Gdy $|I|+|J|>1$, poszerzenie
+obejmuje kierunek poza pierwotną płaszczyzną.
+
+\textbf{Granica w kierunku pionowym.}
+Dla ustalonego $n$ atak do $c+X$ (również przy $m=1$ jako puste $\tau$)
+ma wyłącznie odpowiedzi nierównoważne. Z lematu o izolacji ustalonej
+konfiguracji w \emph{Rangach przy cichym kasowaniu} wynika więc
+$\LongRank(z(n,m))\le 1+B(c+X)$ dla każdego $m\ge1$. Przy $m\to\infty$
+iloraz $\LongRank/s$ dąży na tej pionowej półprostej do zera. Mimo to
+w kwadratach $1\le n,m\le T$ całej dziedziny parametrów górna gęstość
+$\mathcal E_C$ wynosi $1$. Przy $T=T_j$ cały prostokąt
+$N_j\le n\le T_j$, $1\le m\le T_j$ ma rangę co najmniej $H_j$, rozmiar
+$O(T_j)$ i zajmuje część $1-(N_j-1)/T_j\to1$ kwadratu.
+
+\textbf{Co wiadomo o gęstości dolnej.}
+W przykładzie~\ref{prz:przerwy} spoza BPP funkcja $F$ ma długie przedziały
+małych wartości, wyznaczone przez $M_1=2$, $M_{j+1}=M_j^3$.
+Z obcięć $\pi_k$ w dowodzie tego przykładu wynika, że dla wszystkich $n,m\ge1$ ranga pary
+$((n+m,0),(n,0))$ wynosi $F(n)$. Dla progu $C=1$ cały wiersz odpada,
+gdy $M_j^2\le n<M_j^3$, bo wtedy $F(n)\le2n<1+2n+m$.
+Przy $T=M_j^3-1$ w każdym ustalonym stożku $1\le m\le1+Ln$ udział
+przekroczeń jest co najwyżej $A_L(M_j^2-1)/A_L(T)\to0$.
+Tak więc górna gęstość $1$ może współistnieć z dolną $0$ przy zachowaniu
+monotoniczności brzegu i dolnego ograniczenia rangi w całych wierszach.
 
 \newpage
 \pdfbookmark[1]{Stożek o wierzchołku w zerze}{stozek-zero}
@@ -862,7 +834,7 @@ dla drugiej. Wystarczyłoby wybrać rosnący ciąg świadków $n_j$ tak, by
 $H(n_j)/S(n_{j+1})\to\infty$. Dla każdego $n_j\le n\le n_{j+1}$ mamy bowiem
 $H(n)/S(n)\ge H(n_j)/S(n_{j+1})$. Warunek ten zachodzi na przykład wtedy, gdy
 $H(n_j)/S(n_j)\to\infty$ i $n_{j+1}\le K n_j$ dla pewnej stałej $K\ge1$,
-bo $S(n_{j+1})\le K S(n_j)$. W lemacie~\ref{lem:prosta} wybór podciągu według
+bo $S(n_{j+1})\le K S(n_j)$. W dowodzie twierdzenia~\ref{tw:stozek} wybór podciągu według
 lematu Dicksona nie daje oszacowania rozmiaru następnego świadka przez rangę poprzedniego.
 
 \begin{dowod}{prz:przerwy}{Funkcja z przykładu}
