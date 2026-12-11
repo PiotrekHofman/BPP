@@ -34,12 +34,15 @@ randze Spoilera w BPP\par}
 \end{center}
 
 \textbf{Wynik.}
-Dla każdej gramatyki opisanej poniżej określamy skończoną rodzinę
-półprostych. Globalny certyfikat wymiaru $m$ istnieje dokładnie wtedy,
-gdy każdą półprostą z tej rodziny obejmuje certyfikat tego samego
-wymiaru (\HH{9}). Dziedzina lokalnego certyfikatu musi zawierać także
-wszystkie wyniki odpowiedzi na wybrane ataki. Istnienie takich certyfikatów
-dla każdej gramatyki pozostaje otwarte (\HH{10}).
+Globalny certyfikat wymiaru $m$ istnieje dokładnie wtedy, gdy każdą
+półprostą z wybranej skończonej rodziny obejmuje certyfikat tego samego
+wymiaru (\HH{9}). Dowodzimy istnienia
+globalnej rangi skalarnej przy samym cichym kasowaniu oraz przy co najwyżej
+jednym typie nieograniczonym w postaciach normalnych. Przy bisymilarności
+identycznościowej wyprowadzamy certyfikat z warstwy bez najwyższego typu.
+Dla dwóch typów wystarcza jeden certyfikat obejmujący sąsiednie potęgi niższego typu
+(s.~\pageref{wyn:os}). Istnienie rangi dla każdej gramatyki pozostaje
+otwarte (\HH{10}).
 
 \textbf{Wspólne założenia H1--H10.}
 Gramatyka BPP $G$ ma $d\ge1$ typów i skończenie wiele reguł
@@ -633,6 +636,363 @@ ten argument ich nie wyklucza.
 kończy przejście od \HH{9} do pierwotnej gry. Wybór rodziny korzysta
 z relacji $\eqw$ i wagi kontrolującej normalizację. Konstrukcja formuł
 rang lokalnych pozostaje osobnym zadaniem.
+
+\newpage
+\section*{Od strategii na warstwach do globalnej funkcji rank}
+\label{wyn:warstwy}
+W tej części rangą nazywamy certyfikat malejący po każdej odpowiedzi.
+Jego wartości mogą przekraczać liczbę rund potrzebnych do wygranej.
+Pracujemy w L. W tym wariancie możemy grać na klasach $\eqw$, gdyż
+przy każdej etykiecie bisymilarni przedstawiciele osiągają te same klasy.
+Przez $W_k$ oznaczamy pary, z których Spoiler wygrywa w najwyżej $k$
+rundach. Mamy $W_0=\varnothing$ oraz $W_{k+1}=\mathcal A(W_k)$ dla
+operatora ataku z \HH{5} na $\D$. Korzystamy z definiowalności kroków
+silnych i słabych w PA \cite[lemat 3.6 i dowód twierdzenia 3.7]{HT}.
+Dla każdego \emph{ustalonego} $b$
+zbiór $W_b$ i funkcja $\min\{1\le k\le b:z\in W_k\}$ na $W_b$ są PA.
+Funkcja ta jest certyfikatem na $W_b$. Będziemy też używać lematu
+o izolacji z notatki \sr{Rangi przy cichym kasowaniu}. Przy wspólnych
+założeniach H1--H10 dla każdej ustalonej konfiguracji $u$ istnieje
+$B(u)$ takie, że $(u,v)\in W_{B(u)}$ dla każdego $v\not\eqw u$.
+
+\textbf{Twierdzenie o jednym typie nieograniczonym.}
+Jeżeli co najwyżej jeden typ występuje w postaciach normalnych
+z dowolnie dużą licznością, istnieją globalne certyfikaty skalarne
+w S oraz w L.
+\begin{proof}
+Jeśli każdy typ ma ograniczoną liczność, postaci normalnych jest skończenie
+wiele. Lemat o izolacji daje wtedy $\D=W_b$ dla pewnego $b$.
+Przypuśćmy, że $U$ jest jedynym typem nieograniczonym. Korzystamy z lematów
+\sr{Półproste postaci normalnych i cele słabego kroku},
+\sr{Przesunięcie progu} i \sr{Koszt rozróżnienia kolejnej warstwy}
+z notatki \sr{Strategy and ideas to explore}. Na ilorazie postacie normalne
+tworzą skończony zbiór $E$ i skończenie wiele rozłącznych półprostych
+$(i,n)=c_i+nU$, $n\ge0$. Niech w relacji $C_t$ każda postać z $E$
+i każda $(i,n)$ z $n<t$ będzie osobną klasą, a wszystkie pozostałe
+postacie tworzą jedną klasę. Niech $F(H)$ oznacza pary, w których
+na każdy słaby atak istnieje odpowiedź do $H$. Połóżmy
+\[
+ P_t^0=C_t,\qquad P_t^{j+1}=C_t\cap F(P_t^j).
+\]
+Przywołane lematy dają stałe $t_0,k_0,K\ge1$ takie, że pary spoza
+$C_{t_0}$ należą do $W_{k_0}$ oraz
+\[
+                    P_t^K\ \subseteq\ C_{t+1}\qquad(t\ge t_0).
+\]
+To ostatnie zawieranie pochodzi z dowodu lematu o koszcie warstwy,
+gdzie przesunięcie o $t-t_0$ przenosi rozróżnienie na próg $t$.
+
+Na $\D$ określamy $f(z)=1$, gdy postacie normalne stron są poza relacją
+$C_{t_0}$. W pozostałych parach mają one postać $(i,n),(j,m)$
+i kładziemy $f(z)=2+\min(n,m)-t_0$. Jest to funkcja PA, bo $\nu$ jest PA
+i półprostych jest skończenie wiele. Dla $t=\min(n,m)\ge t_0$ różne
+postacie są poza $C_{t+1}$, zatem także poza $P_t^K$. Z pary poza
+$P_t^{j+1}$, która nadal należy do $C_t$, Spoiler ma atak o wszystkich
+odpowiedziach poza $P_t^j$. Każde $P_t^j$ zawiera przekątną ilorazu,
+więc wszystkie te odpowiedzi pozostają w $\D$. W najwyżej $K$ rundach
+następuje wygrana albo wyjście z $C_t$. W tym drugim przypadku nowa para
+ma stronę w $E$ lub na indeksie $<t$, więc wartość $f$ ściśle zmalała.
+Dla $f=1$ wystarcza $k_0$ rund do wygranej. Stosujemy \HH{5}
+z $b=\max(K,k_0)$ i otrzymujemy certyfikat w L. Przez \HH{6}
+otrzymujemy również certyfikat w S.
+\end{proof}
+
+\subsection*{Globalna ranga skalarna przy samym cichym kasowaniu}
+\label{wynik:kasowanie-cert}
+Jeżeli regułami cichymi są dokładnie $X\xrightarrow{\tau}0$ dla wszystkich
+typów $X$, to dla obu gier istnieje globalny certyfikat skalarny PA.
+Reguły widoczne mogą być dowolne. Zastosujemy \HH{5} do strategii z dowodu
+twierdzenia o cichym kasowaniu w notatce \emph{Rangi przy cichym kasowaniu}.
+
+\begin{proof}
+Pracujemy w L. Ciche cele konfiguracji są jej podkonfiguracjami.
+Możemy grać na klasach, bo każdy ruch można przenieść między bisymilarnymi
+przedstawicielami z zachowaniem etykiety i klasy wyniku (\HH{7}).
+Dla każdego $X\not\eqw 2X$ lemat o akcji daje ruch
+$X\wstep{a}u_X$, gdzie $a$ jest widoczna, $u_X$ nie zawiera tokenu
+bisymilarnego z $X$, a z $X$ nie ma słabego ruchu $a$ do klasy $u_X+X$.
+Dla takiego $X$ potęgi $mX$ i $nX$ są nierównoważne dla
+$m>n$, jak wykazuje indukcja w dowodzie twierdzenia o cichym kasowaniu.
+
+Wybierzmy $B\ge1$ ograniczające $B(v)$ dla $v=0$, wszystkich singletonów
+i wszystkich wybranych $u_X$. Zbiór $W_B=\{z:\rankL(z)\le B\}$ jest PA
+jako dopełnienie ustalonego skończonego aproksymantu.
+Niech $Q$ będzie zbiorem par klas reprezentowanych, z dokładnością do
+zamiany stron, przez $(mX,nX)$ z $X\not\eqw2X$ i $m>n\ge0$.
+Piszemy $z\in Q$, gdy klasy stron $z$ tworzą taką parę.
+Niech $n(z)$ oznacza najmniejszy dolny indeks $n$ w tych przedstawieniach.
+Zbiór $Q$ i funkcja $n$ są PA przez skończoność zbioru typów,
+definiowalność $\eqw$ i minimum w $\N$. Dla $z=(p,q)\in\D$ zdefiniujmy
+\[
+ f(z)=\begin{cases}
+  1,&z\in W_B,\\
+  2+n(z),&z\in Q\setminus W_B,\\
+  3+|p|+|q|,&z\notin Q\cup W_B.
+ \end{cases}
+\]
+W $W_B$ wymuszamy wygraną w co najwyżej $B$ rundach.
+
+W $Q\setminus W_B$ wybierzmy przedstawienie osiągające $n=n(z)$.
+Mamy $n\ge1$, bo porównania z zerem obejmuje $W_B$.
+Spoiler gra $mX\wstep{a}(m-1)X+u_X$. Każda odpowiedź ma postać
+$rX+v$, gdzie $r\le n-1$ i $X\wstep{a}v$.
+Jeżeli z odpowiedzi nie można cicho dojść do klasy $u_X$, Spoiler
+pozostawia $u_X$ po lewej. Każda odpowiedź daje pozycję w $W_B$.
+W przeciwnym przypadku wybierzmy podkonfigurację $t\eqw u_X$ odpowiedzi.
+Nie zawiera ona tokenu klasy $X$. Istotnie, każda konfiguracja w klasie
+$X$ ma jakiś token niebisymilarny z $0$. Po jego wyizolowaniu jedyne
+odpowiedzi z $X$ to $0,X$, więc token ten należy do klasy $X$. Zatem $u_X$ nie może
+cicho dojść do klasy $X$, a to samo dotyczy $t$. Stąd $t\le v$.
+Gdyby w $v$ był token $Y\eqw X$, można by po ruchu $X\wstep{a}v$
+pozostawić $t+Y\eqw u_X+X$, wbrew wyborowi ruchu. W całej odpowiedzi
+pozostało więc co najwyżej $n-1$ tokenów klasy $X$.
+W drugiej rundzie Spoiler pozostawia $(m-1)X$ po lewej. Jeżeli po odpowiedzi
+po prawej został token $Y\not\eqw0$ spoza klasy $X$, Spoiler w trzeciej
+rundzie izoluje $Y$. Każda odpowiedź $jX$ jest nierównoważna $Y$, gdyż
+dla $j>0$ można z $jX$ wyizolować $X$, podczas gdy z $Y$ odpowiadają
+tylko $Y$ i $0$. Osiągamy $W_B$. Jeśli takiego $Y$ nie ma, prawa strona
+jest bisymilarna z $iX$ dla pewnego $i\le n-1<m-1$.
+Nowa pozycja należy do $W_B$ albo do $Q$ z $n(z')\le i<n$.
+
+Pozostaje $z\notin Q\cup W_B$. Na obu stronach zastąpmy tokeny
+przedstawicielami ich klas, pomińmy tokeny bisymilarne z $0$ i pozostawmy
+po jednej kopii każdej obecnej klasy $X\eqw2X$. Zachowuje to klasy stron
+przez kongruencję. Redukcja nie zwiększa liczby tokenów. Ponieważ
+$p\not\eqw q$, zredukowane konfiguracje różnią się w pewnej liczności
+$X$. Spoiler z większej liczności $m$ izoluje $mX$. Jeśli po odpowiedzi
+pozostał token $Y\not\eqw0$ spoza klasy $X$, izolacja $Y$ w drugiej rundzie daje
+$W_B$ jak wyżej. W przeciwnym razie odpowiedź należy do klasy $iX$,
+gdzie $i<m$ oraz $i\le\min(|p|,|q|)$. Jeśli $X\eqw2X$, redukcja daje
+$m=1$, $i=0$ i jesteśmy w $W_B$. Dla $X\not\eqw2X$ trafiamy do $W_B$
+lub uzyskujemy $f(z')\le2+i<3+|p|+|q|$.
+
+We wszystkich przypadkach każda gałąź w co najwyżej $\max(B,3)$ rundach
+kończy się wygraną lub osiąga pozycję z mniejszym $f$.
+Także pozycje pośrednie leżą w $\D$, gdyż z pary bisymilarnej Duplikator
+mógłby utrzymać bisymilarność do końca bloku. Funkcja $f$ jest PA, więc
+\HH{5} daje globalny certyfikat skalarny w L, a \HH{6} daje taki
+certyfikat w S.
+\end{proof}
+
+\newpage
+\section*{Redukcja do konfiguracji bez najwyższego typu}
+\label{wyn:warstwa-x}
+\textbf{Twierdzenie.}
+Załóżmy, że słaba bisymilarność w $G$ jest identycznością, i niech
+$X$ będzie najwyższym typem. Dla każdego $m\ge1$ globalny certyfikat
+wymiaru $m$ istnieje dokładnie wtedy, gdy jeden certyfikat tego wymiaru
+w L obejmuje wszystkie różne pary $(p,q)$ z $p_X=q_X=0$. Ten lokalny
+certyfikat musi działać w pełnej grze, również po wytworzeniu $X$.
+\begin{proof}
+Certyfikat globalny spełnia warunek lokalny na mocy \HH{6}.
+W przeciwnym kierunku powiększmy dziedzinę lokalną o $W_{1+B(X)}$,
+używając \HH{7} i uzupełniając rangę skalarną zerami w razie potrzeby.
+Otrzymujemy certyfikat $F:S\to\N^m$. Zbiór $S$ zawiera wszystkie
+różne pary z $\min(p_X,q_X)=0$. Gdy tylko jedna strona zawiera $X$,
+Spoiler może z niej po cichu wyizolować $X$, a żadna odpowiedź
+z niższych typów nie wytworzy $X$. Stosujemy izolację singletonu $X$.
+
+\emph{Postęp poza $S$.}
+Niech $j=\min(p_X,q_X)>0$. Jeśli $p_X=q_X=j$, zapiszmy strony jako
+$c+jX,d+jX$, gdzie $c,d$ są bez $X$ i, po zamianie stron,
+$c>_{\rm lex}d$. Niech $u$ będzie największym leksykograficznie
+cichym celem jednego $X$ bez kopii $X$. Istnieje, bo takich celów
+jest skończenie wiele i jednym z nich jest $0$. Spoiler gra po cichu
+do $c+ju$. Odpowiedź zawierająca $X$ jest różna od tego celu.
+Każda odpowiedź bez $X$ jest leksykograficznie co najwyżej $d+ju$.
+Istotnie, potomkowie $d$ nie mogą zwiększyć $d$ w porządku leksykograficznym,
+a każde z $j$ pozostałych drzew kończy się konfiguracją co najwyżej $u$.
+Ponieważ $d+ju<_{\rm lex}c+ju$, uzyskaliśmy różną parę z minimum zero.
+
+Gdy liczności $X$ są różne, Spoiler z większej strony izoluje $(j+1)X$.
+Odpowiedź ma najwyżej $j$ kopii $X$. Jeśli zachowała wszystkie $j$,
+para ma postać $((j+1)X,jX+d)$ dla $d_X=0$. Odłóżmy $(j-1)X$ jako
+wspólny kontekst i weźmy strategię wygrywającą z $(2X,X+d)$ w najwyżej
+$B(2X)$ rundach. Stała jest wspólna dla wszystkich $d$, bo $2X\ne X+d$.
+Każdy atak tej strategii wykonujemy bez poruszania odłożonych kopii $X$.
+Dopóki oba źródła mają co najmniej $j$ kopii $X$, z każdej
+odpowiedzi, której cel ma co najmniej $j-1$ kopii, można odjąć $(j-1)X$.
+To lemat \sr{Usuwanie wspólnych tokenów ze słabego kroku} z notatki
+\sr{Strategy and ideas to explore}, stosowany kolejno do pojedynczych
+kopii. Przy co najmniej dwóch korzeniach typu $X$ można przeszczepić
+drzewo jednego z nich w miejsce końcowego liścia $X$ innego drzewa.
+Otrzymujemy legalną odpowiedź w grze bazowej. Jej wynik ma różne
+strony, skoro strategia jest wygrywająca, a dodanie wspólnego kontekstu
+zachowuje różność wektorów. Jeśli cel odpowiedzi ma mniej niż $j-1$
+kopii, różni się od celu ataku, który zachował cały kontekst.
+Przerywamy przy pierwszym spadku minimum poniżej $j$, także wtedy,
+gdy spadek nastąpił po stronie atakującej. Bez takiego spadku każda
+odpowiedź przedłuża grę bazową, więc w jej limicie rund nastąpi wygrana.
+Dla $j=1$ kontekst jest pusty i argument również działa.
+
+Zatem z każdej pozycji poza $S$ w co najwyżej $b=1+B(2X)$ rundach
+Spoiler wygrywa, wchodzi do $S$ lub osiąga różną parę z mniejszym
+minimum liczby $X$. Przy pierwszym wejściu do $S$ kończymy blok.
+
+\emph{Zachowanie wymiaru.}
+Niech $P(z)=w(p)+w(q)$ jak w \HH{3}, a $D$ ogranicza przyrost
+wagi jednej strony w słabym kroku. Wybierzmy całkowite $C\ge1$
+tak, aby $F_1(z)\le C(1+P(z))$ na $S$ (oszacowanie funkcji PA
+z dowodu \HH{9}), oraz całkowite $M>2bDC$. Przyjmijmy $f=F$ na $S$
+i poza $S$ połóżmy
+\[
+ f(z)=\bigl(C(1+P(z))+M(1+\min(p_X,q_X)),0,\ldots,0\bigr).
+\]
+W $S$ jeden atak wymusza wygraną lub spadek $f$. Poza $S$ powyższy
+blok ma tę samą własność. Istotnie, $P$ wzrasta przez cały blok co
+najwyżej o $2bD$. Spadek minimum choćby o jeden przeważa ten przyrost.
+Przy wejściu do $S$ nowa pierwsza współrzędna jest co najwyżej
+$C(1+P(z)+2bD)<f_1(z)$.
+
+Podajemy wektorową wersję końcowego kroku \HH{5}, także dla wartości
+zerowych. Dla $\gamma\in\N^m$ niech $T_0(\gamma)=\{y\in\D:f(y)\lexlt\gamma\}$
+i $T_{i+1}(\gamma)=T_0(\gamma)\cup\mathcal A(T_i(\gamma))$.
+Wykazany postęp daje $z\in T_b(f(z))$. Dla każdego $z$ bierzemy
+najmniejszy leksykograficznie klucz $(\gamma,i)$ taki, że
+$1\le i\le b$ i $z\in T_i(\gamma)$. Klucz jest PA, gdyż $b$
+jest stałą. Mamy $\gamma\le_{\rm lex}f(z)$, zatem $z\notin T_0(\gamma)$.
+Wybieramy atak do $T_{i-1}(\gamma)$. Dla $i>1$ każdy wynik ma klucz
+co najwyżej $(\gamma,i-1)$. Przy $i=1$ każdy wynik $y$ ma klucz
+co najwyżej $(f(y),b)$ z $f(y)\lexlt\gamma$. W obu przypadkach klucz
+maleje. Zastępując jego dwie ostatnie składowe przez
+$b\gamma_m+i-1$, otrzymujemy rangę PA w $\N^m$. Wynik \HH{6}
+przenosi ją do S bez zmiany wymiaru.
+\end{proof}
+
+\textbf{Wniosek dla dowolnej liczby typów.}
+Jeżeli $\eqw$ jest identycznością i żadna reguła widoczna nie tworzy
+typu wyższego od przepisywanego, obie gry mają globalny certyfikat
+skalarny. Istotnie, konfiguracje bez najwyższego typu tworzą zamkniętą
+podgramatykę. Jej bisymilarność też jest identycznością, bo każda
+bisymulacja na zamkniętym podsystemie jest bisymulacją w pełnej grze
+na swojej dziedzinie. Jej certyfikat z indukcji po liczbie typów
+działa więc także w pełnej grze. Podstawę dla jednego typu daje \HH{1},
+a udowodnione twierdzenie zachowuje wymiar jeden w kroku indukcji.
+
+\subsection*{Dwa typy i jedna półprosta}\label{wyn:os}
+\textbf{Twierdzenie.}
+Niech $A<X$ będą jedynymi typami. Dla każdego $m\ge1$ globalny certyfikat
+wymiaru $m$ w S istnieje wtedy i tylko wtedy, gdy istnieje jeden
+certyfikat tego wymiaru w L obejmujący wszystkie nierównoważne pary
+$((n+1)A,nA)$, $n\ge0$.
+\begin{proof}
+Implikacja z certyfikatu globalnego wynika z \HH{6}. Jeżeli $\eqw$
+utożsamia dwie różne konfiguracje, lemat \sr{Normalność konfiguracji
+z typów nieograniczonych} z notatki \sr{Strategy and ideas to explore}
+wyklucza nieograniczoność obu typów naraz. Twierdzenie ze
+s.~\pageref{wyn:warstwy} daje wówczas certyfikat skalarny, który
+można uzupełnić zerami.
+
+Pozostaje przypadek bisymilarności identycznościowej. Niech $U$ będzie
+dziedziną założonego certyfikatu, domkniętą na zamianę stron przez \HH{7}.
+W parze $((i+1)A,iA)$ każdy atak z mniejszej strony można dopasować
+dokładnie z większej, kasując wcześniej jeden token. Atak świadczący
+o spadku pochodzi zatem z $(i+1)A$. Dla każdego $k>i$ można wykonać
+ten sam słaby atak z $kA$, a odpowiedzi nadal pochodzą z $iA$.
+Obie orientacje każdej różnej pary potęg $A$ leżą więc w
+$U\cup\mathcal A(U)$. Aby rozszerzyć certyfikat na tę dziedzinę,
+zachowujemy dotychczasowe wartości na $U$. Poza $U$ bierzemy najmniejszy
+leksykograficznie wektor większy od rang wszystkich odpowiedzi na pewien
+atak do $U$. Atak bez odpowiedzi dopuszcza wektor zerowy. W pozostałych
+przypadkach wektor istnieje przez skończoność zbioru odpowiedzi,
+a warunek i minimum są PA. Mamy już certyfikat na dziedzinie obejmującej
+wszystkie różne pary bez $X$. Stosujemy twierdzenie ze s.~\pageref{wyn:warstwa-x}.
+\end{proof}
+
+\textbf{Wniosek skalarny.}
+Dla dwóch typów wystarczy istnienie litery $a$ z $0<H_a(A)<\infty$.
+Istotnie, weźmy pary, na których obie pojemności $H_a$ są skończone
+i różne. Skończoność oznacza brak tokenów typu o nieskończonej
+pojemności. Na tym zbiorze pojemność jest liniowa i po ruchu
+$\tau$ lub $a$ ze strony o skończonej pojemności pozostaje skończona.
+Dowód i wzór z \HH{3} dają więc lokalny certyfikat skalarny.
+Obejmuje on całą półprostą, bo $H_a(nA)=nH_a(A)$.
+
+\textbf{Nieudana próba usunięcia założenia lokalnego.}
+Maksymalizowanie liczby $X$ po ruchu widocznym nie wymusza kolejnych
+spadków liczby $A$. Weźmy reguły
+\[
+ A\xrightarrow{a}X,\quad X\xrightarrow{a}2X,\quad
+ X\xrightarrow{b}0,\quad A\xrightarrow{c}0,\quad
+ X\xrightarrow{\tau}A,\quad A\xrightarrow{\tau}0 .
+\]
+Pojemności $H_b(p)=p_X$ i $H_c(p)=p_X+p_A$ rozróżniają wszystkie
+konfiguracje. Z $(3A,2A)$ po $a$ można otrzymać $(X+2A,X+A)$.
+Jeśli teraz Spoiler ponownie zagra $A\xrightarrow{a}X$ z lewej,
+odpowiedź $X\xrightarrow{a}2X$ doprowadzi do identycznych stron
+$2X+A$, choć obie strony uzyskały maksymalną liczbę $X$.
+Gramatyka ta ma rangę skalarną z \HH{3}. Ogólny krok wymagany
+na osi $A$ nadal polega na zbudowaniu jednego certyfikatu, który
+obsłuży również odpowiedzi wytwarzające $X$.
+
+\newpage
+\subsection*{Certyfikat z maksymalnego zysku w kolejnych fazach}
+Ustalmy $k\ge1$, podalfabety $E_1,\ldots,E_k\subseteq\Sigma_G$ oraz
+całkowite wagi $c_j(a)$ dla $a\in E_j$, z $c_j(\tau)=0$.
+Od fazy $i$ dopuszczamy skończone ścieżki silne z niemalejącymi numerami
+faz z $\{i,\ldots,k\}$. Krok w fazie $j$ ma etykietę w $E_j\cup\{\tau\}$
+i zysk $c_j(a)$. Fazę można pominąć, a ścieżka pusta ma zysk zero.
+Niech $H_i(p)$ będzie supremum sum zysków. Jeżeli jest skończone, to
+jest osiągane, bo zyski są całkowite. Przez $d_i(p)$ oznaczmy najmniejszą
+liczbę silnych kroków potrzebnych do osiągnięcia tego maksimum.
+
+\textbf{Twierdzenie.}
+Niech $I(p,q)$ zawiera dokładnie te $i$, dla których $H_i(p),H_i(q)$ są
+skończone i różne, a $u_i$ oznacza stronę o większym $H_i$.
+Na $S=\{(p,q):I(p,q)\ne\varnothing\}$ funkcja
+$r(p,q)=\min_{i\in I(p,q)}d_i(u_i)$ jest skalarnym certyfikatem w obu grach.
+\begin{proof}
+Rzut ścieżki na potomków każdego początkowego tokenu zachowuje kolejność faz.
+W przeciwną stronę można złożyć dowolne ścieżki tokenów, wykonując każdą fazę
+na wszystkich tokenach przed rozpoczęciem następnej. Zatem $H_i(p)$ jest
+skończone dokładnie wtedy, gdy $H_i(X)$ jest skończone dla każdego obecnego
+typu $X$, i wówczas $H_i(p)=\sum_{X:p_X>0}p_X H_i(X)$.
+Każda ścieżka optymalna osiąga maksimum każdego tokenu. Złożenie najkrótszych
+takich ścieżek daje $d_i(p)=\sum_{X:p_X>0}p_X d_i(X)$. Stąd $S,r$ są PA.
+
+Wybierzmy $i$ osiągające minimum w $r$, z $H_i(p)>H_i(q)$ po ewentualnej
+zamianie stron. Najkrótsza ścieżka o zysku $H_i(p)>0$ jest niepusta.
+Wykonajmy jej pierwszy silny krok $p\xrightarrow{a}p'$ w przypisanej mu
+fazie $j\ge i$. Sufiks osiąga $H_j(p')=H_i(p)-c_j(a)$ i ma długość $d_j(p')=d_i(p)-1$.
+Lepszy lub równie zyskowny krótszy sufiks poprawiłby wybraną ścieżkę.
+Dowolną słabą odpowiedź $q\wstep{a}q'$ można w całości przypisać fazie $j$,
+także gdy odpowiedź jest cicha i pusta. Po dołączeniu kontynuacji z fazy $j$
+otrzymujemy $H_j(q')\le H_i(q)-c_j(a)<H_j(p')$.
+Zatem $j\in I(p',q')$ i $r(p',q')\le d_j(p')<r(p,q)$.
+Spadek po wszystkich odpowiedziach wymusza wygraną, więc $S\subseteq\D$.
+\end{proof}
+
+\textbf{Przykład.}
+Weźmy $A\xrightarrow{a}X$, $X\xrightarrow{b}A$, $X\xrightarrow{\tau}A$,
+$A\xrightarrow{\tau}0$, bez innych reguł. W fazie $1$ dopuszczamy tylko
+widoczne $a$ z zyskiem $0$, a w fazie $2$ tylko $b$ z zyskiem $1$.
+W drugiej fazie każdy token typu $X$ może wykonać
+akcję $b$ dokładnie raz, a token typu $A$ nie może jej wykonać.
+Stąd $H_2(p)=p_X$. Aby wszystkie tokeny wykonały $b$, każdy początkowy $A$ musi
+wcześniej wykonać $a$, co można zrobić w pierwszej fazie. Zatem
+$H_1(p)=|p|$, $d_1(p)=|p|+p_A$ i $d_2(p)=p_X$.
+Obie obserwacje łącznie rozróżniają wszystkie różne konfiguracje. Globalna
+ranga jest minimum z $|u|+u_A$ dla strony $u$ o większym rozmiarze i $v_X$
+dla strony $v$ o większej liczbie $X$. Składnik przy remisie pomijamy.
+Pojemności jednoliterowe z \HH{3} dają $H_a(nA)=\infty$ dla $n\ge1$ i $H_b(nA)=0$.
+
+Sprawdziliśmy też ten jawny wzór w Z3 dla wszystkich liczności.
+We współrzędnych $(s,x)=(|p|,p_X)$ cicha odpowiedź osiąga dokładnie
+$(t,y)$ z $0\le y\le t\le s$ oraz $y\le x$. Każdy taki wynik można
+uzyskać, zamieniając nadmiar $X$ na $A$ i kasując zbędne $A$.
+Odpowiedź widoczną zapisaliśmy jako dwa takie odcinki rozdzielone
+jedną odpowiednią regułą. Dla każdej z czterech silnych reguł i każdej
+strony szukaliśmy, gdy reguła jest dostępna, odpowiedzi na przekątną
+lub bez ścisłego spadku rangi. Formuła żądająca takich odpowiedzi
+jednocześnie dla wszystkich dostępnych ataków z pewnej różnej pary
+jest niespełnialna.
+
+Dla ogólnej $G$ wystarczy, by dla każdej półprostej z \HH{9} skończenie wiele
+takich testów obejmowało swoimi dziedzinami wszystkie jej punkty. Minimum
+certyfikatów na sumie dziedzin daje \HH{7}, a certyfikat globalny daje \HH{9}.
+Rozróżnienie przez zysk zależy tylko od śladów widocznych, bo każdą
+ustaloną segmentację słowa na fazy można zastosować do każdej jego realizacji.
+W szczególności para z \HH{4} ma równe obserwacje dla każdej listy faz.
 
 \newpage
 \section*{Dlaczego same oszacowania liczbowe nie zamykają dowodu}
