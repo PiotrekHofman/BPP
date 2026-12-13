@@ -1,0 +1,14 @@
+# Selekcja do pierwszej syntezy
+
+**Cel kuratora.** Wybrać wyniki zmieniające decyzję o dalszym kierunku badań albo potrzebne do samodzielnego odczytania dowodów. Punktem odniesienia była [niezależna kontrola założeń](../logs/weryfikacja-001.md). Ustalony zestaw ma jedenaście pozycji. [Wyniki K1–K11](../../KNOWLEDGE/03_KEY_RESULTS.md)
+
+| Decyzja | Podstawa matematyczna i uzasadnienie |
+|---|---|
+| Włączono K1–K4 | **PROVED.** Obliczalność skończonych poziomów, ranga abstrakcyjna i sprawdzalność kandydata na certyfikat mają różne kwantyfikatory. Te cztery wpisy wystarczają do oceny, co wykładnicza rodzina mówi o rangach oraz jakich świadectw wymagałby algorytm. [Rangi](../lemmas/rangi.md), [literatura](../literature/podstawy.md) |
+| Włączono K5–K8 | **PROVED.** Kryterium daje rozstrzygalną podklasę. Jedna gramatyka realizuje kres ω·2, a próba z nieodwracalnym sterowaniem pokazuje dwie drogi zastosowania kryterium: warunek cyklowy w całej klasie i zmienny prefiks w szczególnym przykładzie. Dzięki temu łatwo wskazać brakujące założenie w kolejnej propozycji uogólnienia. [Obserwacje](../lemmas/obserwacje.md) |
+| Włączono K9–K11 | **PROVED.** Koszt wyłączenia jest zachowywany już przy wszystkich skończonych testach L i jest obliczalny. Jeden przykład odróżnia całe nieskończone włókno identycznych języków śladów. Ten sam rachunek odrzuca konkretne kodowania powtarzanych rezerwacji i ma jawne założenia dotyczące skończoności kosztu. [Ślady i koszt](../counterexamples/slady-i-koszt.md), [rezerwacje](../proof_attempts/rezerwacje.md) |
+| Pozostawiono pełną hierarchię wymiarów i kompresję w warsztacie | Główny tekst wykorzystuje przypadek czterech typów i oddziela pytanie o wymiar dla jednej gramatyki od wspólnej granicy. Ponowny audyt technicznego dowodu dla wszystkich poziomów hierarchii nie wchodził w zakres bieżącej weryfikacji. [Pełna hierarchia](../examples/hierarchia.tex), [zakres audytu](../logs/weryfikacja-001.md) |
+| Pozostawiono technikę obliczania kosztów w warsztacie | **PROVED.** Do odczytania K9–K11 wystarczy własność addytywna, obliczalność oraz końcowa zmiana strony. Dowód ograniczenia wysokości minimalnego drzewa i przykład obalający zupełność wszystkich kosztów pozostają dostępne przy projektowaniu nowych testów. [Koszt i kontrprzykłady](../proof_attempts/rezerwacje.md) |
+| Zachowano inne konstrukcje w ich dotychczasowych plikach | Przykłady z przenoszeniem strategii, kwadratowym czasem i zmianami strony mają osobne przeznaczenie. Katalog wyników ogranicza się do tez używanych w tej iteracji. [Archiwum gramatyk](../examples/) |
+
+**OPEN.** Nie ma tu ogólnego dowodu nierozstrzygalności ani algorytmu dla wszystkich skończonych gramatyk. Pytanie o skuteczne powiązanie stanu wspólnego sterowania z jednorazowym zużyciem jednostki pozostaje istotne dla redukcji. [Stan próby](../proof_attempts/rezerwacje.md)

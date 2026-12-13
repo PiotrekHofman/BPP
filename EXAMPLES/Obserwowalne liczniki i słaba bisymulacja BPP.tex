@@ -1,0 +1,209 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[polish]{babel}
+\usepackage[margin=23mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\newtheorem{tw}{Twierdzenie}
+\newtheorem{wn}{Wniosek}
+\newcommand{\Nat}{\mathbb N}
+\begin{document}
+\section*{Kiedy obserwowalne liczniki dają algorytm dla słabej bisymilarności}
+Rozważamy zwykłe skończone gramatyki BPP i skończone konfiguracje.
+$x\Rightarrow_\ell y$ oznacza słaby krok, przy $\ell=\tau$ również
+postój. $\sim_\alpha$ oznacza aproksymant gry ze słabymi ruchami
+obu stron, z przecięciem na poziomach granicznych.
+Poniższy warunek pozwala sprawdzić, czy przy ustalonej obserwacji
+wystarcza skończenie wiele odpowiedzi na każdy atak. Liczba wszystkich
+odpowiedzi na ten sam atak może być nieskończona.
+
+\begin{tw}\label{tw:kryt}
+Niech $F$ będzie funkcją konfiguracji o efektywnie presburgerowskim
+grafie, dla której $p\sim_\omega q$ implikuje $F(p)=F(q)$.
+Jako wartości dopuszczamy skończone krotki liczb z ewentualnymi
+wyróżnionymi symbolami zakodowanymi w dodatkowych współrzędnych.
+Niech $M$ będzie relacją wzajemnej cichej osiągalności.
+Następujący warunek jest rozstrzygalny z gramatyki i opisu $F$:
+dla wszystkich $q,\ell,u$ zbiór
+\[
+   \{v:q\Rightarrow_\ell v,\ F(v)=F(u)\}
+\]
+zajmuje skończenie wiele klas $M$. Jeśli warunek zachodzi, zwykła
+słaba bisymilarność jest rozstrzygalna jednolicie dla tych danych,
+a $\sim_{\omega\cdot2}$ pokrywa się z bisymilarnością.
+\end{tw}
+\begin{proof}
+Słabe kroki BPP, w tym cicha osiągalność, mają efektywne opisy
+w arytmetyce Presburgera. W każdej klasie $M$ wybierzmy konfigurację
+o najmniejszej sumie współrzędnych, a przy remisie leksykograficznie
+pierwszą. Predykat $\operatorname{rep}(v)$ rozpoznający takich
+reprezentantów jest presburgerowski. Konfiguracje w klasie $M$ są
+słabo bisymilarne: każdy atak można poprzedzić cichym przejściem
+do atakowanej konfiguracji. Mają zatem tę samą wartość $F$.
+Po słabym kroku do $v$ można też zakończyć u jego reprezentanta.
+Warunek z tezy jest więc, dla każdej etykiety, równoważny formule
+\[
+ \forall q,u\ \exists b\ \forall v\quad
+ (q\Rightarrow_\ell v\ \land\ F(v)=F(u)\ \land\ \operatorname{rep}(v))
+       \ \Longrightarrow\ |v|\le b .
+\]
+Nad skończenie wymiarową kratą ograniczoność sumy oznacza skończoność.
+
+Niech $E$ oznacza równość wartości $F$, a $L(R)$ obustronne warunki
+dopasowania pojedynczego słabego ruchu z celami w relacji $R$.
+Kładziemy $R_0=E$ oraz $R_{k+1}=E\cap L(R_k)$. Relacje maleją.
+Każda ma efektywny opis presburgerowski i zawiera $\approx$.
+W każdej można podstawić po dowolnej stronie konfigurację słabo
+bisymilarną: dla $R_0$ wynika to z założenia o $F$, a w kroku
+indukcyjnym ze składania dopasowań słabych ruchów.
+
+Weźmy parę z $\bigcap_k R_k$ i jeden ustalony atak do $u$.
+Na każdym poziomie można odpowiedzieć celem z klasy $E$ stanu $u$.
+Dla każdego $k$ zastąpmy wybrany cel reprezentantem $M$, zachowując
+$R_k$. Skończoność daje tego samego reprezentanta dla nieograniczenie
+wielu $k$. Ponieważ relacje maleją, para z tym reprezentantem
+należy do wszystkich $R_k$. To samo działa przy ataku z drugiej
+strony. Przecięcie jest więc bisymulacją i równa się $\approx$.
+
+Ujemnej odpowiedzi szukamy, sprawdzając kolejno $R_k$. Równolegle
+uruchamiamy znany półalgorytm dodatni dla BPP. Opiera się on na
+semiliniowości słabej bisymilarności i sprawdzalności warunków
+bisymulacji dla zadanej formuły Presburgera
+(\href{https://archive.model.in.tum.de/um/bibdb/esparza/FUND.pdf}{Esparza},
+\href{https://arxiv.org/abs/1208.2751}{Hofman i Totzke}).
+Jedno z poszukiwań musi się zakończyć. Wreszcie
+$\sim_{\omega+k}\subseteq R_k$ przez indukcję, poczynając od
+$\sim_\omega\subseteq E$. Po przecięciu dostajemy podaną granicę.
+\end{proof}
+
+Warunek obserwowalności $F$ jest założeniem matematycznym. Dla
+przydatnego wyboru $F$ dowód działa w każdej gramatyce. Dla widocznej
+litery $a$ weźmy $\nu_a(x)$ równe supremum długości ciągu kolejnych
+słabych $a$ z $x$, z wartością $\infty$ w przypadku nieograniczonym.
+Każdą różnicę skończonej długości można zaatakować w skończenie wielu
+rundach, więc $\sim_\omega$ zachowuje $\nu_a$. Aby obliczyć opis
+arytmetyczny, pozostawiamy tylko reguły $\tau,a$. Każdej regule $a$
+dopisujemy nowy bezczynny token, po czym ukrywamy etykietę $a$.
+Efektywna cicha osiągalność nowej gramatyki opisuje pary $(x,k)$,
+dla których można uzyskać dokładnie $k$ takich tokenów, startując od
+zera tokenów liczących. Wartość skończoną i przypadek $\infty$ opisujemy
+kwantyfikacją po $k$. Można tak samo mierzyć liczbę $a$ po ustalonym
+skończonym prefiksie, z osobną wartością, jeśli prefiks jest niemożliwy.
+Dowolna ustalona skończona lista takich obserwacji spełnia założenie o $F$.
+
+\section*{Skracanie wspólnego licznika}
+Już jeden prywatny odczyt wyklucza pewien sposób wykorzystania
+wspólnego zapasu. Załóżmy, że jedyną regułą o etykiecie $a$ jest
+$C\xrightarrow a0$, a jedynym dopuszczalnym cichym ruchem samego
+$C$ jest jego skasowanie (może też nie mieć żadnego ruchu cichego).
+Pozostałe reguły, w szczególności ciche reguły innych typów
+wytwarzające $C$, są dowolne. Wówczas dla wszystkich $p,q$
+\[
+                  p+C\approx q+C\quad\Longleftrightarrow\quad p\approx q .
+\]
+Istotnie, przy słabej odpowiedzi $q+C\Rightarrow_a r$ można odroczyć
+widoczne skasowanie do samego końca: usuwany token nie ma potomków,
+a późniejsze kroki ciche wykonują pozostałe tokeny. Dostajemy
+$q+C\Rightarrow_\tau r+C$. Jeżeli pierwotny $C$ przetrwał tę cichą
+ścieżkę, odłączamy go z obu stron, otrzymując $q\Rightarrow_\tau r$.
+Jeżeli zniknął, to $q\Rightarrow_\tau r+C$ i $C$ dopuszcza ciche
+skasowanie, więc ponownie $q\Rightarrow_\tau r$.
+Zagrajmy teraz bezpośrednio $a$ z pierwotnego $C$ raz z każdej strony.
+Otrzymujemy z $q$ cichy następnik bisymilarny do $p$, a z $p$ cichy
+następnik bisymilarny do $q$. Na każdy atak można odpowiedzieć przez
+taki następnik, co daje $p\approx q$. Implikacja odwrotna to kongruencja.
+
+Ograniczenia na ruch cichy $C$ nie można po prostu pominąć.
+Dla reguł $C\xrightarrow a0$, $C\xrightarrow{\tau}C+K$,
+$K\xrightarrow{\tau}0$, $K\xrightarrow k0$ mamy
+$C\approx C+K$ przez wzajemną cichą osiągalność, choć $0\not\approx K$.
+
+\section*{Zastosowanie do cichych generatorów}
+Wydzielmy typy liczników $C_1,\ldots,C_s$ oraz skończenie wiele typów
+sterowania. Dla każdego $j$ jest prywatny odczyt, którego jedyną
+regułą w całej gramatyce jest $C_j\xrightarrow{a_j}0$.
+Każdy licznik ma $C_j\xrightarrow{\tau}0$ i jest to jedyna jego
+reguła cicha. Reguła cicha sterowania ma postać $Y\xrightarrow{\tau}Y+v$,
+gdzie $v$ jest dowolnym multizbiorem liczników, albo $Y\xrightarrow{\tau}0$.
+Wszystkie pozostałe reguły widoczne mogą być dowolne. W szczególności
+ta sama etykieta dekrementacji może występować w regule licznika i
+regule sterowania, a widoczny ruch może wytworzyć kilka nowych sterowań.
+
+\begin{wn}\label{wn:liczniki}
+Dla całej tej klasy słaba bisymilarność jest rozstrzygalna, a
+aproksymanty ze słabymi ruchami stabilizują się najpóźniej na
+$\omega\cdot2$.
+\end{wn}
+\begin{proof}
+W twierdzeniu~\ref{tw:kryt} weźmy $F=(\nu_{a_1},\ldots,\nu_{a_s})$.
+Dla ustalonego słabego ruchu z ustalonej konfiguracji istnieje tylko
+skończenie wiele końcowych multizbiorów sterowań $K$. Ciche ruchy
+mogą je tylko zachować lub usuwać, a najwyżej jedna widoczna reguła
+może je dołożyć. Przy ustalonym $K$ wartość $\nu_{a_j}$ jest
+nieskończona, jeśli obecne sterowanie może cicho dołożyć $C_j$,
+a w pozostałych przypadkach równa się końcowej liczbie $C_j$.
+W pierwszym przypadku możemy cicho wytworzyć dowolną liczbę $C_j$
+przy zachowanym $K$, kasując inne składniki pakietu $v$.
+Możemy też cicho usuwać $C_j$. Wszystkie możliwe liczności na tych
+współrzędnych są więc w jednej klasie $M$, gdy pozostałe
+współrzędne są ustalone. Zatem przy ustalonych $F,K$ wystarcza
+jedna klasa, a wymaganie skończoności jest spełnione.
+\end{proof}
+
+Istotne jest zachowanie typu generatora w regule $Y\xrightarrow{\tau}Y+v$.
+Rozpatrzmy próbę zastosowania tego samego wektora odczytów po dodaniu
+jednokierunkowej zmiany $Y\xrightarrow{\tau}H$. Weźmy
+\[
+ C\xrightarrow a0,\ C\xrightarrow{\tau}0,\quad
+ T\xrightarrow{\tau}T+C,\ T\xrightarrow bY,\quad
+ Y\xrightarrow e0,\quad H\xrightarrow{\tau}H+C .
+\]
+Wszystkie $Y+nC$ są słabymi celami po $b$ z $T$. Mają $\nu_a=\infty$,
+choć są parami nierównoważne: po $e$ można odczytać co najwyżej $n$
+kopii $C$, a przejście do $H$ uniemożliwia $e$. Stanowi to
+kontrprzykład dla skończoności klas przy obserwacji samego $a$
+w rozszerzonej klasie. W tych konkretnych celach obserwacja po
+prefiksie $e$ odróżnia liczności.
+
+\section*{Ostrość granicy w jednej gramatyce}
+Wystarczają trzy typy i reguły
+\[
+ C\xrightarrow a0,\quad C\xrightarrow{\tau}0,\quad
+ H\xrightarrow{\tau}H+C,\quad H\xrightarrow{\tau}0,\quad
+ Y\xrightarrow{\tau}Y+C,\quad Y\xrightarrow b0 .
+\]
+Niech $D_i=iC$, $L_m=H+mY$ i $B_m=mY$ dla $m\ge1$.
+Dla każdej takiej pary pierwszy poziom, na którym odpada, wynosi
+$\omega+m$. W konsekwencji ta jedna gramatyka stabilizuje się
+dokładnie na $\omega\cdot2$.
+
+Istotnie, przy zachowanym $H$ lub $Y$ każdą dodatkową liczbę $C$
+można dołożyć i usunąć cicho. Ponadto $H\sim_k D_i$ dla
+$k\le i$, a $H\not\sim_{i+1}D_i$. Pierwsze stwierdzenie wynika
+z indukcji po $k$: na tym poziomie wystarczy obciąć skończoną
+liczność na $k$ i potraktować $H$ jako zapas nieskończony. Zarówno
+przy ataku $a$, jak i $\tau$ można uzgodnić zapas na poziomie
+$k-1$, wydając co najwyżej jeden token na samo $a$. Drugie stwierdzenie
+daje $i+1$ kolejnych ataków $a$.
+
+Z $L_1$ ruchy $a,\tau$ dają, z dokładnością do $\approx$, cele
+$L_1,B_1$, a z $B_1$ tylko $B_1$. Po $b$ obie strony mają
+wszystkie $D_i$, a lewa ma również $H$. Indukcja daje więc
+$L_1\sim_k B_1$ dla każdego skończonego $k$. Na poziomie $\omega+1$
+atak $b$ do $H$ nie ma odpowiedzi równoważnej na poziomie $\omega$.
+Dla $m\ge2$ cele $a,\tau$ mają ten sam opis z indeksem $m$.
+Po $b$ lewa strona ma $L_{m-1},B_{m-1}$, a prawa tylko $B_{m-1}$.
+Dlatego dla każdej liczby porządkowej $\beta$
+\[
+ L_m\sim_{\beta+1}B_m\quad\Longleftrightarrow\quad
+     L_m\sim_\beta B_m\quad\land\quad
+     L_{m-1}\sim_\beta B_{m-1}.
+\]
+Na granicach bierzemy przecięcia. Indukcja po $m$ daje zapowiedziane
+poziomy i dolną granicę $\omega\cdot2$. Granicę górną daje
+wniosek~\ref{wn:liczniki}. Wersję pierwszego wyboru liczby
+prowadzącą poza wszystkie skończone poziomy omawiają
+\href{https://arxiv.org/abs/1208.2751}{Hofman i Totzke, przykład 2.6}.
+\end{document}

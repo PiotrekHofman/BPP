@@ -1,0 +1,821 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[polish]{babel}
+\usepackage[margin=23mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\newtheorem{lemat}{Lemat}
+\newtheorem{twierdzenie}{Twierdzenie}
+\newcommand{\ct}{\mathrel{\xrightarrow{\tau^*}}}
+\newcommand{\N}{\mathbb N}
+\begin{document}
+\section*{Generatory ciche i stabilizacja potęg w BPP}
+
+Niech $G$ będzie zwykłą skończoną gramatyką BPP. Każda reguła
+przepisuje jeden token. Konfiguracje są skończone. Piszemy $p\ct q$
+dla ciągu złożonego z zera lub więcej kroków cichych, $\approx$ dla
+słabej bisymilarności, a $\sim_k$ dla przeżycia przez Duplikatora $k$
+rund w grze z obustronnymi słabymi ruchami (L). Relacje $\approx$
+i $\sim_k$ są kongruencjami dla dodawania wspólnego kontekstu.
+Dla $\sim_k$ wynika to przez indukcję po $k$ i rozdzielenie kroków
+potomków każdego składnika. Każda $\sim_k$ jest równoważnością,
+gdyż w grze L porównuje się dla każdej etykiety zbiory klas celów
+z poprzedniego poziomu. Przy $\tau$ dopuszczamy pustą ścieżkę.
+
+\begin{lemat}[Jednorazowy wybór liczby]
+Ustalmy stare konfiguracje $T,Q,V$. Dodajmy świeże typy $X,Y$
+i świeżą etykietę widoczną $b$, z regułami
+\[
+ X\xrightarrow{\tau}Y,\qquad X\xrightarrow b T,\qquad
+ Y\xrightarrow{\tau}Y+V,\qquad Y\xrightarrow b Q .
+\]
+W rozszerzeniu zachodzi
+\[
+ X\approx Y\quad\Longleftrightarrow\quad
+ \exists n\in\N\ \exists v\quad Q+nV\ct v\ \land\ T\approx_G v .
+\]
+\end{lemat}
+\begin{proof}
+Na silny atak $X\xrightarrow bT$ druga strona może odpowiedzieć
+dokładnie do celów występujących po prawej stronie równoważności
+przed warunkiem $T\approx_G v$. Etykietę $b$ może wykonać tylko $Y$.
+Ciche kroki potomków wytworzonych pakietów $V$ można odroczyć za $b$.
+Odwrotnie, każdy wskazany cel osiąga się przez $n$ generacji, krok
+$b$ i cichy sufiks. Jeżeli jeden z celów jest bisymilarny z $T$,
+do bisymilarności i identyczności wystarczy dołączyć $(X,Y)$ i parę
+symetryczną. Każdy silny atak z $Y$ strona $X$ kopiuje po przejściu
+do $Y$. Na $X\xrightarrow{\tau}Y$ odpowiada postój. Sprawdza to
+wszystkie obowiązki słabej bisymulacji. Stare konfiguracje nie
+osiągają nowych typów.
+\end{proof}
+
+\begin{lemat}[Ciche kasowanie ogranicza użyteczny świadek]
+W lemacie 1 załóżmy, że wszystkie stare typy mogą cicho zejść
+do zera i że $T$ ma dokładnie $B<\infty$ konfiguracji osiągalnych
+przez $\tau^*$, licząc samo $T$. Jeżeli istnieje świadek, istnieje
+również taki z $n<B$.
+\end{lemat}
+\begin{proof}
+Weźmy najmniejsze $n$ i rozłóżmy jego wynik według pochodzenia
+tokenów na $v=q'+v_1+\cdots+v_n$, gdzie $Q\ct q'$ i $V\ct v_i$.
+Każdy prefiks $p_i=q'+v_1+\cdots+v_i$, w tym $p_0=q'$, można
+otrzymać cicho z $v$ przez skasowanie sufiksu. Ponieważ $v\approx T$,
+każdy $p_i$ jest równoważny jednemu z $B$ cichych celów $T$.
+Przy $n\ge B$ są zatem $i<j$ z $p_i\approx p_j$. Dodając do obu
+wspólny sufiks za $j$, otrzymujemy konfigurację równoważną $v$,
+osiągalną cicho z $Q+(n-j+i)V$. Przeczy to minimalności $n$.
+\end{proof}
+
+We wcześniejszych gramatykach hierarchii $B$ można obliczyć.
+Waga przypisująca typom kolejne potęgi dostatecznie dużej podstawy
+ściśle maleje w każdym kroku cichym. Domknięcia ciche i zbiory
+słabych odpowiedzi są więc efektywnie skończone. W tej klasie
+nierównoważność ujawnia się w skończonym aproksymancie, a wyniki
+dodatnie można półdecydować przez enumerację formuł Presburgera
+opisujących bisymulacje. Uruchomienie obu procedur równolegle daje
+decyzję jednolitą w $G$. Lemat 2 daje zatem decyzję także dla pary
+z lematu 1 sprawdzającej parametr za pomocą takiej gramatyki.
+
+\begin{twierdzenie}[Redukcja stabilizacji potęg]
+Załóżmy tylko $A\ct0$ dla wyróżnionego starego typu $A$.
+Dodajmy świeży typ $H$ z regułami
+\[
+ H\xrightarrow{\tau}H+A,\qquad H\xrightarrow{\tau}0 .
+\]
+W lemacie 1 zastosowanym do tak rozszerzonej gramatyki wybierzmy
+$T=H$, $Q=0$, $V=A$. Wtedy
+\[
+       X\approx Y \quad\Longleftrightarrow\quad
+       \exists n\in\N\quad nA\approx_G(n+1)A .
+\]
+Ponadto dla każdego $n,k\in\N$ mamy
+\[
+           H\sim_k nA \quad\Longleftrightarrow\quad
+                (n+1)A\sim_k nA .
+\]
+\end{twierdzenie}
+\begin{proof}
+Najpierw pokażemy $H\approx nA\iff nA\approx(n+1)A$.
+Ponieważ $H$ i $H+A$ są wzajemnie cicho osiągalne, są bisymilarne.
+Stąd $H\approx nA$ i kongruencja dają
+$nA\approx H\approx H+A\approx(n+1)A$. Ten sam argument działa
+dla $\sim_k$.
+
+W przeciwną stronę załóżmy $nA\approx(n+1)A$, a zatem
+$nA\approx(n+j)A$ dla każdego $j\ge0$. Do starej bisymilarności
+i identyczności dołączmy pary $(u+H,w)$ dla starych $u,w$
+z $u+nA\approx w$, wraz z parami symetrycznymi. Atak z $w$ można
+dopasować po cichym przejściu $u+H\ct u+nA$. Rozpatrzmy dowolny
+słaby atak z $u+H$, w którym $H$ wytwarza $j$ kopii $A$.
+Wszystkie kroki starych tokenów można rozegrać od razu
+z $u+(n+j)A$. Jeżeli nowy token przetrwał i cel ma postać $v+H$,
+w starej grze kończymy w $v+nA$. Jeżeli zniknął i cel to $v$,
+dodatkowe $nA$ kasujemy cicho na końcu. Ten słaby ruch dopasujemy
+z $w$, bo $w\approx u+nA\approx u+(n+j)A$. Otrzymane pary celów
+należą do wskazanej relacji.
+
+Dla skończonych poziomów dowodzimy przez indukcję, że z
+$nA\sim_k(n+1)A$ wynika $u+H\sim_k u+nA$ dla każdego starego $u$.
+Poziom zero jest natychmiastowy. Atak z $u+nA$ kopiujemy po
+$u+H\ct u+nA$. Dla ataku z $u+H$ poprzednie rozumowanie daje
+z $u+(n+j)A$ stary ruch do $v$ lub $v+nA$. Kongruencja na poziomie
+$k$ daje odpowiedź z $u+nA$ z celem w tej samej klasie $\sim_{k-1}$
+co stary cel. W przypadku przetrwania $H$ używamy jeszcze hipotezy
+indukcyjnej $v+nA\sim_{k-1}v+H$. To dowodzi drugiej równoważności.
+
+Na koniec uwzględnijmy cichy sufiks z lematu 1. Jeżeli
+$nA\ct v\approx H$, to $H\ct nA\ct v$. Stąd $H\approx nA$.
+Istotnie, każdy atak z $nA$ można skopiować z $H$, a na każdy
+atak z $H$ można odpowiedzieć z $nA$ przez $v\approx H$.
+Wystarczy dołączyć parę $(H,nA)$ i jej odwrotność do bisymilarności.
+Odwrotnie, przy $H\approx nA$ w lemacie 1 wystarczy pusty sufiks.
+\end{proof}
+
+\paragraph{Co widzą skończone aproksymanty.}
+Dla dowolnej starej gramatyki z założeń twierdzenia zachodzi
+$X\sim_\omega Y$, gdzie $\sim_\omega=\bigcap_{k<\omega}\sim_k$.
+W istocie $\sim_k$ przy skończonym alfabecie ma skończenie wiele
+klas. Na poziomie $0$ jest jedna klasa, a na następnym stan wyznacza
+dla każdej etykiety podzbiór klas możliwych celów z poprzedniego
+poziomu. Zatem dla każdego $k$ istnieją $i<j$ z $iA\sim_k jA$.
+Kasowanie daje $jA\ct(i+1)A\ct iA$, skąd $(i+1)A\sim_k iA$.
+Atak ze środka tej ścieżki można odtworzyć z $jA$ i dopasować
+z $iA$, a atak z $iA$ można skopiować ze środka przez cichy prefiks.
+Twierdzenie daje teraz $H\sim_k iA$.
+
+Aby przeżyć $k+1$ rund od $(X,Y)$, dobierzmy $n$ z $H\sim_{k+1}nA$.
+Jeżeli Spoiler gra $X\xrightarrow bH\ct v$, odpowiadamy przez
+$Y\mathrel{\overset{b}{\Longrightarrow}}nA$ i dopasowujemy cichy sufiks do celu z klasy
+$v$ na poziomie $k$. Ruchy z $Y$ kopiujemy po $X\ct Y$. Wszystkie
+niepuste ruchy z $X$ zaczynające się krokiem do $Y$ można skopiować
+z $Y$. Dla pustego ruchu wystarczy indukcja po głębokości i postój.
+Badany warunek egzystencjalny brzmi więc: czy istnieje \emph{jeden}
+$n$ z rzeczywistą bisymilarnością, podczas gdy z osobna każdy
+skończony poziom dopuszcza własne $n$.
+
+\paragraph{Co daje podstawienie zegara wykładniczego.}
+Weźmy czterotypową gramatykę z przypadku $m=1$ w notatce
+\emph{Hierarchia wymiarów rang presburgerowskich}. Przez $h_{\rm L}$
+oznaczmy pierwszy skończony poziom rozróżnienia, jeśli taki istnieje.
+Z twierdzenia otrzymujemy dokładną równość
+\[
+  h_{\rm L}(H,nA)=h_{\rm L}((n+1)A,nA)=\Theta(2^n).
+\]
+Stare konfiguracje nie uzyskały nowych ruchów. W tej gramatyce
+$A$ może cicho jedynie zniknąć, więc na $X\xrightarrow bH$
+wszystkie odpowiedzi kończą się w pewnym $nA$.
+W konsekwencji $X\sim_\omega Y$, lecz $X\not\sim_{\omega+1}Y$,
+bo sam atak do $H$ nie ma odpowiedzi równoważnej z $H$ na poziomie
+$\omega$. Mechanizm przekroczenia poziomu $\omega$ przy prostym
+liczniku pochodzi z przykładu 2.6
+\href{https://arxiv.org/abs/1208.2751}{Hofmana i Totzkego}.
+Powyższe podstawienie zachowuje każdy skończony poziom odróżnienia
+po zadeklarowaniu budżetu, również dla naszych wolniejszych gramatyk.
+
+\paragraph{Próba redukcji z problemu stopu i jej luka.}
+Wystarczyłoby skonstruować efektywnie z maszyny $M$ starą gramatykę
+$G_M$ z $A\ct0$, w której $\exists n\ nA\approx(n+1)A$ zachodzi
+dokładnie dla zatrzymujących się maszyn. Jeżeli stabilizacja zajdzie
+przy $n$, zachodzi także przy każdym większym indeksie przez dodanie
+kontekstu. W dotychczasowej hierarchii każda para sąsiednich potęg
+jest nierównoważna dla każdego parametru konstrukcji. Dowiedliśmy
+redukcji stabilizacji do słabej bisymilarności. Realizacja zależności
+stabilizacji od obliczenia $M$ pozostaje otwarta.
+
+Dla dotychczasowych konstrukcji sprawdziliśmy możliwość zakodowania
+zatrzymania przez ograniczoność kosztu. Załóżmy, że stara gramatyka spełnia
+założenia lematu o przedziałach z notatki \emph{Hipotezy o randze
+presburgerowskiej}, typ $A$ jest najniższy i bisymilarność wymusza
+równe liczności wszystkich typów poza $A$. Ten ostatni warunek
+zapewniają m.in. odpowiednie prywatne etykiety liczące. Na krawędzi
+ze sterowania $s$ do $t$ o etykiecie $a$ koszt $\delta$ to maksymalna
+liczba pozostałych $A$ w słabym celu z $(s,1)$, pomniejszona o jeden.
+Z obu implikacji udowodnionych przy wspomnianym lemacie wynika
+\[
+ X\approx Y\quad\Longleftrightarrow\quad
+ \text{koszty skończonych dróg z zerowego sterowania są ograniczone z dołu}.
+\]
+Przy dolnej granicy $-c$ otrzymujemy $(c+1)A\approx(c+2)A$.
+Przy kosztach nieograniczonych z dołu można dla każdego $n$ wymusić
+ubytek $n+1$ kopii $A$ albo różnicę w obserwowalnym sterowaniu.
+Ograniczoność tych kosztów jest jednak rozstrzygalna, jak wykazujemy
+poniżej. Wyklucza to redukcję problemu stopu tą drogą.
+
+Konkretny błąd w próbie zakodowania pojedynczego testu zera w tym
+grafie widać dla dwóch reguł o wspólnej etykiecie $z$,
+\[
+        P\xrightarrow z F,\qquad D\xrightarrow z D+F .
+\]
+Druga reguła ma zabezpieczać pierwszą, gdy licznik $D$ jest dodatni.
+Załóżmy, jak w hierarchii, że każdy wyższy typ cicho przechodzi w $A$
+i że są to jedyne reguły z etykietą $z$. Już ze sterowania $D$,
+bez tokenu programu $P$, istnieje krawędź do $D+F$ o koszcie zero.
+Po niej cicha krawędź do $F$ ma koszt $+1$. Jeśli samo pojawienie
+się $F$ miało odblokować kontynuacje o kosztach nieograniczonych
+z dołu, jednorazowa opłata $+1$ ich nie eliminuje. Przykład działa
+od zera po dołączeniu reguły $A\to D$ z odrębną widoczną etykietą.
+Zatem ta próba wejścia do fazy akceptującej nie sprawdza poprawności
+poprzednich instrukcji.
+
+Ogólniej, nieograniczony początkowy zapas $A$ w definicji grafu
+pozwala osiągnąć z zerowego sterowania dowolny ustalony multizbiór
+wyższych typów, z których każdy może powstać z jednego $A$.
+Dla każdej żądanej kopii wykonujemy jej skończony przebieg z osobnego
+$A$ i cicho usuwamy pozostałych potomków. Zachowując dodatkowy $A$,
+rzutujemy wszystkie te ruchy na legalne krawędzie grafu. Każdy taki
+prefiks ma skończony koszt. Stąd sufiksy o kosztach nieograniczonych
+z dołu z choćby jednego takiego ustalonego sterowania wystarczą do
+nieograniczoności z zera. Sam wybór początkowej instrukcji maszyny
+nie może więc wykluczyć tych sufiksów.
+
+Na poziomie samych kongruencji można zrealizować dokładnie poszukiwany
+próg. Dla maszyny $M$ z pustym wejściem określmy na $\N$
+\[
+ i\equiv_M j \quad\Longleftrightarrow\quad
+ i=j\quad\text{lub}\quad M\text{ zatrzymuje się w ciągu }\min(i,j)
+ \text{ kroków}.
+\]
+Przy czasie zatrzymania $t$ klasy to singletony poniżej $t$ oraz
+jeden ogon od $t$. Przy braku zatrzymania wszystkie klasy są singletonami.
+Jest to więc w obu przypadkach kongruencja o semiliniowym grafie. Przynależność
+danej pary da się rozstrzygnąć jednolicie przez ograniczoną symulację.
+Mimo to $\exists n\ n\equiv_M n+1$ jest równoważne zatrzymaniu $M$.
+Przykład wskazuje precyzyjnie brakujący krok realizacji przez reguły BPP.
+
+Dla kontroli obu wyników redukcji weźmy dwie stare gramatyki
+jednotypowe. Przy $A\xrightarrow{\tau}0$, $A\xrightarrow a A$
+wszystkie dodatnie liczności są bisymilarne. Na każdą etykietę
+można słabo osiągnąć zero lub zachować dodatnią liczność. Wystarcza
+świadek $n=1$, a więc $X\approx Y$. Przy
+$A\xrightarrow{\tau}0$, $A\xrightarrow a0$ liczności $n$ i $n+1$
+odróżnia słowo $a^{n+1}$. Nie ma wtedy świadka i $X\not\approx Y$.
+
+Sprawdziliśmy próbę przeniesienia testu z pracy
+\href{https://www.fi.muni.cz/~xrehak/publications/infinity2005.pdf}
+{Křetínskiego, Řeháka i Strejčka, część 3.2}. W ich rozszerzeniu
+BPP występuje globalny stan sterujący. W zwykłym BPP nie można
+wybrać $P,Q,U,V$ tak, by
+$P+xU+yV\approx Q+xU+yV$ zachodziło dokładnie dla $x=y$.
+Z równości przy $(t,t)$ przez dodanie wspólnego $U$ natychmiast
+wynika równość przy $(t+1,t)$. Ta przeszkoda obowiązuje także
+po dodaniu nowych reguł cichych.
+
+Jest też ograniczenie kierunku redukcji. Dla całej klasy zwykłych BPP
+instancje bisymilarne są rekurencyjnie przeliczalne
+(\href{https://arxiv.org/abs/1208.2751}{Hofman i Totzke, wstęp}).
+Obliczalna redukcja przypisująca bisymilarność dokładnie maszynom
+niezatrzymującym się dawałaby półdecyzję dopełnienia problemu stopu.
+Dla każdej ustalonej $G$ cała relacja $\approx_G$ jest semiliniowa,
+więc istnieje algorytm przynależności dla tej konkretnej relacji.
+W redukcji z problemu stopu musi zatem zmieniać się gramatyka,
+nawet jeśli formuła dla $\approx_G$ nie jest dana efektywnie z $G$.
+
+\section*{Algorytm dla grafu kosztów}
+\begin{twierdzenie}
+Niech $G$ będzie skończoną gramatyką, w której każdy typ można cicho
+skasować, a ciche reguły tworzą wyłącznie typy niższe od przepisywanego.
+W grafie kosztów dla najniższego typu $A$ można obliczyć supremum
+deficytów $-\sum\delta$ dróg wychodzących z zerowego sterowania,
+z uwzględnieniem wyniku $+\infty$.
+\end{twierdzenie}
+\begin{proof}
+Niech $\rho$ będzie silną regułą, $\lambda$ jej etykietą, a $g_\rho$
+zmianą wektora typów wyższych. W sterowaniu $s$, w którym reguła jest
+dostępna przy dodatniej liczbie $A$, nadajemy jej wagę
+$w_\rho(s)=\delta(s,\lambda,s+g_\rho)$. Silny ruch jest jedną
+z dopuszczalnych realizacji słabego ruchu. Dlatego waga wynosi
+co najmniej $-1$ dla reguły z lewą stroną $A$ i co najmniej $0$
+dla reguły z lewą stroną wyższą od $A$.
+
+Każdą krawędź można zastąpić silnymi przemieszczeniami o tej samej
+łącznej wadze. Wybierzmy skończoną realizację słabego ruchu osiągającą
+maksimum liczby $A$ dla zadanego sterowania docelowego. Jeżeli trzeba,
+dodajmy jeden nietknięty $A$, aby na każdym kroku zapas był dodatni.
+Lemat o przedziałach gwarantuje, że nadal osiągamy maksimum.
+Na każdym przemieszczeniu waga ogranicza z góry faktyczną zmianę
+zapasu. Możemy też wykonać kolejno słabe maksima wszystkich tych
+przemieszczeń, zaczynając z dostatecznym zapasem. Po złożeniu wciąż
+jest to ruch o pierwotnej etykiecie, zatem suma wag nie przekroczy
+kosztu krawędzi. Otrzymujemy równość.
+
+Po usunięciu wspólnego kontekstu waga dostępnej reguły nie wzrasta,
+bo każdy ruch można powtórzyć z nietkniętym kontekstem. Co więcej,
+dla ustalonej reguły jej waga zależy tylko od nośnika $s$. Rozważmy
+wykonanie realizujące maksimum. Jeżeli na wejściu pewien wyższy typ
+$Z$ występuje co najmniej dwa razy, to w celu występuje co najmniej
+raz, gdyż $g_\rho$ odejmuje najwyżej jeden token. Jedno z wejściowych
+$Z$ ma wyłącznie cichych potomków, bo istnieje najwyżej jeden krok
+widoczny. Jeżeli końcowy $Z$ pochodzi od tego korzenia, to korzeń
+pozostał nietknięty przez ścisłe obniżanie typów w regułach cichych.
+Usuwamy go. W przeciwnym razie usuwamy wybrany korzeń i jego kroki,
+a na zachowanym końcowym $Z$ odtwarzamy te kroki na końcu. Dostajemy
+ten sam ruch po odjęciu $Z$ od wejścia i celu, z niezmienioną liczbą
+$A$ w celu. Odwrotna nierówność wynika z dołożenia kontekstu.
+Powtarzając, pozostawiamy po jednym tokenie każdego obecnego typu
+w źródle. Tabelę wag na nośnikach można więc obliczyć ze skończonych
+domknięć cichych konkretnych konfiguracji.
+
+Weźmy drogę z zera o wadze co najwyżej $-N$ i rozbijmy ją, jak wyżej.
+Każde użycie reguły ze źródłem $A$ zakłada osobne drzewo, do którego
+przypisujemy wyprodukowane wyższe tokeny i wszystkie ich wyższe
+potomstwo. Zapas $A$ traktujemy wspólnie. Reguła z wyższego typu
+obciąża drzewo swojego źródłowego tokenu. Każde drzewo ma zatem
+wagę całkowitą co najmniej $-1$. Co najmniej $N$ drzew ma wagę
+$-1$ i w każdym z nich narodziny mają wagę $-1$, a wszystkie dalsze
+ruchy wagę zero. Zachowajmy tylko $N$ takich drzew. Każdy zachowany
+wyższy token ma nadal swoje źródło, a usunięcie kontekstu nie zwiększa
+wag. Ponieważ osiągały dolne ograniczenia, wszystkie pozostają
+niezmienione. Odwrotnie, każda droga z $N$ takimi narodzinami i samymi
+zerowymi transferami ma koszt $-N$.
+
+Konstruujemy teraz gramatykę z kontekstami zabraniającymi. Ma ona
+jeden terminal $a$, nieterminale odpowiadające wyższym typom
+i świeży symbol początkowy $S$. Dla każdej reguły zachowujemy tylko
+nośniki, na których osiąga swoją dolną granicę ($-1$ lub $0$).
+Wśród nośników umożliwiających regułę tworzą one rodzinę zamkniętą
+w dół. Dla każdego dozwolonego nośnika $M$ dodajemy kopię produkcji
+z zakazem obecności wszystkich wyższych typów spoza $M$. Przy
+przepisywaniu wyższego typu $Z$ sam $Z$ należy do $M$.
+Dlatego zastosowanie reguły sprawdza poprawny warunek także przy
+konwencji badającej kontekst po wyjęciu przepisywanego wystąpienia.
+Narodziny kodujemy przez $S\to Sa\alpha$, transfer przez
+$Z\to\alpha$, gdzie $\alpha$ to dowolne ustalone uporządkowanie
+wyższych tokenów prawej strony. W każdym momencie można wykonać
+$S\to\varepsilon$ i dokończyć kasowanie pozostałych nieterminali
+regułami $Z\to\varepsilon$ dostępnymi przy braku $S$. Po usunięciu
+$S$ dalsze transfery nie emitują liter. Kolejność tokenów w słowie
+nie wpływa na sprawdzanie zakazów.
+
+Wynikowy język zawiera $a^N$ dokładnie wtedy, gdy istnieje droga
+o koszcie co najwyżej $-N$. Jego skończoność jest rozstrzygalna
+również przy produkcjach kasujących. Zob. L.~Cojocaru,
+\href{https://orcca.on.ca/conferences/tc2006/TC2006-Proceedings.pdf\#page=142}
+{\emph{Decision Problems for CD Grammar Systems and Grammars with
+Regulated Rewriting}}, twierdzenia 4.3 i 4.4. W przypadku skończonym
+język jest odcinkiem początkowym, więc za pomocą testu przynależności
+znajdziemy pierwsze brakujące słowo.
+\end{proof}
+
+Jeżeli bisymilarność wymusza równość wyższych liczników, otrzymujemy
+decyzję, czy istnieje $n$ z $nA\approx(n+1)A$. Dla skończonego
+maksimum deficytu $b$ pierwszy taki indeks wynosi $b$ lub $b+1$.
+Istotnie, wcześniejsze indeksy rozróżnia droga z większym deficytem,
+a równoważność przy $b+1$ daje lemat o przedziałach. Pozostaje test
+jednej pary w starej gramatyce, gdzie słabe obrazy są skończone.
+
+Bez obserwowalności wyższych liczników odpowiedź może się zmienić.
+Weźmy $A\xrightarrow{\tau}0$, $B\xrightarrow{\tau}A$,
+$A\xrightarrow a B$ i $B\xrightarrow a B$. Wszystkie niepuste
+konfiguracje są bisymilarne: na każdą z dwóch etykiet osiągają słabo
+zarówno zero, jak i konfigurację niepustą. Tymczasem krawędź ze
+sterowania $jB$ do $(j+1)B$ po $a$ ma koszt $-1$. Utworzenie
+dodatkowego $B$ wymaga zużycia jednego $A$ i zachowania wszystkich
+dawnych $B$. Zatem $A\approx2A$ przy nieograniczonym deficycie.
+
+\section*{Jedna dekrementacja wymuszona w obu kierunkach gry}
+Niech $P,Q$ będą starymi konfiguracjami BPP. Dodajmy nową etykietę
+$d$ i token $C$ o jedynej regule $C\xrightarrow d0$. Nowy typ $J_P$
+ma regułę $J_P\xrightarrow d P$. Dla każdego silnego przejścia
+$P\xrightarrow{\ell}p'$ dajemy ponadto $J_P\xrightarrow{\ell}p'+C$,
+także przy $\ell=\tau$. Zbiór tych reguł jest efektywnie skończony
+dla każdego skończonego $P$.
+\begin{lemat}
+Dla wszystkich $i,j\in\N$ w zwykłej słabej grze zachodzi
+\[
+   J_P+iC\approx Q+jC
+     \quad\Longleftrightarrow\quad P\approx Q\ \land\ j=i+1 .
+\]
+Jeżeli Spoiler wybierze ruch $J_P\xrightarrow d P$, każda słaba odpowiedź
+prawej strony na $d$ zużywa dokładnie jeden $C$.
+\end{lemat}
+\begin{proof}
+Konfiguracje $J_P$ i $P+C$ mają dokładnie te same silne przejścia
+z dokładnie tymi samymi celami. Są więc silnie bisymilarne. Po dodaniu
+$iC$ wystarczy porównać $P+(i+1)C$ i $Q+jC$. Z obu stron maksymalna
+liczba kolejnych $d$ jest liczbą obecnych kopii $C$. Po usunięciu
+etykiety $d$ wszystkie te kopie są równoważne zeru. Dostajemy oba
+warunki konieczne. Gdy zachodzą, wystarczy kongruencja słabej
+bisymilarności. W szczególności dowód obejmuje atak z wolnego $C$
+lub z $Q$ przed wybraniem ruchu $J_P$. Podczas odpowiedzi na $d$
+stare tokeny mogą wykonywać jedynie kroki ciche, żaden z nich nie
+może wytworzyć $C$ i żaden z pozostałych $C$ nie ma ruchu cichego.
+\end{proof}
+
+W typie $J_P$ jest już zapisana jednostka. Powtórzenie powyższego
+kroku wymagałoby nowego sposobu przeniesienia do sterowania jednostki
+pochodzącej z wolnego licznika. Przy niezmienionym $C$ po każdym
+$S+mC\ct v$ wszystkie $m$ pierwotnych kopii $C$ nadal występują w $v$.
+Można też wykluczyć następujący sposób zamiany instrukcji kontrolowany
+przez znacznik $h\ne d,\tau$. Załóżmy, że z samego $S$ nie ma słabego
+$d$. Jeżeli po słabym $d$ z $S+mC$ można wykonać słabe $h$, to
+\emph{już z samego $S$} można wykonać słabe $h$. W ścieżce o słowie
+widocznym $dh$ krok $d$ musiał wykonać jeden z pierwotnych $C$:
+w przeciwnym razie potomkowie $S$ mogliby wykonać słabe $d$ sami.
+Żaden z $C$ nie może wykonać $h$. Rzut tej ścieżki na potomków $S$
+zostawia wyłącznie kroki ciche oraz $h$. Wniosek obowiązuje także
+wtedy, gdy cel dekrementacji ma jedynie być bisymilarny do stanu
+umożliwiającego $h$. Nie rozstrzyga to przypadku, w którym błędny
+ruch jest dozwolony i można go rozliczyć dalszą grą z drugiej strony.
+
+\section*{Od dowolnej pary do potęg jednego typu}
+Niech $P,Q$ będą dowolnymi skończonymi konfiguracjami danej gramatyki
+BPP. Dodajemy pięć świeżych typów i trzy świeże etykiety widoczne.
+Nowe typy mają dokładnie reguły
+\[
+\begin{aligned}
+ A&\xrightarrow{\tau}0, & A&\xrightarrow a D, & A&\xrightarrow a A+E,\\
+ D&\xrightarrow b U, & E&\xrightarrow b V,\\
+ U&\xrightarrow t P, & V&\xrightarrow t Q.
+\end{aligned}
+\]
+\begin{twierdzenie}\label{tw:rozne-potegi}
+Jeżeli $P\approx Q$, wszystkie dodatnie potęgi $A$ są słabo bisymilarne.
+Jeżeli $P\not\approx Q$, konfiguracje $nA$ dla $n\in\N$ są parami
+nierównoważne. W szczególności sprawdzenie $A\approx2A$, przy powyższych
+ograniczeniach na reguły $A$, jest równoważne obliczeniowo ogólnemu
+problemowi słabej bisymilarności BPP.
+\end{twierdzenie}
+\begin{proof}
+Jeżeli $P\approx Q$, to $U\approx V$ i $D\approx E$. Porównujemy
+$r+iA$ oraz $s+jA$, gdzie $r\approx s$ są bez $A$ oraz $i,j$ są oba
+dodatnie lub oba zerowe. Ruch z $r$ dopasowujemy z $s$ i odwrotnie.
+Po cichym skasowaniu kopii $A$ można uzgodnić, czy pozostała jakaś
+kopia. Po ruchu $a$ każda strona może pozostawić co najmniej jedno
+$A$ (reguła z $E$) albo zakończyć ze wszystkimi $A$ skasowanymi.
+Dopisane $D,E$ są równoważne, więc nowe reszty są równoważne przez
+kongruencję. To sprawdza silne ataki z obu stron ze słabymi odpowiedziami.
+
+Użyjemy następującego faktu. Jeżeli $x\ct x'$ z $x'\approx y$
+oraz $y\ct y'$ z $y'\approx x$, to $x\approx y$. Na atak z $x$
+odpowiadamy z $y$ przez $y'$, a na atak z $y$ odpowiadamy z $x$
+przez $x'$. W szczególności $U\approx V$ wymusza $P\approx Q$:
+atak $t$ w każdą stronę daje właśnie te dwa warunki dla $P,Q$.
+
+Niech $m>n$. Dla $n=0$ wystarczy jeden atak $a$. Dla $n>0$
+Spoiler wykonuje $m$ razy $a$ z większej strony, wybierając zawsze
+$A\xrightarrow a D$. Otrzymuje $mD$. Po drugiej stronie każdy z $m$
+ruchów wytworzył jedno $D$ lub jedno $E$, a do utworzenia każdego
+$D$ trzeba było zużyć osobne $A$. Pozostało więc co najmniej jedno $E$.
+\emph{Spoiler zmienia stronę} i wybiera $E\xrightarrow b V$.
+Z $mD$ Duplikator musi odpowiedzieć do $(m-1)D+U$.
+Ograniczmy teraz etykiety do $\tau,t$ i starych etykiet. Bisymilarność
+w pełnej grze pociąga bisymilarność po takim ograniczeniu, bo odpowiedź
+na zachowany ruch używa tylko tej etykiety i $\tau$. Nieotwarte $D,E$
+są bez ruchów, a pozostałe $A$ mogą tylko cicho znikać. Można je usunąć
+z porównania. Równoważność uzyskanych pozycji pociągałaby $U\approx V$
+w ograniczonej grze, a następnie $P\approx Q$ w starej. Sprzeczność.
+Nowe etykiety i typy nie zmieniły ruchów ze starych konfiguracji.
+\end{proof}
+
+Pośrednie typy $U,V$ mają znaczenie dla strategii. Gdyby samo otwarcie
+$b$ prowadziło od razu do starych $P,Q$, na atak prowadzący do $Q$
+można by odpowiedzieć do cichego następnika $P$. Już przy
+$Q=0$, $P\xrightarrow{\tau}0$, $P\xrightarrow{x}0$ taka odpowiedź
+istnieje, choć $P\not\approx Q$. W naszej konstrukcji po wyborze $E$
+można jeszcze zaatakować $t$ z dowolnej strony.
+
+\section*{Kiedy dane obecne przy zmianie instrukcji zachowują test}
+\begin{twierdzenie}\label{tw:pamiec-poteg}
+Niech $p,q$ będą starymi konfiguracjami, a $m>n\ge1$. Dla tej samej
+gramatyki zachodzi
+\[
+ mA+p\ \approx\ nA+q
+ \quad\Longleftrightarrow\quad
+ p\approx q\quad\land\quad
+ \forall u\in\operatorname{Reach}(p)\quad P+u\approx Q+u .
+\]
+Zbiór $\operatorname{Reach}(p)$ obejmuje dowolne skończone wykonania
+starej gramatyki, także puste i zawierające akcje widoczne.
+\end{twierdzenie}
+\begin{proof}
+Ograniczenie do starych etykiet i $\tau$ w pozycji początkowej daje
+$p\approx q$: po usunięciu $a,b,t$ nowe tokeny obecne na wejściu
+mogą tylko cicho znikać. Spoiler może doprowadzić $p$ do dowolnego
+$u\in\operatorname{Reach}(p)$, pozostawiając wszystkie $mA$.
+W odpowiedzi dopuszczalne są ciche kasowania po prawej, więc pozostaje
+tam najwyżej $nA$. Następnie Spoiler tworzy $mD$, pozostawiając $u$.
+Jeżeli odpowiedzi nadal prowadzą do par równoważnych, po stronie
+mniejszej powstało $E$, a stare dane $v$ tej strony spełniają
+$v\approx u$ przez ograniczenie do starych etykiet.
+Spoiler otwiera $E\xrightarrow b V$, bez zmiany $v$. Po lewej
+Duplikator może otworzyć tylko $D$ i zmienić $u$ na $u'$ przez $\tau$.
+Po usunięciu etykiet $a,b$ musiałoby zachodzić $U+u'\approx V+v$
+(pozostałe nowe tokeny są równoważne zeru). Dalej, po usunięciu $t$,
+dostajemy $u'\approx v$. Zagrajmy teraz bezpośrednio $t$ raz z każdej
+strony w grze, w której $t$ jest dostępne. Każdy słaby cel po prawej
+jest cichym następnikiem $Q+v$, ponieważ ciche kroki danych przed
+$t$ można przenieść za $t$. Analogicznie po lewej dla $P+u'$.
+Fakt z poprzedniego dowodu daje $P+u'\approx Q+v$, a kongruencja
+i $u'\approx v\approx u$ dają $P+u\approx Q+u$.
+
+Odwrotnie, nazwijmy stare $x$ dobrym, gdy $P+y\approx Q+y$ dla
+każdego $y\in\operatorname{Reach}(x)$. Każdy następnik dobrego $x$
+jest dobry. Dobroć przenosi się też przez $\approx$, gdyż każdy
+skończony przebieg można dopasować do równoważnego celu i następnie
+dodać $P$ lub $Q$. Dobroć zachowuje się po dodaniu dowolnych starych
+danych, bo każdy następnik $x+y$ jest sumą następnika $x$ i następnika $y$.
+
+Porównujmy pozycje, w których stare reszty $r,s$ są dobre i równoważne,
+liczności $A$ mają tę samą zerowość, a ponadto zgadzają się dwie sumy
+liczności, osobno dla $D,E$ i osobno dla $U,V$. Stary atak dopasowujemy
+w starych danych. Po $a$ przybywa jeden $D$ lub $E$ i można uzgodnić,
+czy zostało jakieś $A$, jak w twierdzeniu~\ref{tw:rozne-potegi}.
+Ruch $b$ przenosi jedną sztukę z pierwszej sumy do drugiej.
+Po $t$ strony mogą dopisać różne stare konfiguracje $P,Q$, ale
+$P+r\approx Q+r\approx Q+s$ z dobroci $r$ i kongruencji.
+Wszystkie powstałe stare reszty są dobre. Pozostaje kasowanie $A$ przez
+$\tau$, na które można odpowiedzieć zachowaniem albo usunięciem
+wszystkich pozostałych kopii. Warunki są symetryczne i spełnione
+początkowo, gdyż $p\approx q$ i $p$ jest dobre.
+\end{proof}
+
+Gdy $m=n$, równoważność zachodzi dokładnie dla $p\approx q$ przez
+projekcję i kongruencję. Gdy $m>n=0$, rozróżnia natychmiast $a$.
+Jeżeli $p$ może dojść do zera, warunek uniwersalny sprowadza się do
+$P\approx Q$. W jedną stronę bierzemy $u=0$, a w drugą dodajemy
+dowolne $u$ do równoważnych $P,Q$. Dotyczy to także fizycznego licznika,
+którego wszystkie tokeny można zużyć widocznymi odczytami.
+Przy danych trwałych wynik może się zmienić. Dla $P=B$, $Q=0$ i
+jedynej reguły $B\xrightarrow x B$ żadna para różnych czystych potęg
+$A$ nie jest równoważna. Jednak $mA+B\approx nA+B$ dla wszystkich
+$m,n\ge1$, bo jedyną konfiguracją osiągalną z $B$ jest $B$,
+a $2B\approx B$. Tak ustalona zmiana sterowania nie chroni zawartości
+zużywalnego licznika przed wcześniejszymi atakami Spoilera.
+
+\section*{Dokładne przesunięcie poziomu o $\omega$}
+Przez $\sim_\gamma$ oznaczamy aproksymanty ze słabymi ruchami
+\emph{obu} stron. Na poziomie granicznym bierzemy przecięcie
+wcześniejszych poziomów. Poziomy są równoważnościami i kongruencjami:
+na następniku porównujemy dla każdej etykiety zbiory klas celów,
+a dodawanie wspólnego kontekstu zachowuje wynik przez rozdzielenie
+ruchów składników. Na granicy własności przechodzą przez przecięcie.
+Jeżeli para przeżywa poziom $\alpha$ i odpada na $\alpha+1$, piszemy
+$e(P,Q)=\alpha$.
+
+Do konstrukcji potęg dokładamy znane z pierwszej części reguły
+\[
+ H\xrightarrow{\tau}H+A,\quad H\xrightarrow{\tau}0,\qquad
+ X\xrightarrow{\tau}Y,\quad X\xrightarrow z H,\quad
+ Y\xrightarrow{\tau}Y+A,\quad Y\xrightarrow z0
+\]
+z nowymi typami $H,X,Y$ i świeżą etykietą $z$.
+\begin{twierdzenie}
+Zachodzi $X\approx Y\iff P\approx Q$.
+Dla każdej nierównoważnej pary o poziomie $e(P,Q)=\alpha$ zachodzi
+\[
+                         e(X,Y)=\alpha+\omega .
+\]
+\end{twierdzenie}
+\begin{proof}
+Pierwsza równoważność wynika z twierdzenia o stabilizacji potęg
+i twierdzenia~\ref{tw:rozne-potegi}. Dla poziomów potrzebne są oba
+oszacowania. Z $P\sim_\alpha Q$ wynika $D\sim_\alpha E$:
+prefiks z jedną świeżą akcją zachowuje każdy poziom, przez indukcję.
+W ruchu wykonującym prefiks dopasowujemy cichy sufiks jako słaby ruch
+$\tau$ starych procesów. Ten argument stosujemy kolejno dla $t$ i $b$.
+
+Nazwijmy zasobem konfigurację $iA$ lub $H+iA$. Jej pojemność to
+odpowiednio $i$ lub $\infty$. Na poziomie $\beta\le\alpha$ zasoby
+$J,K$ o tej samej informacji o zerowości spełniają
+\[
+       r+J\sim_\beta s+K\qquad\text{jeśli } r\sim_\beta s,
+\]
+gdzie reszty używają tylko starych typów oraz $D,E,U,V$.
+Dowód jest indukcją po $\beta$. Przy ruchu widocznym z reszty
+dopasowujemy jej słaby ruch, a zasób może cicho zachować lub utracić
+dodatniość tak jak w ataku. Przy $\tau$ tak samo dopasowujemy
+cichą część obu składników. Jedyny możliwy widoczny ruch z zasobu to
+$a$ z wytworzeniem jednego $D$ lub $E$. Dodatni zasób może go dopasować
+z żądaną zerowością po ruchu: pojedyncze $A$ może się zachować przez
+regułę z $E$, a $H$ może wcześniej wytworzyć $A$. Ewentualna różnica
+$D,E$ znika na potrzebnym wcześniejszym poziomie przez kongruencję.
+Ciche ruchy reszty w tej rundzie dopasowujemy słabym $\tau$.
+
+Dla $h\in\N$ wzmocnijmy warunek na zasoby do równości pojemności
+obciętych na $h+1$. Wtedy $r+J\sim_{\alpha+h} r+K$ dla
+\emph{identycznej} reszty $r$. Przy $h=0$ jest to poprzedni wynik.
+W kroku od $h$ do $h+1$ kopiujemy całą część ruchu w $r$. Jeżeli
+akcja pochodzi z zasobu, wytwarzamy dokładnie ten sam typ $D$ lub $E$:
+$D$ kosztuje jedno $A$, a $E$ pozostawia $A$. Dowolny zapas można
+cicho zmniejszyć, a $H$ może również cicho przejść do dowolnego $iA$.
+Przy równym małym zapasie kopiujemy ruch dokładnie. Przy obu zapasach
+co najmniej $h+2$ po koszcie co najwyżej jeden możemy wyrównać
+pojemności obcięte na $h+1$. Rozumowanie dotyczy także przypadku,
+w którym po ruchu pozostaje $H$. Daje to w szczególności
+$H+jA\sim_{\alpha+h} iA$ dla każdego $j$ i każdego $i\ge h+1$.
+
+Każdy ruch z $Y$ można skopiować z $X$ przez $X\ct Y$. Każdy
+niepusty ruch z $X$ zaczynający się od tego przejścia można skopiować
+z $Y$. Po bezpośrednim $z$ z $X$ cel ma postać $jA$ lub $H+jA$.
+Pierwszy cel $Y$ odtwarza dokładnie, a drugi przez odpowiednio duże
+$iA$ z poprzedniego akapitu na dowolnym poziomie $\beta<\alpha+\omega$.
+Indukcja po poziomie obsługuje pusty ruch $\tau$ z $X$. Stąd
+$X\sim_{\alpha+\omega}Y$.
+
+Do oszacowania w drugą stronę zauważmy, że
+$U\sim_{\gamma+1}V$ pociąga $P\sim_\gamma Q$.
+Bezpośrednie ataki $t$ w obu kierunkach dają $Q\ct q'$ z
+$q'\sim_\gamma P$ oraz $P\ct p'$ z $p'\sim_\gamma Q$.
+Dla każdego $\delta<\gamma$ odpowiedź na atak z $P$ można uzyskać
+przez $q'$ na poziomie $\delta+1$, i symetrycznie z $Q$ przez $p'$.
+Obejmuje to także graniczne $\gamma$. Mamy więc
+$U\not\sim_{\alpha+2}V$. Dla dowolnych $m>l$ strategia $m$ emisji
+i otwarcia jednego $E$ z twierdzenia~\ref{tw:rozne-potegi} daje
+$mA\not\sim_{\alpha+3+m} lA$. Ograniczenie alfabetu zachowuje każdy
+aproksymant w potrzebnym kierunku, przez indukcję tak jak dla $\approx$.
+Dla $l=0$ wystarcza brak pierwszego $a$.
+Teraz na $H\ct (i+1)A$ konfiguracja $iA$ może odpowiedzieć jedynie
+przez $lA$ z $l\le i$. Dla ustalonego $i$ wszystkie te odpowiedzi
+odpadają przed $\alpha+\omega$. Zatem $H\not\sim_{\alpha+\omega}iA$
+dla każdego skończonego $i$. Wreszcie bezpośredni atak
+$X\xrightarrow z H$ dopuszcza z $Y$ wyłącznie odpowiedzi do takich $iA$.
+To daje $X\not\sim_{\alpha+\omega+1}Y$.
+\end{proof}
+
+Gry z kolejnymi wyborami liczby dają znane dolne ograniczenie
+$\omega^2$ dla poziomu zbieżności aproksymantów ze słabymi ruchami
+(\href{https://arxiv.org/abs/1208.2751}{Hofman i Totzke, twierdzenie 5.1}).
+Powyższy rachunek określa dokładny przyrost dla podanej pary wejściowej.
+Wielokrotne użycie reguły dodaje po jednym $\omega$. Nadal brakuje
+konstrukcji gramatyki z opisu maszyny, która wiązałaby którykolwiek
+z tych testów bisymilarności z jej zatrzymaniem.
+
+\section*{Powtarzalna dekrementacja z potwierdzeniem}
+Niech $P_1,\ldots,P_s$ będą konfiguracjami jednej starej gramatyki.
+Dla każdego $i$ dodajemy wolną jednostkę $B_i$, zarezerwowaną
+jednostkę $J_i$ i potwierdzenie $T_i$. Mają dokładnie następujące
+reguły, z tymi samymi czterema świeżymi etykietami dla wszystkich $i$:
+\[
+ B_i\xrightarrow r J_i,\qquad J_i\xrightarrow d T_i,\qquad
+ T_i\xrightarrow z0,\qquad T_i\xrightarrow tP_i .
+\]
+Dla wektorów liczności $x,y,v$ piszmy
+$M(x,y,v)=\sum_i(x_i B_i+y_iJ_i+v_iT_i)$.
+W starej konfiguracji $p$ wprowadzamy równoważność indeksów
+\[
+ i\equiv_p j\quad\Longleftrightarrow\quad
+       \forall u\in\operatorname{Reach}(p)\quad P_i+u\approx P_j+u .
+\]
+Jeżeli $p\approx q$, to $\equiv_p$ i $\equiv_q$ są identyczne:
+każdy osiągalny cel można dopasować równoważnym celem, a następnie
+skorzystać z kongruencji. Oznaczamy przez $\bar x_p$ wektor sum
+$\sum_{i\in I}x_i$ po klasach $I$ tej równoważności.
+
+\begin{twierdzenie}\label{tw:rachunki}
+Dla dowolnych starych $p,q$ oraz dowolnych nieujemnych liczności zachodzi
+\[
+\begin{split}
+ M(x,y,v)+p \approx M(x',y',v')+q\quad\Longleftrightarrow\quad&
+ p\approx q,\quad \bar x_p=\bar x'_p,\\[-2pt]
+ &\bar y_p=\bar y'_p,\quad \bar v_p=\bar v'_p .
+\end{split}
+\]
+W szczególności po każdym ataku $r,d$ lub $z$ każda odpowiedź
+zachowująca bisymilarność musi wybrać jednostkę z tej samej klasy
+$\equiv_p$ co jednostka wybrana przez Spoilera.
+\end{twierdzenie}
+\begin{proof}
+Po ograniczeniu do starych etykiet i $\tau$ wszystkie nowe typy są
+bezczynne. Bisymilarność konfiguracji implikuje więc $p\approx q$.
+Podczas rund używających tylko $r,d,z$ gracz wykonujący silne ataki
+może pozostawić swoje stare dane bez zmian. Po każdej poprawnej
+odpowiedzi stare dane obu stron są w tej samej klasie co wcześniej,
+co wynika z tej samej projekcji. W szczególności podział indeksów
+pozostaje ten sam, także jeżeli Spoiler zmieni stronę.
+
+Najpierw rozważmy tylko potwierdzenia. Przy pojedynczym
+$T_i+p\approx T_j+q$ mamy $i\equiv_p j$. Spoiler może dowolnym
+starym wykonaniem doprowadzić $p$ do $u$, zostawiając $T_i$ nietknięte.
+Po drugiej stronie zostaje $T_j$ i pewne $w\approx u$.
+Bezpośredni atak $t$ raz z każdej strony pokazuje, że $P_i+u$ jest
+równoważne cichemu następnikowi $P_j+w$ i odwrotnie. Ciche kroki
+danych poprzedzające $t$ można przenieść za $t$. Argument z dwóch
+cichych osiągalności z dowodu twierdzenia~\ref{tw:rozne-potegi} daje
+$P_i+u\approx P_j+w\approx P_j+u$.
+
+Łączną liczbę potwierdzeń odróżnia maksymalna liczba kolejnych $z$.
+Przy równych sumach przypuśćmy, że po lewej jest $k$ sztuk z klasy $I$,
+a po prawej mniej. Spoiler usuwa po lewej przez $z$ wszystkie sztuki
+spoza $I$. Po prawej zostało $k$ sztuk, wśród nich co najmniej jedna
+spoza $I$. Spoiler przechodzi na prawą stronę i usuwa wszystko poza
+tą właśnie sztuką. Lewe pojedyncze potwierdzenie należy do $I$.
+Przeczy to wynikowi dla pojedynczej pary. Zatem dla samych
+potwierdzeń konieczna jest równość liczności w każdej klasie.
+
+W pozycji ogólnej liczby wolnych, zarezerwowanych i zużytych jednostek
+są osobno widoczne jako maksymalne długości ciągów $r$, $d$ i $z$.
+Można teraz trzema niezależnymi próbami sprowadzić pozycję do samych
+potwierdzeń. Przeniesienie wszystkich wolnych przez $r$, a następnie
+wszystkich zarezerwowanych przez $d$, bada $x+y+v$. Skasowanie
+najpierw wszystkich dotychczasowych potwierdzeń bada w ten sam sposób
+$x+y$. W trzeciej próbie najpierw zużywamy dotychczasowe $J$ przez
+$d$, kasujemy wszystkie $T$ przez $z$, a potem otwieramy i zużywamy
+wszystkie $B$. To bada $x$. Świeżość etykiet wymusza te same fazy
+po drugiej stronie. Odejmowanie równości sum klasowych daje trzy
+równości z tezy.
+
+Dla dostateczności bierzemy prawą stronę równoważności jako relację.
+Na $r,d,z$ odpowiadamy jednostką z tej samej klasy na właściwym
+etapie. Stare ataki dopasowujemy w starych danych. Przejście do
+następnika $u$ może tylko scalić klasy $\equiv_p$, gdyż
+$\operatorname{Reach}(u)\subseteq\operatorname{Reach}(p)$.
+Przy ataku $t$ wybieramy $j\equiv_p i$. Nowe stare dane
+$P_i+p$ i $P_j+q$ są bisymilarne. Ich podział także może tylko
+scalić dawne klasy: każda konfiguracja osiągalna z $p+P_i$ jest
+sumą następnika $p$ i następnika $P_i$, a dodawanie wspólnej reszty
+zachowuje równoważność. Pozostałe liczności wciąż się zgadzają.
+To obsługuje silne ataki z obu stron. Wniosek o koniecznym wyborze
+jednostki przy $r,d,z$ wynika przez zastosowanie charakterystyki
+przed rundą i po niej, gdy przeniesiono lub usunięto jedną sztukę,
+a podział klas nie uległ zmianie.
+\end{proof}
+
+Jako kontrolę twierdzenia porównano jego warunek z dokładną rafinacją
+słabej bisymilarności na domkniętym grafie 421 stanów. Trzy indeksy
+miały kontynuacje $X,0,V$, gdzie $X,V$ mają tę samą pętlę widoczną.
+Rozpatrzono sześć starych kontekstów oraz wszystkie konfiguracje
+z co najwyżej dwiema jednostkami w trzech fazach. Wynik zgodził się
+we wszystkich 108\,900 uporządkowanych parach. Dowód powyżej nie
+korzysta z ograniczeń tego sprawdzenia.
+
+Dla $p=q=0$ klasami indeksów są po prostu klasy $[P_i]_\approx$.
+Z równoważnych pozycji z samymi wolnymi jednostkami Spoiler może
+zarezerwować jedną przez $r$. Wówczas $d$ może wykonać wyłącznie
+ona, a odpowiedź musi zużyć odpowiadającą jej jednostkę. Teraz
+Spoiler może uruchomić sprawdzenie $t$ albo skasować potwierdzenie
+przez $z$. W drugim przypadku na obu stronach są znów same wolne
+jednostki, dokładnie o jedną mniej. Indukcja daje dowolną liczbę
+takich cykli aż do wyczerpania zapasu. Początkowo $d$ jest wyłączone,
+a przy pustym zapasie nie można też rozpocząć $r$. Dowód opisu całej
+relacji obejmuje również ruchy wykonane poza tą kolejnością.
+
+\paragraph{Dlaczego to wciąż nie daje jednego licznika programu.}
+Przy $N\ge2$ Spoiler może wybrać dwa różne $B_i$ do przygotowania,
+zanim wykona pierwsze $d$. Ogólniej, jeśli jedna wolna jednostka
+potrafi samodzielnie wykonać słabe $r$ i następnie słabe $d$, z $k$
+jej kopii można najpierw wykonać wszystkie $k$ rezerwacji, a potem
+wszystkie $k$ dekrementacji. Wystarczy wybierać w kolejnych ruchach
+potomków osobnych kopii. W szczególności $2B_i$ nie jest bisymilarne
+z protokołem, w którym po dowolnych dwóch $r$ można wykonać co najwyżej
+jedno $d$ bez nowej rezerwacji. Zmiany reguł samego potwierdzenia nie
+usuwają drugiego przygotowania. Dalsza redukcja musiałaby uwzględnić
+także takie ataki albo zmienić sposób reprezentacji aktywnej instrukcji.
+\section*{Jedna obserwowalna rezerwacja w całym zapasie}
+Pokrewne zjawisko $2S\approx S+C$ występuje w przykładzie 4
+\href{https://dl.ifip.org/db/conf/ifipTCS/ifipTCS2012/Luttik12.pdf}{Luttika}
+dotyczącym rozkładu równoległego. Tutaj dodajemy powtórną rezerwację
+i śledzimy możliwość dekrementacji przy dowolnej liczbie jednostek.
+Rozpatrzmy inną gramatykę, w której $C$ jest jednostką wolną, a $S$
+zarezerwowaną. Jedyne reguły to
+\[
+ C\xrightarrow r S,\qquad S\xrightarrow{\tau}C,\qquad
+ S\xrightarrow a S,\qquad S\xrightarrow d0,\qquad C\xrightarrow d0.
+\]
+Dwie konfiguracje $iS+jC$, $i'S+j'C$ są słabo bisymilarne dokładnie gdy
+\[
+ i+j=i'+j'\quad\text{oraz}\quad (i>0\ \Longleftrightarrow\ i'>0).
+\]
+Sumę odróżnia liczba kolejnych $d$, a obecność rezerwacji odróżnia
+możliwość wykonania $a$ bez $r$. Dla implikacji odwrotnej sprawdzamy
+silne ataki w obie strony. Przy $\tau$ można zachować rezerwację albo
+wycofać wszystkie. Na $a$ odpowiada dowolne $S$. Na $r$ niepusta
+druga strona może zarezerwować $C$. Jeśli ma same $S$, jedno z nich
+wcześniej cicho zwalnia. Po $d$ suma maleje o jeden. Jeżeli atak
+zachował aktywną rezerwację, przed odpowiedzią po drugiej stronie
+były co najmniej dwa tokeny, w tym co najmniej jeden $S$. Można wydać
+token inny niż ten zachowywany. Jeżeli po ataku nie ma rezerwacji,
+można wszystkie zwolnić przed zapłatą. Obejmuje to również ostatnią
+jednostkę oraz pusty zapas.
+
+W rezultacie pierwsze $r$ z $NC$ dla $N>0$ zmienia klasę, a dalsze $r$ przy
+tym samym dodatnim zapasie mogą zwiększyć liczbę $S$ bez zmiany klasy.
+Przy $N\ge2$ porównajmy pozycje $NS$ oraz $S+(N-1)C$. Jeśli Spoiler
+zużywa przez $d$ jedyne $S$ z prawej, lewa strona musi wydać dokładnie
+jedną jednostkę i cicho zmienić wszystkie pozostałe $S$ na $C$.
+Inaczej zachowałaby $a$, niedostępne po prawej. Obie strony kończą
+więc dokładnie w $(N-1)C$. W ten sposób jeden silny atak może wymusić
+zmianę oznaczeń dowolnie wielu jednostek w słabej odpowiedzi.
+W tej gramatyce $d$ jest jednak dostępne także z wolnego $C$.
+
+\paragraph{Ograniczenie dla pustej odpowiedzi na przedwczesne $d$.}
+Niech $h$ będzie widocznym odczytem różnym od $d$. Załóżmy, że z $S$ istnieje
+skończone wykonanie z widocznymi etykietami wyłącznie $d$, zakończone
+w stanie bez słabego $h$. Załóżmy także, że z $C$ po \emph{każdym}
+takim wykonaniu, łącznie z pustym, nadal jest dostępne słabe $h$.
+Wtedy dla każdego $N\ge2$ w każdej zwykłej gramatyce BPP zachodzi
+\[
+                         NS\not\approx S+(N-1)C .
+\]
+Po lewej Spoiler wykonuje podane opróżnienie osobno z każdej kopii $S$.
+Wynik nie ma słabego $h$: w systemie BPP akcja widoczna musiałaby
+pochodzić od potomków jednej z kopii. W każdej odpowiedzi po prawej
+rzut na potomków każdego pierwotnego $C$ zawiera tylko $d$ i kroki
+ciche. Co najmniej jeden taki składnik istnieje i zachowuje słabe $h$.
+Spoiler może teraz zaatakować z prawej. W szczególności pętla
+$C\xrightarrow d C$ w miejsce $C\xrightarrow d0$ nie pozwoli
+utożsamić dwóch rezerwacji z jedną, jeśli odczyt stwierdza, czy wolna
+jednostka ocalała. Ten argument nie wymaga ograniczenia pozostałych
+reguł do przedstawionych pięciu.
+\end{document}

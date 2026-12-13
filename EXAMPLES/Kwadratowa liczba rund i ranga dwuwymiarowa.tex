@@ -1,0 +1,189 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs}
+\usepackage[polish]{babel}
+\usepackage[margin=23mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\section*{Kwadratowa liczba rund i ranga dwuwymiarowa}
+\phantomsection\label{wynik:kwadrat}
+\textbf{Twierdzenie.}
+Istnieje gramatyka BPP o czterech typach z cichym zejściem każdego typu
+do zera i ze ściśle malejącymi typami w regułach cichych, dla której
+najmniejszy wymiar globalnej rangi presburgerowskiej wynosi dwa.
+W obu grach na konfiguracjach skończonych liczba rund na parze
+$z_n=((n+1)A,nA)$ wynosi $n^2+O(n)$. Runda kończąca się brakiem
+odpowiedzi wlicza się do liczby rund. W grze S Spoiler wykonuje krok
+silny, w L może wykonać krok słaby. W obu Duplikator odpowiada słabo.
+
+\paragraph{Gramatyka.}
+Niech $A<B<C<D$. Reguły ciche to $A\xrightarrow{\tau}0$ oraz
+$T\xrightarrow{\tau}A$ dla $T\in\{B,C,D\}$. Reguły widoczne to
+\[
+\begin{array}{lll}
+ A\xrightarrow{a}C,& C\xrightarrow{a}2C,& D\xrightarrow{a}D+C,\\
+ C\xrightarrow{r}B,& B\xrightarrow{r}2B,&\\
+ B\xrightarrow{x}D,& D\xrightarrow{y}B,&
+ C\xrightarrow{c}A.
+\end{array}
+\]
+Litery $a,r,x,y,c$ są parami różne. Zapis $(s,n)$ oznacza
+$n$ tokenów $A$ oraz wektor $s$ liczności $B,C,D$. Symbole $B,C,D$
+w dodawaniu wektorów oznaczają także ich wektory jednostkowe.
+
+\paragraph{Wszystkie słabe odpowiedzi.}
+Przy $n\ge1$ i wskazanej etykiecie $\lambda$ osiągalne wektory $t$
+to dokładnie $0\le t\le v$ składowo, z odpowiedniego wiersza tabeli.
+Wiersz bez spełnionego warunku nie daje ruchu. Przy każdym takim $t$
+możliwe liczby tokenów $A$ w celu tworzą przedział całkowity
+\[
+ [0,n+\delta(s,\lambda,t)],\qquad
+ \delta(s,\lambda,t)=|s|-|t|+e .
+\]
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+$\lambda$ & warunek & $v$ & $e$\\ \midrule
+$\tau$ & zawsze & $s$ & $0$\\
+$a$ & zawsze & $s+C$ & $\mathbf1_{s_C+s_D>0}$\\
+$r$ & $s_B>0$ & $s+B$ & $1$\\
+$r$ & $s_B=0,\ s_C>0$ & $s-C+B$ & $0$\\
+$x$ & $s_B>0$ & $s-B+D$ & $0$\\
+$y$ & $s_D>0$ & $s-D+B$ & $0$\\
+$c$ & $s_C>0$ & $s-C$ & $0$\\ \bottomrule
+\end{tabular}
+\end{center}
+Aby osiągnąć maksimum, wykonujemy od razu regułę dającą $v$ i zamieniamy
+każdy zbędny wyższy token na $A$. Przy $a$ i $s_C+s_D>0$ wybieramy
+regułę z $C$ lub $D$, a przy $r$ i $s_B>0$ regułę z $B$. Dokładnie te
+wybory mogą powiększyć łączną liczbę tokenów o jeden. Wszystkie ciche
+ruchy zachowują ją lub zmniejszają, a także jedynie usuwają tokeny ze
+sterowania $s$. Stąd w żadnej realizacji, również z cichym prefiksem,
+wektor nie przekracza $v$, a łączna liczność nie przekracza $|s|+n+e$.
+Końcowe kasowanie $A$ wypełnia przedział. Dla $n=0$ każda rzeczywista
+odpowiedź do $(t,j)$ spełnia $j\le\delta(s,\lambda,t)$, bo dodanie
+nietkniętego $A$ daje z $n=1$ odpowiedź do $(t,j+1)$.
+
+\paragraph{Wspólny certyfikat w obu grach.}
+Na wszystkich różnych parach $p=(s,n),q=(t,m)$ przyjmujemy
+\[
+ R(p,q)=
+ \begin{cases}
+ (0,\ \min_{T:s_T\ne t_T}\min(s_T,t_T)),&s\ne t,\\
+ (1+\min(n,m),\ f(s)),&s=t,
+ \end{cases}
+ \qquad f(s)=\begin{cases}
+ 3s_C+2s_B+s_D,&s_C>0,\\ s_D,&s_C=0 .
+ \end{cases}
+\]
+Przy różnych wektorach wybieramy typ realizujący minimum i gramy
+z większej liczby jego kopii. Dla $B,C,D$ wybieramy odpowiednio
+$x,c,y$. Każda z tych liter ma jedną regułę, która zużywa token
+danego typu. Cicho nie można produkować żadnego z tych typów.
+Współrzędna nadal odróżnia strony i nowe minimum maleje.
+
+Przy równym $s$ gramy z większej liczby $A$. Jeśli $s_C>0$, gramy
+$x$ przy $s_B>0$ lub $r$ przy $s_B=0$. Gdy $s_C=0<s_D$, gramy $y$.
+Każdy z tych silnych ataków ma koszt zero na swoim wektorze docelowym,
+więc po odpowiedzi na ten sam wektor atakujący nadal ma więcej $A$,
+a mniejsza liczność nie rośnie. Odpowiadający może skasować dodatkowe
+$A$ i w ten sposób powiększyć różnicę. Funkcja $f$ maleje co najmniej o jeden.
+Jeśli $s_C=s_D=0$, gramy $A\xrightarrow a C$. Koszt na jego wektorze
+docelowym wynosi $-1$, więc zgodna odpowiedź obniża minimum.
+Odpowiedź o innym wektorze zawsze przenosi pierwszą składową $R$ do zera.
+Graf $R$ jest definiowalny w arytmetyce Presburgera (PA). Spadek
+leksykograficzny po wszystkich odpowiedziach dowodzi także, że
+wszystkie różne konfiguracje są nierównoważne.
+
+Przy zgodnych odpowiedziach ze sterowania $kB$ do $(k+1)B$ prowadzi
+słowo $ax^kry^k$ o długości $2k+2$. Każdy taki przebieg zużywa co
+najmniej jeden $A$ po stronie odpowiadającej. Z $z_n$ najpóźniej
+$(n+1)$-szy atak $a$ nie może uzyskać odpowiedzi o zgodnym wektorze.
+Do tego ataku włącznie jest $n(n+1)+1$ rund. Po pierwszej niezgodnej
+odpowiedzi potrzeba najwyżej $n+2$ dalszych rund, bo atakujący miał
+najwyżej $n+1$ wyższych tokenów i może ponawiać odpowiednią literę z $\{x,c,y\}$.
+Zatem $h_{\mathrm S}(z_n)\le n(n+1)+n+3$.
+
+\paragraph{Ile trwa wymuszenie ubytku $n$ kopii $A$.}
+Rozważmy dowolną drogę wektorów od $s=0$ z krawędziami z tabeli.
+Na każdym prefiksie niech $H$ będzie minusem sumy kosztów i niech
+$J=H-s_C$. Z teleskopowania wzoru na $\delta$ mamy
+$H=|s|-\sum e\le |s|$. Z tabeli wynikają trzy własności.
+\begin{enumerate}
+\item $H$ rośnie najwyżej o jeden. Wzrost następuje wyłącznie na
+krawędzi $a$ z $kB$ do $kB+C$. Na tej krawędzi $J$ się nie zmienia.
+\item $J$ może wzrosnąć tylko na krawędzi $r$ zaczynającej się
+przy $s_B=0$. Istotnie, jego przyrost to zmiana $s_B+s_D$ pomniejszona
+o $e$. Tylko $r$ może zwiększyć tę sumę, a przy $s_B>0$ płaci $e=1$.
+\item Na krawędzi o stałym $H$ liczba $B$ zmienia się najwyżej o jeden
+w każdą stronę. Tabela daje $t_B\le s_B+1$ i $t_C+t_D\le s_C+s_D+1$.
+Ponieważ $|t|=|s|+e\ge|s|$, druga nierówność daje $t_B\ge s_B-1$.
+\end{enumerate}
+
+Weźmy drogę, na której $H$ po raz pierwszy dochodzi do $n\ge1$.
+Wypiszmy kolejne wartości $v_1,v_2,\ldots$ wielkości $H$ tuż
+\emph{przed} krawędziami wzrostu. Mamy $v_1\le0$,
+$v_{i+1}\le v_i+1$, a ostatnia wartość to $n-1$. Dla każdego
+$j=0,\ldots,n-2$ pierwsze osiągnięcie $j+1$ w tym ciągu jest zatem
+bezpośrednio poprzedzone przez $j$. Między tymi dwiema pozycjami
+najpierw $H$ wzrasta z $j$ do $j+1$, po czym jest stałe. Po pierwszym
+ruchu liczba $B$ wynosi co najmniej $j$. Na końcu wynosi co najmniej
+$j+1$, bo obie pozycje przed wzrostem mają tylko tokeny $B$ w sterowaniu.
+W pierwszej pozycji $J=j$, w drugiej $J=j+1$. Pierwszy ruch nie zmienia
+$J$, więc po nim trzeba przejść przez stan z zerową liczbą $B$.
+Z własności 3 potrzeba po tym pierwszym ruchu co najmniej $j+(j+1)$
+kolejnych kroków.
+
+Tak wybrane odcinki są rozłączne poza ewentualnymi końcami. Dodając
+ostatnią krawędź wzrostu do $n$, otrzymujemy dolną granicę
+$1+\sum_{j=0}^{n-2}(2j+2)=n(n-1)+1$. Jest to dokładna minimalna
+długość drogi o koszcie $-n$. Osiągamy ją, wykonując bloki
+$ax^jry^j$ dla $j=0,\ldots,n-2$, a na końcu pojedyncze $a$.
+W szczególności nie istnieje osiągalny odcinek stałej długości,
+którego kolejne przesunięte powtórzenia od drugiego mają ujemny
+koszt. Powtarzanie go dawałoby drogi do kosztu co najwyżej $-n$
+o długości $O(n)$, a pierwszy krok przekraczający ten próg osiąga
+go dokładnie. W tej gramatyce wydłuża się sam odcinek między ubytkami.
+
+\paragraph{Obrona przeciw dowolnej strategii.}
+Z pary $(s,m+1),(s,m)$ przy $m\ge1$ na atak z mniejszej strony
+Duplikator może z większej skasować jeden $A$ i skopiować cały atak.
+Na atak z większej do $(t,z)$ odpowiada do $(t,\min(z,m+\delta))$.
+Jest to legalne dzięki opisowi przedziałów. Strony są potem identyczne
+albo znowu różnią się jednym $A$, a mniejsza liczność wynosi
+$m+\delta$. Dopóki jest dodatnia, Duplikator może odpowiedzieć.
+Aby od początkowej pary $z_n$ sprowadzić ją do zera, Spoiler musi
+więc rozegrać drogę o koszcie $-n$. Gra może zakończyć się brakiem
+odpowiedzi najwcześniej w kolejnej rundzie. Dla $n\ge1$ otrzymujemy
+\[
+ n(n-1)+2\ \le\ h_{\mathrm L}(z_n)\ \le\ h_{\mathrm S}(z_n)
+      \ \le\ n(n+1)+n+3 .
+\]
+Jest to dolna granica przeciw wszystkim słabym atakom z obu stron.
+
+Każda skalarna funkcja PA na tej półprostej lub jej podzbiorze PA jest
+ograniczona przez $C(1+n)$ dla pewnej stałej $C$. Wystarczy rozłożyć
+graf na skończenie wiele zbiorów liniowych. W każdym okres z zerowym
+przyrostem argumentu ma zerowy przyrost wartości przez jednowartościowość,
+a nachylenia pozostałych okresów są ograniczone. Certyfikat skalarny
+ogranicza liczbę rund przez swoją wartość powiększoną o jeden, zatem
+nie może objąć nawet nieskończonego podzbioru par $z_n$. Podany
+certyfikat dwuwymiarowy dowodzi minimalności wymiaru dwa.
+
+\paragraph{Kontrola obliczeniowa.}
+Bezpośrednie wyliczenie ścieżek $\tau^*\lambda\tau^*$ i domknięcia
+cichego dla $\lambda=\tau$ potwierdziło opis odpowiedzi dla
+$|s|\le3$, $0\le n\le3$ i $t\in\{0,\ldots,4\}^3$.
+W grafie ograniczonym do $|s|\le8$ minimalne długości dróg do
+kosztów $-1,\ldots,-8$ wyniosły kolejno
+$1,3,7,13,21,31,43,57$. Dowód minimalności powyżej obejmuje także
+drogi opuszczające to ograniczenie.
+Osobno wyliczono aproksymanty gry L wprost z reguł gramatyki.
+Dla $n=0,1,2,3$ pierwsze głębokości rozróżniające parę $z_n$
+wyniosły odpowiednio $1,4,9,16$. W tym obliczeniu na każdej
+głębokości uwzględniono wszystkie osiągalne słabe cele obu stron.
+\end{document}

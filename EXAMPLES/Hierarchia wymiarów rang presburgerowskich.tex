@@ -1,0 +1,450 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs}
+\usepackage[polish]{babel}
+\usepackage[margin=22mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\section*{Ścisła hierarchia wymiarów rang presburgerowskich}
+\phantomsection\label{wynik:hierarchia-wymiarow}
+\textbf{Twierdzenie.}
+Dla każdego $m\ge1$ istnieje gramatyka BPP na $3m+1$ typach, w której
+minimalny wymiar globalnego certyfikatu PA wynosi dokładnie $m+1$,
+zarówno w grze S, jak i w L. Wymiar $m$ nie wystarcza nawet do objęcia
+nieskończenie wielu par $z_n=((n+1)A,nA)$ jednym certyfikatem.
+Każdy typ może cicho zejść do zera, a prawe strony reguł cichych
+zawierają tylko typy niższe od przepisywanego. Wszystkie konfiguracje
+w grze są skończone.
+
+Certyfikat jest funkcją o grafie definiowalnym w arytmetyce Presburgera
+(PA), o wartościach w $\mathbb N^k$ z porządkiem leksykograficznym.
+Na każdej parze z jej dziedziny pewien atak Spoilera po każdej legalnej
+odpowiedzi pozostawia parę w dziedzinie o mniejszej wartości.
+Brak odpowiedzi kończy grę. Duplikator zawsze odpowiada słabo, a Spoiler
+atakuje silnie w S i słabo w L. Przez $h_V$ oznaczamy liczbę rund przy
+optymalnej grze w wariancie $V$, z ostatnią rundą bez odpowiedzi włącznie.
+
+\paragraph{1. Ograniczenie czasu wynikające z wymiaru.}
+Dla dowolnej gramatyki ze wskazanymi założeniami i dowolnego certyfikatu
+PA w wymiarze $k$ istnieją stałe całkowite $a,C\ge1$ takie, że
+na jego dziedzinie
+\[
+ h_V(p,q)\le T_k\bigl(C(1+|p|+|q|)\bigr),\qquad
+ T_0(x)=x+a,\qquad T_{j+1}(x)=T_j^{\,x+1}(x).
+\]
+Górny indeks przy funkcji oznacza liczbę iteracji. W szczególności
+$T_1$ jest afiniczna, $T_2$ co najwyżej wykładnicza, a $T_3$ jest
+ograniczona przez wieżę potęg o wysokości $O(x)$.
+
+Istotnie, wybierzmy dodatnią wagę tokenów $w$ malejącą na każdej
+regule cichej, przypisując kolejnym typom kolejne potęgi dostatecznie
+dużej podstawy. W jednej rundzie suma $w(p)+w(q)$ może wzrosnąć
+najwyżej o stałą, bo po każdej stronie występuje najwyżej jeden krok
+widoczny. Każda współrzędna funkcji PA jest ograniczona liniowo
+w rozmiarze argumentu. Aby to zobaczyć, rozłóżmy jej semiliniowy
+graf na zbiory liniowe. Okres o zerowej części wejściowej ma zerową
+część wyjściową przez jednowartościowość, a stosunki pozostałych
+przyrostów wyjścia do rozmiaru przyrostu wejścia mają skończone
+maksimum. Zatem po $t$ rundach wszystkie współrzędne są najwyżej
+$x+at$, gdzie $x=C(1+|p|+|q|)$ zależy od pary początkowej.
+
+Traktujmy $x+at$ jako licznik zwiększany o $a$ po każdej rundzie.
+Jeżeli na początku odcinka ma wartość $u$, a klucze w $j$
+współrzędnych ściśle maleją między kolejnymi pozycjami odcinka, to
+po policzeniu rundy wychodzącej z jego ostatniej pozycji licznik
+jest najwyżej $T_j(u)$. Dla $j=0$ odcinek ma co najwyżej jedną
+pozycję. Dla $j+1$ pierwsza współrzędna pozwala na co najwyżej $u+1$
+kolejnych bloków o stałej wartości. Wewnątrz nich stosujemy indukcję
+do pozostałych współrzędnych. Monotoniczność $T_j$ daje tezę.
+Strategia certyfikatu spełnia założenie o spadku. Ogólniejsze
+oszacowania długości kontrolowanych ciągów malejących podaje
+S.~Schmitz w pracy \href{https://arxiv.org/abs/1407.5896}
+{\emph{Complexity Bounds for Ordinal-Based Termination}}.
+
+\paragraph{2. Gramatyka.}
+Najniższym typem jest $A$. W grupie $i$, $1\le i\le m$, są typy
+$B_i,D_i$ oraz $T_i$ dla $i<m$. Grupa pierwsza zawiera dodatkowy typ
+$C$. Wewnątrz zbioru typów wyższych wybieramy dowolny porządek.
+Reguły ciche to $A\to0$ oraz $X\to A$ dla każdego wyższego typu $X$.
+Dla każdego takiego $X$ dodajemy osobną widoczną regułę $X\xrightarrow{b_X}A$.
+
+W tabeli wiersz z etykietą $\lambda$, regułą $U\to v$ i zbiorem $Z$
+oznacza zwykłe reguły BPP $U\xrightarrow{\lambda}v$ oraz
+$Y\xrightarrow{\lambda}Y+v$ dla każdego $Y\in Z$.
+Wszystkie etykiety są różne, także przy różnych indeksach.
+Nieistniejący typ $T_m$ pomijamy w zbiorach.
+Niech $u=C+\sum_{i=2}^{m}B_i$.
+\[
+\begin{array}{c|l|l}
+\text{etykieta}&U\to v& Z\\\hline
+a&A\to u&\{C\}\cup\{D_i:1\le i\le m\}\cup\{T_i:1\le i<m\}\\
+r&C\to B_1&\{B_1\}\\
+p_i\ (i<m)&B_i\to T_i&\{T_i,D_{i+1},T_{i+1}\}\\
+q_i\ (i<m)&T_i\to D_i&\{B_{i+1},T_{i+1}\}\\
+p_m&B_m\to2D_m&\varnothing\\
+y_i\ (i<m)&D_i\to B_i&\varnothing\\
+y_m&D_m\to B_m+\sum_{i<m}D_i&\varnothing
+\end{array}
+\]
+Dwa ostatnie rodzaje produkcji w ostatniej grupie odpowiadają za
+wzrost czasu. Każdy opróżniany $B_m$ daje dwa $D_m$. Powrót jednego
+$D_m$ do $B_m$ dodaje po jednym $D_i$ do każdej wcześniejszej grupy.
+
+Dla siedmiu typów ($m=2$) można prześledzić jeden przebieg bez
+zapisu rekurencyjnego. Zaczynamy od $bB_1+zB_2$ z dodatnim zapasem $A$.
+Po $a$ jest $C$ i $z+1$ kopii $B_2$. Każdego z $b$ tokenów $B_1$
+przepisujemy na $T_1$. Przed przepisaniem go na $D_1$ trzeba opróżnić
+$B_2$, a przed kolejnym $p_1$ opróżnić $D_2$. W tym celu wszystkie
+$B_2$ zamieniamy na pary $D_2$, gramy $q_1$ i każdą kopię $D_2$
+zamieniamy na $B_2+D_1$. Po ostatnim powrocie gramy $r$ i wszystkie
+$D_1$ zamieniamy na $B_1$. Przy zgodnych odpowiedziach koniec ma postać
+$b'B_1+z'B_2$, gdzie
+\[
+        z'=2^b(z+1),\qquad b'=b+1+2(2^b-1)(z+1).
+\]
+Początkowe pary liczności to $(0,0),(1,1),(6,4),(637,320)$.
+Jest to opis jednej drogi. Dolną granicę wobec wszystkich strategii
+wyprowadzamy w punktach 5 i 6.
+
+\paragraph{3. Koszt słabej krawędzi.}
+Zapis $(s,n)$ oznacza wektor $s$ liczności wyższych typów i $n$
+kopii $A$. Dla $n\ge1$ w każdym dostępnym wierszu osiągalne wektory
+docelowe to dokładnie $0\le t\le v_{\max}$ składowo. Przy ustalonym $t$
+osiągalne liczności $A$ tworzą przedział całkowity
+\[
+ [0,n+\delta(s,\lambda,t)],\qquad \delta(s,\lambda,t)=|s|-|t|+e.
+\]
+W wierszu z obecnym w $s$ typem ze zbioru $Z$ mamy
+$v_{\max}=s+v$ i $e=|v|$. Gdy takiego typu nie ma, dla $U\ne A$
+wymagamy $s_U>0$ i mamy $v_{\max}=s-U+v$, $e=|v|-1$.
+Dla $U=A$ przy pustym nośniku $s$ na $Z$ mamy
+$v_{\max}=s+u$, $e=m-1$. Krok cichy ma
+$v_{\max}=s$, $e=0$, a $b_X$ przy $s_X>0$ ma $v_{\max}=s-X$, $e=0$.
+
+Każde wskazane maksimum osiągamy jedną regułą lub pustym krokiem
+cichym. Zbędne wyższe tokeny zmieniamy na $A$. Ciche prefiksy tylko
+zmniejszają wektor wyższy, a $e$ ogranicza przyrost całkowitej
+liczby tokenów. Stąd podane maksima obowiązują dla całych słabych
+kroków. Ciche kasowanie $A$ wypełnia przedział. Przy $n=0$
+każdy rzeczywisty wynik do wektora $t$ ma co najwyżej $\delta$
+tokenów $A$, co wynika z dołożenia do ścieżki jednego nietkniętego $A$.
+
+\paragraph{4. Jawny certyfikat w wymiarze $m+1$.}
+Dla pary $p=(s,n),q=(t,l)$ o różnych wektorach wyższych bierzemy
+$(0,\ldots,0,\min_{X:s_X\ne t_X}\min(s_X,t_X))$.
+Gramy $b_X$ z większej liczby $X$ dla indeksu realizującego
+minimum. Każda odpowiedź zużywa co najmniej jednego $X$.
+
+Przy $s=t$, $n\ne l$, małe litery $b_i,d_i$ oznaczają liczby
+$B_i,D_i$ we wspólnym wektorze. Niech $g_1=s_C$,
+$g_i=s_{T_{i-1}}$ dla $2\le i\le m$. Połóżmy
+\[
+ R(p,q)=(1+\min(n,l),\Phi_1,\ldots,\Phi_m),\qquad
+ \Phi_i=\begin{cases}2g_i+b_i,&g_i>0,\\0,&g_i=0\end{cases}
+ \quad(i<m),
+\]
+\[
+ \Phi_m=(2m+2)g_m+(2m+1)\mathbf1_{g_m>0}\,b_m
+                  +m d_m+\sum_{i<m}d_i .
+\]
+Są to funkcje kawałkami liniowe o grafach PA. Atakujemy ze strony
+o większej liczbie $A$. Jeśli istnieje dodatnie $g_i$, wybieramy
+największy taki indeks.
+\begin{itemize}
+\item Gdy $b_i=0$, gramy $r$ przy $i=1$, a $q_{i-1}$ przy $i>1$.
+Maleje $g_i$ i wcześniejsze $\Phi_j$ pozostają stałe. Spadek
+$\Phi_i$ pokrywa także ewentualny przyrost $b_1$ lub $d_{i-1}$.
+\item Gdy $b_i>0$ i $i=m$, gramy $p_m$. Utrata jednego $B_m$
+i uzyskanie dwóch $D_m$ obniżają $\Phi_m$ dokładnie o jeden.
+\item Gdy $b_i>0$ i $i<m$, typów $T_i,T_{i+1}$ nie ma.
+Przy $d_{i+1}=0$ gramy $p_i$, obniżając $\Phi_i$ o jeden.
+Przy $d_{i+1}>0$ gramy $y_{i+1}$. Dodawane $B_{i+1}$ jest
+wtedy pomijane, bo $g_{i+1}=0$. Maleje $\Phi_m$ o jeden,
+również przy $i+1=m$, kiedy tracimy wagę $m$ i dopisujemy $m-1$
+tokenów we wcześniejszych grupach.
+\end{itemize}
+Gdy wszystkie $g_i$ są zerowe, gramy $y_i$ dla dowolnego $d_i>0$,
+z takim samym spadkiem $\Phi_m$. Gdy także wszystkie $d_i=0$,
+gramy $a$. Wszystkie wybrane reguły grają przy braku typów z ich $Z$.
+Na wektorze docelowym silnego ataku koszt transferów wynosi zero,
+a koszt ostatniego ataku $a$ wynosi $-1$. Przy zgodnym wektorze
+atakujący nadal ma więcej $A$. Mniejsza liczność po transferze
+nie rośnie, a po $a$ spada co najmniej o jeden. Duplikator może
+powiększyć różnicę przez dodatkowe ciche kasowanie. Przy odpowiedzi o innym wektorze pierwsza
+współrzędna staje się zerem. Są to silne ataki przeciw wszystkim
+słabym odpowiedziom. Dowodzi to zarazem, że w tej gramatyce
+bisymilarność jest identycznością.
+
+\paragraph{5. Co musi zrobić każda strategia Spoilera.}
+Na drodze wektorów od $s=0$ niech $H$ będzie minusem sumy
+dotychczasowych kosztów $\delta$. Dla każdej grupy niech $M_i$ będzie
+aktualną sumą liczności jej typów. Na każdej słabej krawędzi
+\[
+                 \Delta(M_i-H)=e-\sum_{j\ne i}\Delta M_j\ \ge\ 0 .
+\]
+Wystarczy sprawdzić maksymalny cel, bo usuwanie nadmiarowych tokenów
+nie zwiększa sumy po prawej stronie znaku minus. Dla podstawowej
+reguły $a$ każda inna grupa dostaje jeden token i $e=m-1$.
+Podstawowe transfery zachowują albo powiększają liczność swojej grupy,
+a przyrost wszystkich grup łącznie wynosi $e$. Dotyczy to także
+$p_m$ i $y_m$. Reguła z tokenu $Y\in Z$ wyłącznie dodaje $v$, o rozmiarze
+$e$. Dla $\tau,b_X$ żadna grupa nie rośnie. W szczególności $M_i\ge H$.
+Ta nierówność dla przyrostów będzie potrzebna także wtedy, gdy $H$ spada.
+
+Wielkość $H$ może wzrosnąć tylko o jeden, przez pełną regułę $a$
+ze sterowania złożonego wyłącznie z typów $B_i$. Wypiszmy kolejne
+wartości $H$ tuż przed krawędziami jego wzrostu na drodze kończącej
+się przy pierwszym $H=n$. Pierwsza wartość jest niedodatnia, ostatnia
+wynosi $n-1$, a różnica kolejnych jest najwyżej jeden.
+Dla $0\le j\le n-2$ pierwsze osiągnięcie $j+1$ w tym ciągu jest
+bezpośrednio poprzedzone przez $j$. Między tymi dwiema pozycjami
+$H$ najpierw wzrasta przez $a$, a potem jest stale równe $j+1$.
+Wybrane odcinki dla kolejnych $j$ są rozłączne poza końcami. Od końca
+odcinka dla $j$ do początku odcinka dla $j+1$ wielkość $H$ może się
+zmieniać, ale jej wartości na obu tych końcach są równe.
+Zatem żaden $M_i$ nie jest na początku następnego odcinka mniejszy
+niż na końcu poprzedniego, przez monotoniczność $M_i-H$.
+
+\emph{Wzrost na jednym takim odcinku.}
+Niech $K=\min_i M_i$ na jego początku. Po regule $a$ pozostało co
+najmniej $K$ początkowych $B_1$ i pojawił się $C$. Przed następnym
+wzrostem $H$ wszystkie $C$ muszą zniknąć. Rozpatrujemy część drogi
+do pierwszego zniknięcia ostatniego $C$. Na niej $H$ jest stałe,
+wszystkie $M_i$ są niemalejące, a do chwili usunięcia $C$ każda
+kolejna akcja $a$ ma w źródle typ ze swojego zbioru $Z$.
+Warunek $\delta=0$ wymaga więc pełnego celu $v_{\max}$ na każdej
+krawędzi tej części drogi. Dla transferu bez obecnego typu z $Z$
+jest to zamiana $U$ na $v$, którą nazywamy w tym dowodzie
+\emph{właściwym transferem}. Przy obecnym typie z $Z$ jest to jedynie
+dodanie $v$ do $s$. Cichy ruch nie zmienia wektora, a $b_X$ wymagałby
+dodatniego kosztu. W szczególności do usunięcia $C$ potrzebny jest
+właściwy $r$ przy $B_1=0$. Stąd przed nim było co najmniej $K$
+właściwych $p_1$, gdyż tylko one zmniejszają liczbę $B_1$.
+
+Dla liczb całkowitych $x\ge2$ wprowadźmy funkcje
+\[
+        S_1(x)=2x,\qquad S_{i+1}(x)=S_i^{\,x-1}(x).
+\]
+Są niemalejące i $S_i(x)\ge2x$. Pokażemy, że odcinek o początkowym
+$K\ge2$ kończy się z minimum liczności grup co najmniej $S_m(K)$.
+Dla $m=1$ wystarcza $K$ właściwych $p_1$, z których każdy dodaje
+jeden token w jedynej grupie.
+
+Niech $m\ge2$. Rozważmy przedział od źródła jednego właściwego
+$p_i$ do źródła następnego właściwego $p_i$, $i<m$, w rozpatrywanej
+części drogi. Między nimi musi zajść właściwe $q_i$, aby usunąć
+utworzony $T_i$. Na obu końcach grupa $i+1$ składa się wyłącznie
+z $B_{i+1}$, bo $p_i$ wymaga nieobecności $D_{i+1},T_{i+1}$.
+Z kolei $q_i$ wymaga, aby $B_{i+1}$ i $T_{i+1}$ były nieobecne.
+Jeśli minimum liczności grup na początku przedziału wynosi $x$,
+do tego $q_i$ potrzeba co najmniej $x$ właściwych $p_{i+1}$.
+
+Dla $i=m-1$ daje to co najmniej $x$ przepisań $B_m\to2D_m$.
+Na obu końcach przedziału liczba $D_m$ jest zerem. Dlatego potrzeba
+też co najmniej $2x$ przepisań $y_m$, które jako jedyne usuwają
+$D_m$ przy stałym $H$. Pierwsze z wymienionych ruchów dodają
+łącznie co najmniej $x$ tokenów w grupie $m$, a drugie co najmniej
+$2x$ w każdej wcześniejszej grupie. Nowe minimum wynosi co najmniej
+$S_1(x)$. Dla $i<m-1$ wspomniane $x$ wystąpień $p_{i+1}$
+wyznacza co najmniej $x-1$ rozłącznych przedziałów następnego poziomu.
+Indukcja w dół od $m-1$ daje na przedziale poziomu $i$ końcowe
+minimum co najmniej $S_{m-i}(x)$. Istotne jest, że każde kolejne
+oszacowanie zaczyna się już od powiększonego minimum. Na całym
+odcinku co najmniej $K$ wystąpień $p_1$ daje $K-1$ takich przedziałów.
+Otrzymujemy zapowiedziane $S_{m-1}^{\,K-1}(K)=S_m(K)$.
+
+\emph{Porównanie z wymiarem $m$.}
+Ustalmy $x=\lfloor n/2\rfloor\ge2$. Na początku odcinka dla $j=x$
+mamy $M_i\ge H=x$. Po wszystkich odcinkach $j=x,\ldots,n-2$
+otrzymujemy sterowanie z
+\[
+                   \min_i M_i\ \ge\ S_m^{\,n-1-x}(x).
+\]
+Ponieważ w pojedynczym słabym kroku przyrost grupy jest ograniczony
+przez stałą gramatyki $D\ge1$, sama droga ze sterowania zerowego
+musi mieć długość co najmniej $D^{-1}S_m^{\,n-1-x}(x)$.
+
+Ta długość przekracza dla dużych $n$ każdą granicę $T_m(C'(1+n))$
+z punktu 1, przy dowolnych stałych $a,C'$. Oto szczegóły porównania.
+Dla ustalonego $j\ge1$ i dostatecznie dużego $u$ mamy
+$T_j(u)\le S_j^{c_j}(u)$ dla pewnej stałej całkowitej $c_j$.
+Dla $j=1$ wielokrotne podwajanie dominuje funkcję afiniczną $T_1$.
+W kroku indukcji wystarczy zdominować $c_j(u+1)$ iteracji $S_j$.
+Dwukrotna iteracja $S_{j+1}$ stosuje $S_j$ dokładnie
+$(u-1)+(S_{j+1}(u)-1)$ razy. To wystarcza, bo
+$S_{j+1}(u)\ge 2^{u-1}u$. Dalej stała liczba iteracji $S_m$
+podnosi $x$ co najmniej do $C'(1+n)$, a kolejna stała liczba
+pochłania czynnik $D$. W dolnej granicy liczba iteracji $n-1-x$
+rośnie bez ograniczenia.
+
+\paragraph{6. Strategia Duplikatora i minimalność.}
+W parze o wspólnym $s$ i licznościach $l+1,l$ typu $A$, $l\ge1$,
+atak z mniejszej strony można odtworzyć z większej po skasowaniu
+jednego $A$, wyrównując stany. Na atak z większej do $(t,z)$
+Duplikator odpowiada do $(t,\min(z,l+\delta))$ z kosztem krawędzi
+wyznaczonym przez etykietę oraz $s,t$. Przedziały z punktu 3
+gwarantują legalność. Wyniki są identyczne albo znów różnią się
+jednym $A$, a mniejsza liczność wynosi $l+\delta$. Strategia może
+więc przegrać od $z_n$ dopiero po drodze, na której $H$ po raz
+pierwszy osiągnęło $n$. W szczególności dolna granica z punktu 5
+obowiązuje wobec dowolnych słabych ataków z obu stron.
+Przeczy ograniczeniu narzucanemu przez dowolny certyfikat w wymiarze
+$m$ na nieskończenie wielu $z_n$. Mniejsze wymiary wykluczamy,
+dopisując zera. Certyfikat z punktu 4 ma wymiar $m+1$, co kończy dowód.
+
+\textbf{Pierwsze dwa przypadki.}
+Dla $m=1$ otrzymujemy nową czterotypową gramatykę wymagającą dwóch
+współrzędnych. Z $jB_1$ przy zgodnych odpowiedziach pełny przebieg
+$a\,p_1^j r\,y_1^{2j}$ prowadzi do $(2j+1)B_1$. Dokładny rząd
+czasu na osi to $\Theta(2^n)$. Dolną granicę można sprawdzić bez
+indukcji po liczbie grup. Nazwijmy wektor $bB_1$ czystym. Przy każdej
+wizycie w czystym wektorze na drodze od zera zachodzi
+\[
+                b\ \ge\ 2^H-1 \qquad (H\ge0).
+\]
+Początkowo $H=b=0$. Między kolejnymi czystymi wizytami $H$ może
+wzrosnąć tylko w pierwszym kroku, najwyżej o jeden. Jeśli poziomy
+na końcach spełniają $0\le H'\le H$, monotoniczność $M_1-H$ daje
+$b'\ge b-(H-H')\ge2^{H'}-1$. Ostatnia nierówność wynika stąd, że
+przyrost $2^j$ na jednym kroku jest co najmniej jednostkowy dla $j\ge0$.
+Przy $H'=0$ teza wynika też wprost z $b'\ge0$.
+
+Jeśli $H'=H+1>0$, pierwszy krok to $a$ z $bB_1$ do $bB_1+C$.
+Wszystkie dalsze kroki aż do następnej czystej wizyty mają koszt zero.
+Do pierwszego usunięcia ostatniego $C$ potrzeba $r$ przy $B_1=0$.
+Istotnie, przy obecnym $C$ ruch $a$ o koszcie zero dodaje $C$,
+a $r$ przy obecnym $B_1$ dodaje $B_1$ i zachowuje $C$.
+Ciche usunięcie $C$ lub użycie jego prywatnej litery kosztuje
+co najmniej jeden. Do opróżnienia początkowych $b$ kopii $B_1$
+potrzeba zatem co najmniej $b$ ruchów $p_1$. Każdy zastępuje
+$B_1$ przez $2D_1$ i powiększa $M_1$ o jeden. Na krokach o koszcie
+zero $M_1$ nie maleje, więc $b'\ge 2b+1\ge2^{H'}-1$.
+To kończy indukcję po czystych wizytach, również dla dróg,
+które przejściowo tracą poziom. Bezpośrednio przed pierwszym $H=n$
+wektor jest czysty i $H=n-1$. Potrzeba więc co najmniej
+$2^{n-1}-1$ kopii $B_1$, a w słabej rundzie przybywa ich najwyżej jedna.
+W drugą stronę opisane przebiegi dają ciąg $b_0=0$,
+$b_{j+1}=2b_j+1$ i kosztują po $3b_j+2$ rund. Najpóźniej przy
+$(n+1)$-szym $a$ zgodna odpowiedź staje się niemożliwa. Od pierwszej
+niezgodnej odpowiedzi potrzeba jeszcze najwyżej $O(2^n)$ rund
+z prywatną literą. Dla $m=2$ siedem typów wymaga dokładnie trzech
+współrzędnych. Ponieważ $S_2(x)=2^{x-1}x\ge2^x$ dla $x\ge2$,
+dolna granica zawiera wieżę potęg o wysokości liniowej w $n$.
+Certyfikat trójwymiarowy i punkt 1 dają także górne ograniczenie
+wieżowe o wysokości $O(n)$.
+
+\paragraph{Ograniczenie długości prawych stron.}
+Ta sama hierarchia minimalnych wymiarów występuje także w klasie,
+w której reguła widoczna zwraca najwyżej jeden token, a cicha
+najwyżej dwa. Zwiększamy tutaj liczbę typów. Każdą długą prawą stronę
+reguły widocznej zastępujemy jednym świeżym tokenem. Jego jedyne reguły
+rozwijają go cicho według ustalonego drzewa binarnego do pierwotnego
+multizbioru. Każdy świeży typ ma jedną regułę, a rodzica umieszczamy
+w porządku powyżej jego dzieci.
+
+Niech $e(p)$ oznacza pełne rozwinięcie wszystkich nowych tokenów.
+Odwzorowanie $e$ jest addytywne. Każdy słaby krok nowej gramatyki
+rzutuje się na słaby krok o tej samej etykiecie w pierwotnej, bo
+rozwijanie nie zmienia $e$. Odwrotnie, z każdego $p$ można cicho
+otrzymać $e(p)$ i wykonać każdy pierwotny słaby krok, rozwijając
+nowe tokeny bezpośrednio po ich wytworzeniu. W L daje to dokładnie
+te same klasy słabych celów oraz te same wysokości na starych parach.
+Rangę w L podnosimy przez złożenie z $e$ na obu stronach, a istnienie
+rangi tego samego wymiaru w S daje twierdzenie o przejściu L--S
+z notatki \emph{Hipotezy o randze presburgerowskiej} (H6).
+Dolna granica w L obowiązuje także w S.
+
+\paragraph{Jednostajna granica liczby rund.}
+Przy zmiennej gramatyce nie istnieje funkcja pierwotnie rekurencyjna
+$P(|G|,|p|+|q|)$ ograniczająca czas gry na wszystkich parach
+nierównoważnych. Aby to wyprowadzić, dla każdej funkcji pierwotnie
+rekurencyjnej $f$ zauważmy, że istnieją stałe $j,c$ takie, że
+$f(\vec n)\le S_j^c(x)$ dla wszystkich dostatecznie dużych $x$
+i wszystkich argumentów $\vec n\le x$. Funkcje początkowe ogranicza
+$2x$. Przy złożeniu wybieramy największy z użytych indeksów $j$
+i dodajemy stałe liczby iteracji. W rekursji pierwotnej wykonujemy
+co najwyżej $x$ kroków, więc wystarcza $S_j^{c(x+1)}(x)$
+dla odpowiedniej stałej $c$. Jak w punkcie 5, tę funkcję ogranicza
+$S_{j+1}^2(x)$. Indukcja obejmuje wszystkie definicje pierwotnie
+rekurencyjne. Gdyby takie $P$ istniało, weźmy jego $j$ i ustalmy
+gramatykę z konstrukcji dla $m=j$. Jej rozmiar jest teraz stały.
+Na $z_n$ dolna granica z punktu 5 przewyższa $S_j^c(2n+1)$ dla
+dużych $n$, wbrew wyborowi $P$. Wniosek dotyczy liczby rund w grze.
+
+\paragraph{Granica czasu dla jednej ustalonej gramatyki.}
+Dla każdego ustalonego $G$ z założeń twierdzenia istnieje funkcja
+pierwotnie rekurencyjna $P_G$, która ogranicza $h_{\mathrm L}(p,q)$
+i $h_{\mathrm S}(p,q)$ przez $P_G(|p|+|q|)$ na parach nierównoważnych.
+Dlatego próba zrealizowania całej poprzedniej hierarchii w jednej
+gramatyce przez dolną granicę czasu przewyższającą każdą taką funkcję
+nie może się powieść.
+
+W grze L niech $\sim_j$ oznacza przeżycie $j$ rund. Każda $\sim_j$
+jest relacją równoważności i kongruencją dla dodawania kontekstu.
+Równoważność wynika z porównania zbiorów klas słabych celów dla
+każdej etykiety, a kongruencja przez indukcję po $j$ i rozdzielenie
+ruchu na potomków procesu i kontekstu. Wszystkie wysokości na parach
+nierównoważnych są skończone, bo z każdego skończonego źródła zbiór
+słabych celów jest skończony. Jeśli bieżąca wysokość wynosi $t>1$,
+wybierzmy optymalny atak i odpowiedź o wysokości $t-1$.
+
+Zachowując tę wysokość, możemy usunąć dominowanie wcześniejszych
+par w porządku składowym. Przypuśćmy, że wcześniejszą parą jest
+$(u,v)$, a nową $(u+s,v+s')$ o wysokości $j$ mniejszej niż wysokość
+$(u,v)$. Mamy $u\sim_j v$. Zatem przez kongruencję możemy zastąpić
+w nowej parze jeden z wektorów $u,v$ drugim. Przynależność nowej
+pary do $\sim_{j-1}$ i dopełnienia $\sim_j$ zostaje zachowana
+przez przechodniość, więc wysokość nadal wynosi $j$. Jest to
+podstawienie z lematów 4--6 pracy
+\href{https://csetzer.github.io/articles/csl2006BisimulationApproximants.pdf}
+{Harwooda, Mollera i Setzera}.
+
+Przy każdym podstawieniu zastępujemy większy z $u,v$ mniejszym,
+porównując najpierw wagę $w$ z punktu 1, a przy remisie
+leksykograficznie wektory. Są one różne, gdyż para $(u,v)$ jest
+wygrywająca. Dla pary $(p,q)$ ściśle maleje wówczas klucz
+$(w(p)+w(q),p+q)$ w porządku leksykograficznym. Po skończenie wielu
+podstawieniach nowa para nie dominuje żadnej wcześniejszej. Od niej
+wykonujemy kolejny optymalny ruch gry. W ten sposób otrzymujemy ciąg
+długości $h_{\mathrm L}(p_0,q_0)$ w $\mathbb N^{2d}$, w którym
+żaden wyraz nie dominuje wcześniejszego. Łączna waga jego $i$-tego
+wyrazu (numerując od zera) jest co najwyżej $w(p_0)+w(q_0)+ci$:
+w jednej rundzie przybywa najwyżej stała $c$, a podstawienie
+nie zwiększa wagi. Przy ustalonym $2d$ twierdzenie o długości
+takich liniowo kontrolowanych ciągów daje ograniczenie pierwotnie
+rekurencyjne w rozmiarze początkowym
+(\href{https://arxiv.org/abs/1007.2989}{Figueira i in., twierdzenie o długości, prop.~5.2}).
+
+W S realizujemy każdy wybrany atak L jako jego kolejne kroki silne.
+Odpowiedzi po złożeniu tworzą jedną odpowiedź L, więc wystarcza
+co najwyżej $h_{\mathrm L}(p_0,q_0)$ takich ataków. Pusty atak cichy
+nie wymusza spadku. Przed $i$-tym atakiem łączna waga wzrosła
+co najwyżej o $c(i-1)$, a długość jego realizacji jest ograniczona
+liniowo w tej wadze: krok widoczny występuje najwyżej raz i każdy
+krok cichy zmniejsza wagę. Otrzymujemy granicę pierwotnie rekurencyjną
+także w S. Podstawienia w tym dowodzie korzystają z wcześniejszych par.
+Uzyskane ograniczenie czasu pozostawia otwarte istnienie rangi PA
+określonej na bieżącej pozycji.
+
+\paragraph{Kontrola obliczeniowa.}
+Bezpośrednie wyliczenie ścieżek z cichym prefiksem i sufiksem
+potwierdziło opis słabych celów dla $1\le m\le4$, $|s|\le2$ oraz
+$0\le n\le2$. Dla źródła z zerem $A$ sprawdzono zawieranie
+z punktu 3. Osobno dla $1\le m\le6$ sprawdzenie w arytmetyce
+liniowej potwierdziło spadek wektora $(\Phi_1,\ldots,\Phi_m)$
+we wszystkich przypadkach transferów przy zgodnym sterowaniu docelowym,
+bez ograniczenia liczności tokenów. Dowód ogólny znajduje się w punkcie 4.
+Osobne wyliczenie aproksymantów gry L z reguł dla $m=1$,
+z uwzględnieniem wszystkich słabych celów, dało
+$h_{\mathrm L}(z_0)=1$, $h_{\mathrm L}(z_1)=4$, $h_{\mathrm L}(z_2)=11$.
+
+\textbf{Zakres wyniku.}
+Nie istnieje jeden wymiar wystarczający wszystkim gramatykom.
+Każdy z podanych przykładów ma mimo to skończony, jawnie osiągany
+wymiar. Pytanie, czy taki wymiar istnieje dla każdej indywidualnej
+gramatyki ze wspólnych założeń, pozostaje otwarte.
+\end{document}

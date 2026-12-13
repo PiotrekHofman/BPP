@@ -1,0 +1,504 @@
+% !TeX encoding = UTF-8
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[polish]{babel}
+\usepackage[margin=23mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\newtheorem{twierdzenie}{Twierdzenie}
+\newcommand{\Post}{\operatorname{Post}}
+\begin{document}
+\section*{Jedno wspólne słowo w zwykłym BPP}
+
+Niech $\Post_v(S)$ oznacza zbiór konfiguracji osiągalnych z $S$
+po ciągu o widocznym słowie $v$, z dowolnymi cichymi krokami również
+na początku i na końcu. Rozważamy próbę redukcji, w której świadkiem
+jest całe słowo, a po jego ustaleniu porównujemy wszystkie możliwe
+wyniki obu stron.
+
+\begin{twierdzenie}
+Dla danej gramatyki BPP, skończonych konfiguracji $P,Q$, alfabetu
+$\Sigma$ i etykiety $\#\notin\Sigma$ nierozstrzygalne jest pytanie
+\[
+       \exists w\in\Sigma^+\quad \Post_{w\#}(P)=\Post_{w\#}(Q).
+\]
+Wystarczają dwie litery wejściowe. W konstrukcji dla każdego $w$
+oba zbiory są skończonymi przedziałami liczności jednego typu $Z$.
+Twierdzenie zachodzi również przy porównaniu zbiorów klas słabej
+bisymilarności. Wszystkie typy można cicho skasować, a ciche reguły
+mogą mieć wyłącznie typy niższe na prawej stronie.
+\end{twierdzenie}
+\begin{proof}
+W automacie max-plus o wagach całkowitych wartością $V(w)$ jest
+największa suma wag w akceptującym przebiegu dla $w$. Przy braku
+takiego przebiegu $V(w)=-\infty$. Pytanie, czy $V(w)\ge0$ dla
+wszystkich niepustych słów, jest nierozstrzygalne już nad alfabetem
+dwuliterowym i dla wag $-1,1$. Korzystamy z twierdzenia 2 pracy
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2017.19}{Daviaud, Guillona
+i Merleta, \emph{Comparison of Max-Plus Automata and Joint Spectral
+Radius of Tropical Matrices}}. Wystarczy zredukować do naszego
+problemu pytanie dopełniające.
+
+W BPP mamy typ $S_i$ dla każdego stanu automatu. Przejściu z $i$
+do $j$ po literze $x$ o wadze $\ell$ odpowiada produkcja
+\[
+       S_i\xrightarrow{x}S_j+(1+\ell)Z .
+\]
+Ze stanu akceptującego dodajemy $S_i\xrightarrow{\#}Z$.
+Typ $Q$ ma dla każdej litery $x\in\Sigma$ regułę
+$Q\xrightarrow{x}Q+Z$ i regułę $Q\xrightarrow{\#}0$.
+Świeży $P$ ma ciche przejście do $Q$ oraz do każdego początkowego
+$S_i$. Dla każdego typu dodajemy ciche kasowanie. Dla $Z$ dodajemy
+ponadto $Z\xrightarrow{a}0$ z nową literą $a$.
+W porządku typów umieszczamy $P$ nad wszystkimi $S_i$ i $Q$.
+Kasowanie typu sterującego przed $\#$ uniemożliwia już wykonanie
+$\#$, więc nie dodaje ścieżek do rozważanych zbiorów.
+
+Niech $n=|w|$. Z gałęzi $Q$ maksymalny wynik po $w\#$ wynosi $nZ$.
+W gałęzi automatu dokładnie jeden token sterujący czyta słowo.
+Jeżeli suma wag przebiegu wynosi $s$, to przy zachowaniu wszystkich
+tokenów otrzymujemy $(n+s+1)Z$. Ciche kasowanie $Z$ daje wszystkie
+mniejsze wyniki. Stąd
+\[
+\begin{aligned}
+ \Post_{w\#}(Q)&=\{jZ:0\le j\le n\},\\
+ \Post_{w\#}(P)&=\{jZ:0\le j\le\max(n,\,n+1+V(w))\}.
+\end{aligned}
+\]
+Równość zachodzi dokładnie dla $V(w)<0$, w tym dla $V(w)=-\infty$.
+Różne liczności $Z$ należą do różnych klas, ponieważ z $jZ$ można
+wykonać dokładnie do $j$ kolejnych widocznych $a$. Przejście do
+zbiorów klas zachowuje zatem tę równoważność.
+\end{proof}
+
+Dodatkowo sprawdziliśmy obie formuły na 24 małych automatach dla
+wszystkich niepustych słów binarnych długości do czterech. Dla każdej
+z 720 par automat--słowo wyliczono bez obcinania osobno przebiegi
+ważone i słabe cele wynikające z reguł BPP. Kontrola obejmowała
+także słowa bez akceptującego przebiegu.
+
+\paragraph{Luka w przejściu do słabej bisymilarności.}
+W powyższym problemie wybór $w$ poprzedza wybór każdego z przebiegów
+automatu. W grze bisymulacyjnej wybory następują po jednej literze,
+a obaj gracze widzą aktualną konfigurację. Rozpatrzmy już dwa słowa
+$00$ i $01$. Po pierwszym $0$ automat może z wagą zero wybrać $U$
+lub $V$. W $U$ ostatnie litery $0,1$ mają odpowiednio wagi $0,-1$,
+a w $V$ wagi $-1,0$. Oba końce są akceptujące. Każde z dwóch słów
+ma przebieg o sumie zero. Jeżeli jednak gracz wybiera ostatnią
+literę dopiero po zobaczeniu $U$ lub $V$, zawsze może wymusić sumę
+$-1$. Ta rozbieżność zachodzi nawet w skończonym przykładzie.
+Do redukcji potrzebny byłby mechanizm związania gracza jednym słowem
+przy zachowaniu wszystkich przebiegów przeciwnika.
+
+Problem pozostaje przy dowolnym ustalonym wyprzedzeniu odczytu.
+Dodajmy w $U$ i $V$ pętle o wadze zero na świeżej literze $t$.
+Dla słów $0t^m0$ i $0t^m1$ optymalne pierwsze wybory wciąż są
+przeciwne. Dla dowolnego wyprzedzenia można wybrać $m$ większe,
+więc rozstrzygającej litery nie widać w chwili wyboru pierwszej
+gałęzi. To sprawdza również próbę naprawienia protokołu przez
+przesunięcie ujawnienia wyboru o stałą liczbę ruchów.
+
+Prosta próba ukrycia liter również zmienia warunek. Weźmy automat,
+w którym na $0$ i $1$ pozostajemy w jedynym stanie początkowym
+i akceptującym, z wagą $+1$ na obu literach. Zbiory końców różnią
+się dla każdego niepustego $w$. Po ukryciu liter $Q$ może przed
+$\#$ wykonać dowolnie wiele cichych generacji $Z$, więc jego słabe
+cele po $\#$ to wszystkie $jZ$. Tak samo jest dla $P$. Porównanie
+sum zbiorów wyników po różnych słowach utraciło informację, że
+świadek miał być wspólny dla obu stron.
+
+Ogólniej, gdyby prefiks konstruowany z instancji wybierał dane do
+weryfikacji za pomocą jednego słabego kroku, rodzina jego wyników
+byłaby efektywnie semiliniowa (efektywna definiowalność kroków BPP,
+\href{https://arxiv.org/abs/1208.2751}{Hofman i Totzke}).
+Gdyby następnie cała weryfikacja polegała na sprawdzeniu formuły
+Presburgera na tych danych, istnienie dobrego wyniku rozstrzygałoby
+się w tej arytmetyce. W szczególności nie wystarczy zastąpienie całego
+słowa cichym wyborem dwóch liczb i końcowym porównaniem ich równości.
+
+\section*{Sprawdzanie świadectwa po jednym wierszu}
+Można próbować uniknąć wyboru całego przebiegu automatu przez
+przeciwnika. Po prefiksie długości $t$ niech $J_t$ będzie zbiorem
+osiągalnych stanów. Dla $i\in J_t$ chcemy poświadczyć górną granicę
+$U_t(i)$ przesuniętej o $t$ wartości najlepszej ścieżki do $i$.
+Na początku $J_0$ jest zbiorem stanów początkowych i $U_0(i)=0$.
+Po literze $x$ zbiór $J_{t+1}$ wyznacza zwykły skończony automat
+podzbiorowy. Wystarczy spełnić warunki
+\[
+ U_{t+1}(j)=U_t(i)+1+\ell+s_{t,i,x,j},\qquad s_{t,i,x,j}\ge0,
+\]
+dla każdej krawędzi $i\xrightarrow{x,\ell}j$ z $i\in J_t$ (osobne
+$s$ dla każdej krawędzi). Na końcu żądamy $U_n(j)<n$ we wszystkich
+osiągalnych stanach akceptujących. Indukcja pokazuje, że każde takie
+świadectwo daje $V(w)<0$. Odwrotnie, dla $V(w)<0$ wystarczy wziąć
+dokładne maksima. Są one w przedziale $[0,2t]$, więc prawidłowy
+wiersz wymaga jedynie skończonej liczby liniowo rosnących liczników.
+Warunki końcowe także można zapisać jako równości z dodatkową
+nieujemną zmienną.
+
+W abstrakcyjnym protokole Duplikator zobowiązuje się do skończonej
+długości, a następnie podaje literę, nowy wiersz i uzupełnienia $s$.
+Spoiler może sprawdzić jedną równość i zakończyć test albo przejść do
+następnego wiersza. Jeśli na gałęzi bez sprawdzania model wymusza
+podaną długość i zachowuje zadeklarowane liczby, wzdłuż tej jednej
+gałęzi powstaje wspólne słowo. Nie trzeba wtedy zgadywać jednej
+akceptującej ścieżki. Wcielenie tych warunków w reguły gry wymaga
+ochrony danych przy przechodzeniu między wierszami.
+
+\paragraph{Jedną wybraną sumę można sprawdzić w zwykłym BPP.}
+Niech typ $D_I$, dla zbioru indeksów $I$, ma reguły
+$D_I\xrightarrow{a_i}0$ dla $i\in I$ oraz $D_I\xrightarrow{\tau}0$.
+Niech $H_e$ ma dokładnie pętle na wszystkich $a_i$ dla $i\ne e$.
+Dla multizbioru danych $p$ oznaczmy $c_e(p)=\sum_{I:e\in I}p_{D_I}$.
+Wtedy
+\[
+ H_e+p\ \approx\ H_e+q\quad\Longleftrightarrow\quad c_e(p)=c_e(q).
+\]
+Maksymalna długość $a_e^*$ wynosi $c_e$. Przy równych sumach
+atak $a_e$ dopasowujemy zużyciem dowolnego liczonego tokenu, a przy
+innej literze można wykonać pętlę i cicho usunąć jeden liczony token,
+jeśli tak zrobił przeciwnik. Zmianę sumy po kroku cichym odtwarzamy
+przez skasowanie lub postój. Są to wszystkie silne ataki.
+
+\paragraph{Kontrprzykład dla odczytu przed wyborem równania.}
+Niech $U$ ma przejścia $U\xrightarrow{c_e}H_e$ dla $e=1,2$ oraz
+pętle na $a_1,a_2$. Porównajmy
+$U+D_{\{1,2\}}$ z $U+D_{\{1\}}+D_{\{2\}}$.
+Obie zadeklarowane sumy są równe po obu stronach. Spoiler może
+jednak najpierw zużyć prawy $D_{\{1\}}$ przez $a_1$. Lewa strona
+może po słabej odpowiedzi mieć tylko $U$ lub $U+D_{\{1,2\}}$.
+W pierwszym przypadku Spoiler wybiera $c_2$ z prawej i gra $a_2$.
+W drugim wybiera $c_1$ z lewej i gra $a_1$. Duplikator nie może
+odpowiedzieć na ostatni ruch. Konstrukcja pojedynczego odczytu
+jest więc poprawna po wyborze równania, ale jej złożenie w podany
+sposób odrzuca poprawny wiersz.
+
+\paragraph{Naprawa odczytu wielu równań z jednego wiersza.}
+Przyjmijmy teraz $D_{\varnothing}=0$. Dla każdego $i\in I$
+zmieńmy regułę odczytu na $D_I\xrightarrow{a_i}D_{I\setminus\{i\}}$.
+Analogicznie dopuszczamy ciche usunięcie pojedynczego indeksu
+$D_I\xrightarrow{\tau}D_{I\setminus\{i\}}$. Wektor $(c_i(p))_i$
+całkowicie wyznacza klasę $p$. Każdy odczyt $a_i$ odejmuje jedynie
+jedność na współrzędnej $i$ i jest możliwy zawsze, gdy $c_i(p)>0$.
+To samo dotyczy cichego usunięcia wybranego indeksu, więc równość
+wektorów jest bisymulacją. Nierówność współrzędnej $i$ rozpoznaje
+$a_i^*$. W szczególności $D_{\{1,2\}}\approx D_{\{1\}}+D_{\{2\}}$,
+także w kontekście $U$. Wcześniejszy kontratak został w ten sposób
+usunięty. Jedną zadeklarowaną wartość można w chwili generowania
+przypisać do kilku równań i sprawdzać równość już zapisanych sum.
+
+\paragraph{Dlaczego kolejny wybór liczby wymaga nowej konstrukcji.}
+Zastosujmy poprzedni mechanizm egzystencjalny do pozycji, w której
+strony przechowują już różne dane. Weźmy $Z\xrightarrow{a}0$,
+$Z\xrightarrow{\tau}0$, $W\xrightarrow{\tau}0$ oraz
+\[
+ X\xrightarrow{\tau}Y,\qquad X\xrightarrow{b}0,\qquad
+ Y\xrightarrow{\tau}Y+W,\qquad Y\xrightarrow{b} Z .
+\]
+Można dodać obu typom $X,Y$ pętle na $a$. W parze $(X+Z,Y)$
+wyróżniony atak $X+Z\xrightarrow{b}Z$ uzyskuje odpowiedź do
+identycznej konfiguracji. Spoiler może jednak zagrać
+$X+Z\xrightarrow{\tau}Y+Z$. Każda cicha odpowiedź z $Y$ ma postać
+$Y+jW$, a po następnym ataku $Y+Z\xrightarrow{b}2Z$ prawa strona
+może mieć co najwyżej jeden $Z$. Dwa kolejne $a$ kończą grę.
+W pierwotnej konstrukcji ruch $X\xrightarrow{\tau}Y$ umożliwiał
+kopiowanie z identycznych konfiguracji. Przy różnych danych nawet
+poprawny świadek dla głównego ataku nie wystarcza do bisymilarności.
+Do dowodu nierozstrzygalności brakuje protokołu, który pozwala
+wprowadzać kolejne wiersze z różnymi danymi po stronach, zachowuje
+ograniczenia poprzedniego wiersza i wymusza zadeklarowane skończone
+zakończenie.
+
+\section*{Sprawdzenie drugiej konstrukcji na kafelkach Posta}
+Zbudujmy oddzielną gramatykę bez reguł cichych na typach $K,A,B$,
+z początkiem $K+A$ i produkcjami
+\[
+ A\xrightarrow{x}2B,\qquad B\xrightarrow{y}A,\qquad
+ K\xrightarrow{e_0}K,\qquad K\xrightarrow{e_1}K+A,\qquad
+ A\xrightarrow{a}0,\qquad B\xrightarrow{a}0 .
+\]
+Do bitu $b$ przypisujemy język regularny $\Gamma(b)=x^*y^*e_b$,
+a do słowa bitów konkatenację tych języków. Jeśli przed fazą mamy
+łącznie $s$ tokenów $A,B$, po fazie jest ich najwyżej $2s+b$.
+W części $x^*$ przepisać można jedynie tokeny $A$ obecne na jej
+początku. Część $y^*$ zachowuje sumę. Na początku są same $A$
+poza $K$, a maksimum osiągamy znowu z samymi $A$, przepisując
+wszystkie $A$ na $2B$, a następnie wszystkie $B$ na $A$.
+Maksymalna liczba kolejnych $a$ po schemacie $\Gamma(u)$ wynosi
+więc dokładnie $C(u)$, gdzie $C(\varepsilon)=1$ i $C(ub)=2C(u)+b$.
+Jest to wartość binarna słowa $1u$, więc kod pamięta zera wiodące
+i kolejność liter. Przykładowo $C(01)=5$, $C(10)=6$.
+
+Dla kafelków $(u_i,v_i)$ problem Posta pyta, czy dla wspólnego
+niepustego ciągu indeksów $w$ słowa $u_w,v_w$ są równe.
+Można użyć alfabetu binarnego, kodując symbole blokami tej samej
+długości. W powyższej jednej ustalonej gramatyce równość $u_w=v_w$
+jest równoważna równości zbiorów długości końcowego odczytu po
+$\Gamma(u_w)$ i $\Gamma(v_w)$. Stąd wybór $w$ w tym zewnętrznym
+protokole jest nierozstrzygalny. Źródłem jest
+\href{https://cburdine.github.io/files/Post_Correspondence_Paper_1946.pdf}
+{twierdzenie Posta}. Jeśli zamienimy $x,y$ na $\tau$, już przed
+pierwszym bitem istnieje cykl $A\to2B\to A+B\to2A$.
+Można go powielać i osiągać nieograniczone długości odczytu bez
+zapisu któregokolwiek bitu. To konkretna niepoprawna próba ukrycia
+zewnętrznych faz w zwykłej słabej grze.
+
+Sprawdziliśmy także zastąpienie pełnej historii skończoną pamięcią
+o kolejności oraz dokładnymi licznościami liter. Weźmy $u=01,v=10$
+i dwa kafelki $(u,u^2),(v^2,v)$. Nie ma rozwiązania problemu
+Posta: traktując $u,v$ jako różne bloki równej długości, pierwsza
+seria identycznych indeksów ma po stronach długości $m$ i $2m$.
+Przy końcu słowa różnią się długości, a przy zmianie indeksu
+wypadają różne bloki na tej samej pozycji. Tymczasem dla każdego
+morfizmu $\varphi$ do skończonego monoidu można dobrać $m\ge1$ tak,
+by zarówno $\varphi(u)^m$, jak i $\varphi(v)^m$ były idempotentne
+(wystarczy wspólna dostatecznie duża wielokrotność okresów potęg).
+Na historii $1^m2^m$ słowa $u^m v^{2m}$ i $u^{2m}v^m$ mają więc
+takie same obrazy. Mają też dokładnie tyle samo zer i jedynek.
+Dowolna skończona rodzina takich testów redukuje się do jednego
+morfizmu w monoid iloczynowy. Pozostaje zatem ten sam problem
+zależności świadka od wybranego testu.
+
+\section*{Jedna gramatyka i wejście na prostej}
+\begin{twierdzenie}
+Istnieją jedna zwykła skończona gramatyka BPP, skończony alfabet wejściowy
+$\Sigma$, stałe typy $P,Q,Z$ i znacznik $\#\notin\Sigma$, dla których zbiór
+\[
+ K=\{n\in\mathbb N:\ \exists w\in\Sigma^+\quad
+        \Post_{w\#}(P+2nZ)=\Post_{w\#}(Q)\}
+\]
+jest zupełny wśród zbiorów rekurencyjnie przeliczalnych względem redukcji
+wielu do jednego. To samo zachodzi dla równości zbiorów klas słabej
+bisymilarności. W obu przypadkach każdy wynik ma postać $jZ$.
+\end{twierdzenie}
+\begin{proof}
+Ustalmy deterministyczną uniwersalną maszynę dwulicznikową $U$, której
+zbiór wejść $k$ prowadzących do zatrzymania z licznikami $(k,0)$ jest
+zupełny rekurencyjnie przeliczalny. Dopuszczamy zwykłe efektywne
+kodowanie programu i danych w $k$. Tego modelu wejścia używają
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2017.19}{Daviaud, Guillon
+i Merlet, rozdziały 3 i 5}. Używamy osobnej litery dla każdej krawędzi
+programu oraz świeżych liter $c,d$. Słowo o poprawnej składni ma postać
+$c^k d u$, gdzie $u$ opisuje ścieżkę w skończonym grafie sterowania
+od początku do zatrzymania. Skończony automat sprawdza tu jedynie stany
+i identyfikatory krawędzi. Każda krawędź zmienia dany licznik o
+$-1,0$ lub $1$. Krawędź gałęzi zerowej ma zmianę $0$.
+
+Zbudujmy jeden automat max-plus $M$ o wagach $-1,0,1$. Gałąź
+rozpoznająca dopełnienie poprawnej składni ma wszędzie wagę $0$.
+Gałąź domyślna akceptuje dokładnie słowa poprawne składniowo z wartością
+$-1$ (waga na literze $d$). Niech $C_j(t)$ oznacza wartość licznika
+$j$ po $t$ krawędziach $u$, obliczoną nad liczbami całkowitymi.
+Pozostałe gałęzie, ograniczone iloczynem z automatem poprawnej składni,
+sprawdzają warunki
+\[
+ -C_j(t)-1\quad(1\le t\le |u|),\qquad
+ C_j(t-1)-1\quad
+   (\text{$t$-ta krawędź deklaruje zero licznika $j$}).
+\]
+Każda gałąź wybiera $j$, znak oraz miejsce zakończenia sumowania.
+Na $c$ liczy z wybranym znakiem jednostkę dla pierwszego licznika,
+na $d$ dodaje $-1$. Następnie sumuje odpowiednio podpisane zmiany do
+wybranego miejsca, a po sprawdzeniu czyta resztę z wagą $0$.
+Przy teście gałęzi zerowej miejsce wybiera się na tej konkretnej
+krawędzi. Jej zmiana badanego licznika wynosi $0$, więc wartość
+przed nią jest dostępna. Akceptują wyłącznie przebiegi, które wykonały
+zadeklarowane sprawdzenie, oraz opisane wcześniej dwie gałęzie.
+Jest to skończona konstrukcja niezależna od $k$.
+
+Niech $V(w)$ będzie maksimum wag akceptujących przebiegów. Jest
+skończone dla każdego $w$. Jeżeli po dekrementacji licznik jest ujemny
+lub na gałęzi zerowej był dodatni, odpowiednia gałąź osiąga co
+najmniej $0$. Odwrotnie, jeśli wszystkie liczniki po każdej krawędzi
+są nieujemne i wszystkie deklaracje zera są prawdziwe, to każda
+dekrementacja zaczynała się przy liczniku dodatnim. Indukcja po
+krawędziach daje rzeczywiste obliczenie. Dostajemy zatem
+\[
+ V(w)<0\quad\Longleftrightarrow\quad
+ w=c^k d u\ \text{oraz $u$ jest obliczeniem kończącym się
+ zatrzymaniem $U(k,0)$.}
+\]
+
+Teraz budujemy dwie kopie konstrukcji z pierwszego twierdzenia.
+Na obu stronach początkowy typ cicho wybiera gałąź neutralną lub
+stan początkowy kopii $M$. Na literze $x$ gałąź neutralna odkłada
+jeden $Z$, a krawędź automatu o wadze $\ell$ odkłada $(1+\ell)Z$.
+Na stronie $Q$ każda z tych reguł dodatkowo odkłada $2Z$, gdy $x=c$.
+Znacznik $\#$ kończy gałąź neutralną po obu stronach. W stanie
+akceptującym kończy także symulację, dokładając jeden $Z$ po stronie
+$P$ i zero po stronie $Q$. Każdy typ można cicho skasować. Typ $Z$
+ma poza tym jedynie niezależny od $\Sigma,\#$ widoczny odczyt
+$Z\xrightarrow{a}0$.
+
+Niech $b=|w|$ i $k=|w|_c$. Wyniki po $w\#$ tworzą dwa pełne przedziały
+zaczynające się od zera. Ich prawymi końcami są odpowiednio
+\[
+ h_P=2n+b+\max(0,V(w)+1),\qquad
+ h_Q=b+2k+\max(0,V(w)).
+\]
+Maksima osiągamy zachowując wszystkie tokeny, a po $\#$ można skasować
+ich dowolną liczbę. Ponieważ $V(w)$ jest całkowite,
+\[
+ h_P=h_Q\quad\Longleftrightarrow\quad
+ 2n=2k-\mathbf 1_{\{V(w)\ge0\}}
+ \quad\Longleftrightarrow\quad k=n\ \land\ V(w)<0 .
+\]
+Ostatnia równoważność wykorzystuje parzystość. Różne liczności $Z$
+odróżnia liczba odczytów $a$. Wobec tego $K$ jest dokładnie zbiorem
+zatrzymujących wejść $U$. Dodatnią odpowiedź można też rozpoznać
+bezpośrednio, przeglądając słowa i obliczając oba maksima.
+\end{proof}
+
+Formułę na końce sprawdzono również bezpośrednio na 96 małych
+automatach nad alfabetem $\{c,x\}$, dla wszystkich 31 słów długości
+od zera do czterech i dla $0\le n\le4$. We wszystkich 14\,880
+porównaniach pełne zbiory uzyskane przez domknięcia ciche reguł BPP
+zgodziły się z niezależnym wyliczeniem wag, także przy braku
+akceptującego przebiegu.
+
+\paragraph{Najkrótszy świadek i sama gra.}
+Nie istnieje funkcja obliczalna $f$, która dla każdego $n\in K$
+ograniczałaby długość najkrótszego dobrego słowa przez $f(n)$.
+W przeciwnym razie skończone przeszukanie rozstrzygałoby $K$.
+Natomiast dla \emph{każdego} $n$ zachodzi $P+2nZ\not\approx Q$.
+Już słowo $c$ ma błędną składnię. Akceptuje je tylko gałąź błędu
+z wagą $0$. Prawe końce po $c\#$ wynoszą więc $2n+2$ oraz $3$.
+Dla $n=0$ tylko $Q$ wykonuje $c\#a^3$. Dla każdego $n\ge1$
+tylko $P+2nZ$ wykonuje $c\#a^4$. W grze ze słabymi atakami
+Spoiler wygrywa zatem w najwyżej sześciu rundach na całej prostej.
+W grze z silnymi atakami na wybranym przebiegu wystarcza jeszcze
+jeden początkowy krok cichy wybierający gałąź. W szczególności
+długość najkrótszego dobrego słowa nie wyznacza czasu wygranej Spoilera.
+
+Ogólniej, dla ustalonych konfiguracji $D,E,F$ w dowolnej gramatyce
+zbiór $\{n:D+nF\approx E\}$ jest pusty, jednoelementowy albo ma
+postać $n_0+h\mathbb N$ z $h>0$. Dodanie $F$ indukuje funkcję na
+klasach, gdyż $\approx$ jest kongruencją. Po pierwszej wizycie orbity
+w $[E]$ każda kolejna jest powrotem do tego samego punktu. Jeśli
+istnieje najmniejszy dodatni czas powrotu $h$, powroty następują
+dokładnie co $h$ iteracji. Dla tej prostej kontrast z zewnętrznym
+wyborem słowa wynika więc już z kongruencji.
+
+\paragraph{Granica weryfikatora kontynuacji.}
+Dla powyższego ustalonego $M$ istnienie dowolnej dobrej kontynuacji
+po uczciwym prefiksie $c^k d$ jest równoważne zatrzymaniu $U(k,0)$.
+Dla każdej ustalonej gramatyki BPP graf $\approx$ jest semiliniowy
+i ma pewien skończony opis w arytmetyce Presburgera
+(\href{https://arxiv.org/abs/1208.2751}{Hofman i Totzke}).
+Członkostwo w tym jednym grafie jest więc rekurencyjne. Argument
+nie wymaga algorytmu uzyskiwania opisu z gramatyki.
+Nie istnieje obliczalne przypisanie $k\mapsto(p_k,q_k)$ w jednej
+ustalonej gramatyce, dla którego $p_k\approx q_k$ rozstrzygałoby
+istnienie dobrej kontynuacji dla wszystkich tych prefiksów. Ten sam
+argument obejmuje skończony zbiór gramatyk z obliczalnym wyborem.
+
+Również relacja par $(k,B)$, dla których istnieje dobra kontynuacja
+o długości najwyżej $B$, nie jest semiliniowa. Jej rzut na pierwszą
+współrzędną byłby wtedy semiliniowym zbiorem zatrzymujących wejść.
+Wyklucza to interfejs w jednej gramatyce, w którym cały stan wejściowy
+testu ograniczonego czasu jest zadany relacją presburgerowską od
+$(k,B)$, także z egzystencjalnie wybranymi danymi pomocniczymi.
+Sam ograniczony czas pozwala natomiast rozstrzygnąć każdą pojedynczą
+instancję przez przegląd skończony.
+
+\section*{Dokładny budżet i sprawdzanie pojedynczego licznika}
+Już bez maszyny uniwersalnej można zobaczyć problem z deklaracją
+\emph{dokładnej} długości. Istnieje jeden automat ważony, którego
+ujemne słowa mają postać $a^{m_0}b\cdots a^{m_r}b$, gdzie $r\ge0$,
+$m_0=1$ i $m_{i+1}=2m_i$. Błędna składnia lub $m_0\ne1$ daje
+gałąź z wagą $0$. Dla poprawnej składni gałąź domyślna daje $-1$,
+a dla każdej pary sąsiednich bloków i znaku $s\in\{-1,1\}$ gałąź
+sprawdzająca osiąga $s(m_{i+1}-2m_i)-1$. Wystarczy zgadnąć początek
+bloku, nadać literom $a$ kolejnych dwóch bloków wagi $-2s,s$, ich
+separatorowi wagę $-1$, a pozostałym literom wagę $0$.
+Długości dobrych słów to dokładnie $2^{r+1}+r$ dla $r\ge0$. Luki rosną,
+więc ten nieskończony zbiór nie jest ostatecznie okresowy. W ustalonej
+gramatyce BPP żadna para konfiguracji zadana presburgerowsko od $N$
+nie może przez swoją bisymilarność sprawdzać istnienia dobrego słowa
+\emph{dokładnie} długości $N$. Dla pojedynczego stanu początkowego
+akceptowane \emph{górne} ograniczenia tworzą natomiast zbiór pusty
+lub przedział od najkrótszego świadka do nieskończoności.
+
+\paragraph{Górny budżet przy gramatyce zależnej od programu.}
+Dla danej deterministycznej maszyny $M$ startującej z $(0,0)$ można
+efektywnie uzyskać dokładnie następujący słabszy warunek w problemie
+zewnętrznego słowa:
+\[
+ \exists w\quad \Post_{w\#}(P_M+2nZ)=\Post_{w\#}(Q_M)
+ \quad\Longleftrightarrow\quad M\text{ zatrzymuje się w co najwyżej $n$ krokach}.
+\]
+W opisanym w dowodzie automacie sprawdzającym zmieniamy składnię
+na $d\,(ce_1)\cdots(ce_t)\,s\,c^r$, gdzie $s$ jest świeżym
+separatorem, $e_i$ to identyfikatory krawędzi prowadzących łącznie
+od startu do zatrzymania, a $r\ge0$. Litery $c$ mają wagę zero
+w przebiegach sprawdzających, gdyż oba liczniki startują od zera.
+Znaczniki $d,s$ wyznaczają początek i koniec historii, przy $d$
+nadal pobieramy koszt $-1$. Po $s$ każdy aktywny ukończony test
+czyta dopełnienie z wagą zero. Otrzymujemy $V(w)<0$ dokładnie dla
+poprawnych historii zakończonych zatrzymaniem i dowolnie dopełnionych.
+Reguły BPP z dowodu liczą wszystkie $c$, a zatem równość wymusza
+$n=t+r$. Obejmuje to zatrzymanie bez wykonania kroku. W tym wariancie
+program zmienia gramatykę, a dla ustalonego programu zbiór budżetów
+jest pusty albo ma postać $[t,\infty)\cap\mathbb N$. Obie przeszkody
+dla dokładnej długości i dla wspólnej gramatyki są w ten sposób
+ominięte. Pozostaje zrealizować wybór jednej historii w samej grze.
+
+Po stronie konstrukcji można rozwiązać oba lokalne testy, gdy licznik
+jest już zapisany jako $m$ fizycznych tokenów. Niech typy $A,B$ mają
+pętlę na $a$, widoczną regułę $d$ do zera oraz ciche kasowanie.
+Tylko $A$ ma dodatkowo pętlę na $z$. Typ $H_0$ ma jedynie pętlę na
+$d$, a $H_+$ ma pętle na $d,z$. W jednej gramatyce zachodzi
+\[
+ H_0+mA\approx H_0+mB\ \Longleftrightarrow\ m=0,\qquad
+ H_++mA\approx H_++(m+1)B\ \Longleftrightarrow\ m>0 .
+\]
+Pierwszy test odróżnia jedną akcję $z$ przy $m>0$. W drugim po obu
+stronach z $H_+$ wszystkie niepuste zbiory tokenów $A,B$ są równoważne.
+Pętle kontrolne dopasowują $d,z$, token dopasowuje $a$, a każde zejście
+do liczności zero można odtworzyć cichym kasowaniem, przy widocznym
+$d$ po pętli. Dla $m=0$ tylko prawa strona ma dostęp do $a$.
+Po usunięciu kontrolera maksymalna liczba kolejnych $d$ wynosi dokładnie
+liczbę tokenów. To dowodzi poprawności odczytów po wejściu do testu.
+Otwarta pozostaje konstrukcja, która w samej grze przeprowadzi zmianę
+stanu instrukcji i zużyje dokładnie jeden token na wybranym
+dekrementującym przejściu, z poprawną odpowiedzią na wszystkie
+wcześniejsze ataki. Ewentualna redukcja przez wejścia maszyny
+uniwersalnej musi również ominąć powyższą przeszkodę dla skończonej
+rodziny gramatyk docelowych.
+
+\paragraph{Próba niezależnego zapisu dwóch wartości.}
+Nie istnieją w jednej gramatyce cztery rodziny konfiguracji
+$L_n,R_n,S_m,T_m$ takie, że
+\[
+   L_n+S_m\approx R_n+T_m\quad\Longleftrightarrow\quad n\le m
+   \qquad(n,m\in\mathbb N).
+\]
+Kody mogą być dowolne. W wolnym monoidzie przemiennym typów
+gramatyki powiększonym o dwa formalne symbole $X,Y$ rozważmy
+kongruencję generowaną przez równania $L_n+X=R_n+Y$ dla wszystkich
+$n$. Z \href{https://real-eod.mtak.hu/13922/}{twierdzenia Rédeia}
+jest ona skończenie generowana. Każda para dowolnej skończonej bazy
+ma skończone wyprowadzenie z pierwotnych równań, więc wystarcza już
+skończony podzbiór ich indeksów $I$. Wybierzmy $m$ większe od
+wszystkich elementów $I$. Podstawienie $X\mapsto[S_m]$,
+$Y\mapsto[T_m]$ oraz wysłanie każdego starego typu w jego klasę
+jest homomorfizmem do monoidu konfiguracji modulo $\approx$.
+Spełnia on wszystkie równania z $I$, zatem także równanie dla
+$n=m+1$, wbrew założeniu. Przeszkoda dotyczy już samej postaci
+pozycji wejściowej do gry. W szczególności sprawdzanie luzu w równaniu
+$n+s=m$ wymaga uwzględnienia sposobu, w jaki wspólny wybór świadka
+$s$ wpływa na tę pozycję.
+
+\paragraph{Próba dwóch ruchów przy dekrementacji.}
+W prostszym wariancie bez ruchów cichych weźmy
+$A\xrightarrow{d}0$ oraz $X\xrightarrow{b}X'$, gdzie $X'$ jest
+bez reguł. Z $X+mA$ słowo $db$ wykonuje się dokładnie wtedy,
+gdy $m>0$, i zawsze prowadzi do $X'+(m-1)A$. W grze dopuszczalny
+jest jednak również pierwszy ruch $b$, nawet przy $m=0$.
+W ogólności każde wykonanie zmiany sterowania z samego $X$ można
+powtórzyć w obecności dowolnych nietkniętych tokenów $A$.
+Samo rozbicie instrukcji na odczyt i zmianę sterowania działa więc
+przy narzuconym słowie. W grze potrzebny jest jeszcze sposób
+rozliczenia ruchu sterowania wykonanego przed odczytem.
+\end{document}
