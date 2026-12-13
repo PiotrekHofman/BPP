@@ -1,0 +1,1132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=MatchLowercase]
+\usepackage{polyglossia}
+\setdefaultlanguage{polish}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Nierozstrzygalność słabej bisymilarności BPP},pdfauthor={Projekt BPP — manuskrypt roboczy},pdfsubject={Pełna redukcja przez próg, zamrożenie i odliczanie}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Słaba bisymilarność BPP}
+\fancyhead[R]{\small Manuskrypt roboczy}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=3pt,topsep=5pt}
+\newtheorem{theorem}{Twierdzenie}[section]
+\newtheorem{lemma}[theorem]{Lemat}
+\newtheorem{corollary}[theorem]{Wniosek}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definicja}
+\newtheorem{remark}[theorem]{Uwaga}
+\newcommand{\N}{\mathbb N}
+\newcommand{\step}[1]{\xrightarrow{#1}}
+\newcommand{\weak}[1]{\mathrel{\xRightarrow{#1}}}
+\newcommand{\silent}{\xrightarrow{\tau *}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Qset}{\mathcal Q}
+\newcommand{\Pprog}{\mathcal P}
+\newcommand{\Rmach}{\mathcal R}
+\newcommand{\status}[1]{\textsf{#1}}
+\newcommand{\file}[1]{\texttt{\small\detokenize{#1}}}
+\title{Nierozstrzygalność słabej bisymilarności BPP\\[4pt]
+\large Redukcja przez próg, zamrożenie i odliczanie}
+\author{Opracowanie na podstawie notatek projektu BPP}
+\date{13 grudnia 2026\\[4pt]\small Manuskrypt roboczy do niezależnej oceny}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Przedstawiamy efektywną konstrukcję, która deterministycznemu programowi
+licznikowemu przypisuje skończoną gramatykę Basic Parallel Processes (BPP)
+i dwa pojedyncze typy $S,J$, tak że $S$ i $J$ są zwykle słabo bisymilarne
+dokładnie wtedy, gdy program się zatrzymuje. Konstrukcja ma cztery etapy:
+kodowanie długości poprawnego obliczenia jako granicy pojemności maszyny
+z resetami, kodowanie pokrywalności progu jako słabej nierównoważności,
+zamrożenie parametru oraz bramkę realizującą egzystencjalny wybór tego
+parametru w jednej parze procesów. Podajemy wszystkie rodziny reguł
+i sprawdzamy dowody w obu kierunkach, z uwzględnieniem ataków z obu stron
+oraz cichych prefiksów i sufiksów odpowiedzi. W połączeniu ze znaną
+półrozstrzygalnością daje to $\Sigma^0_1$-zupełność jednolitego problemu.
+\end{abstract}
+
+\paragraph{Status dokumentu.}
+To zapis dowodu rozwijanego w projekcie, nie opublikowany ani zewnętrznie
+zrecenzowany artykuł. Status \status{PROVED} dotyczy twierdzeń i lematów
+z pełnymi dowodami poniżej, według wewnętrznej konwencji projektu.
+Trzy niezależne kontrole agentowe objęły odrębne części redukcji;
+nie zastępują one recenzji matematycznej. Nie deklarujemy statusu
+\status{FORMALLY VERIFIED}: dowód nie został sprawdzony przez asystenta
+dowodzenia. Przesłanki z literatury są wyraźnie wskazane. Żaden wynik
+eksperymentalny nie jest używany jako przesłanka dowodu.
+
+\tableofcontents
+\newpage
+
+\section{Cel, zakres i plan dowodu}
+
+Rozpatrujemy \emph{zwykłą}, niewrażliwą na dywergencję słabą bisymilarność
+skończenie opisanych BPP. Gramatyka i dwie konfiguracje stanowią wejście
+problemu. Nie nakładamy normowania, ograniczenia liczby typów ani
+niezależnego od wejścia ustalonego alfabetu.
+
+\begin{theorem}[wynik główny]\label{thm:main}
+Istnieje całkowita efektywna konstrukcja
+$\Pprog\mapsto(G_{\Pprog},S,J)$, gdzie $G_{\Pprog}$ jest skończoną
+gramatyką BPP, a $S,J$ są jej typami, taka że
+\[
+ \Pprog\text{ zatrzymuje się z zerowych liczników}
+ \quad\Longleftrightarrow\quad S\approx_{G_{\Pprog}}J.
+\]
+W konsekwencji jednolity problem zwykłej słabej bisymilarności BPP jest
+$\Sigma^0_1$-zupełny względem redukcji wiele-do-jednego, już dla par
+konfiguracji jednotokenowych.
+\end{theorem}
+
+Klasyczna nierozstrzygalność zatrzymania programów licznikowych jest
+przesłanką zewnętrzną \cite{minsky}. Drugą przesłanką zewnętrzną,
+potrzebną jedynie do górnej granicy $\Sigma^0_1$, jest półrozstrzygalność
+słabej bisymilarności BPP \cite{esparza}. Reszta redukcji jest opisana
+w niniejszym tekście. W szczególności nie zakładamy nierozstrzygalności
+żadnego problemu maszyn z resetami: potrzebną własność konstruujemy.
+
+W pracy Hofmana i Totzkego z 2012 roku problem ogólny występuje jako
+otwarty \cite{hofman}. To informacja o stanie literatury w tamtej pracy,
+nie niezależne potwierdzenie obecnego wyniku ani przegląd literatury
+do grudnia 2026 roku. Rozstrzygalność bisymilarności branching dla
+normowanych procesów przemiennych \cite{czerwinski} dotyczy innej
+równoważności i nie stanowi przesłanki naszego dowodu.
+
+Łańcuch zależności ma następującą postać:
+\[
+\begin{gathered}
+ \Pprog\text{ kończy}\ \Longleftrightarrow\
+ \exists n\;\neg\cov(n)\\
+ \Longleftrightarrow\ \exists n\;(P+nT\approx_0 Q+nT)\\
+ \Longleftrightarrow\ \exists n\;(F\approx' R+nD)
+ \Longleftrightarrow\ S\approx' J.
+\end{gathered}
+\]
+Symbole $T$ i $D$ oznaczają \emph{różne} rodzaje tokenów: $T$ jest
+zamrożonym progiem, a $D$ zapasem zużywanym przez odliczanie.
+Program oznaczamy $\Pprog$, nie $P$; $P$ będzie później typem BPP.
+
+\section{Model i narzędzia elementarne}
+
+\begin{definition}[BPP i słabe przejście]
+Gramatyka BPP składa się ze skończonego zbioru typów $V$, skończonego
+alfabetu etykiet zawierającego $\tau$ oraz skończonego zbioru reguł
+$X\step{a}\alpha$, gdzie $X\in V$ i $\alpha\in\N^V$.
+Konfiguracje są wektorami z $\N^V$, zapisywanymi jako multizbiory.
+Reguła wyznacza przejścia
+$X+w\step{a}\alpha+w$ dla wszystkich $w\in\N^V$.
+Zero oznacza pusty multizbiór, a dodawanie --- kompozycję równoległą.
+
+Piszemy $p\weak{\tau}q$ dla $p\silent q$, włącznie z pustą ścieżką.
+Dla $a\ne\tau$ zapis $p\weak a q$ oznacza
+$p\silent p_0\step a p_1\silent q$.
+\end{definition}
+
+\begin{definition}[zwykła słaba bisymulacja]
+Symetryczna relacja $E$ jest słabą bisymulacją, jeśli z $p\,E\,q$
+i $p\step a p'$ wynika istnienie $q'$ takiego, że
+$q\weak a q'$ oraz $p'\,E\,q'$. Największą taką relację oznaczamy
+przez $\approx$. Symetria wymaga obsługi ataków z obu stron.
+Nie dodajemy warunku zachowania nieskończonych ciągów $\tau$.
+\end{definition}
+
+W odpowiadającej grze Spoiler wybiera stronę i silny krok, a Duplikator
+odpowiada słabo. Brak odpowiedzi oznacza przegraną Duplikatora;
+nieskończona gra oznacza jego wygraną. W notatkach projektu jest to
+konwencja S. Konwencja L dopuszcza słaby atak zamiast silnego.
+
+\begin{lemma}\label{lem:basic}
+Zachodzą następujące własności.
+\begin{enumerate}
+\item S i L definiują tę samą słabą bisymilarność.
+\item Jeśli $p\approx q$, to $p+w\approx q+w$ dla każdego $w$.
+\item Słabo bisymilarne konfiguracje mają te same słabe ślady widoczne.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Każdy słaby atak rozkładamy na skończenie wiele silnych kroków.
+Dopasowujemy je kolejno bisymulacją. Złożenie odpowiedzi ma dokładnie
+wymaganą etykietę widoczną albo jest ciche. To dowodzi punktu 1.
+
+Dla punktu 2 bierzemy wszystkie pary $(p+w,q+w)$ z $p\approx q$.
+Jeśli krok wykonuje token z $w$, kopiujemy go w drugim $w$.
+Jeśli wykonuje go token z $p$, odpowiadamy wewnątrz $q$, zachowując $w$.
+Każdą konkretną kopię tokenu można przypisać do jednej z tych części.
+Tak otrzymana relacja jest bisymulacją. Punkt 3 wynika z kolejnego
+dopasowania skończonego ciągu etykiet.
+\end{proof}
+
+\begin{lemma}[świeże globalne dodawanie]\label{lem:add}
+Niech $G$ będzie BPP, a $b$ świeżą widoczną etykietą.
+Rozszerzmy jego system przejść o $x\step b x+u_i$ z każdego $x$,
+gdzie $u_1,\ldots,u_k$ są ustalonymi konfiguracjami.
+Słaba bisymilarność między starymi konfiguracjami nie zmienia się.
+To samo zachodzi dla skończenie wielu świeżych etykiet.
+\end{lemma}
+\begin{proof}
+Stara relacja $\approx$ dopasowuje nowe przejście przez dodanie tego
+samego $u_i$ z obu stron, na mocy kongruencji. Odwrotnie, bisymulacja
+w rozszerzonym systemie po ograniczeniu do starych etykiet nadal
+obsługuje wszystkie stare kroki. Odpowiedź na starą etykietę nie może
+zawierać nowego widocznego $b$. Przejścia ciche nie zostały zmienione.
+\end{proof}
+
+Globalne dodawanie jest tu tylko pomocniczym systemem w dowodzie.
+W rzeczywistej gramatyce później zrealizuje je pojedynczy trwały token.
+
+\section{Program i maszyna z resetami}\label{sec:reset}
+
+\subsection{Dokładny model źródłowy}
+Program $\Pprog$ jest deterministyczny, ma skończenie wiele stanów
+i $s\ge1$ liczników nieujemnych, początkowo zerowych. Instrukcje to:
+inkrementacja, zmiana stanu bez operacji, rozgałęzienie
+„jeśli licznik jest zerowy, idź do $j$; w przeciwnym razie odejmij jeden
+i idź do $k$”, oraz stan zatrzymania bez dalszej instrukcji.
+Problem zatrzymania w tym modelu jest $\Sigma^0_1$-zupełny
+\cite{minsky}. Skończone dane wejściowe można wpisać w program.
+
+Maszyna resetująca $\Rmach$ jest niedeterministyczna. Każda krawędź
+zmienia skończone sterowanie i wykonuje dokładnie jedną z operacji:
+inkrementacja, dekrementacja dostępna przy dodatniej wartości, reset
+licznika do zera albo brak operacji. Maszyna ta nie ma testu zera.
+
+\subsection{Cykl pojemności}
+Budujemy $\Rmach(\Pprog)$ z licznikiem pojemności $C$, paliwa $f$,
+zużytego paliwa $u$ oraz parami $x_i,y_i$ dla $1\le i\le s$.
+Stan graniczny $q_b$ ma niezerowy co najwyżej $C=m$.
+Początkiem jest $(q_b,0)$. Z $q_b$ można wejść do świeżego stanu
+obserwacji $q_o$ bez wyjść albo rozpocząć cykl opisany poniżej.
+
+Każdą sekwencję kilku operacji rozwijamy do odrębnych stanów pośrednich.
+Nie ma z nich przejścia do $q_b$, do $q_o$ ani wyjścia awaryjnego.
+Opcja zakończenia fazy występuje tylko na granicy pełnej iteracji.
+
+\begin{enumerate}
+\item \emph{Rozdzielanie.} Powtarzaj dowolną liczbę razy:
+zmniejsz $C$, zwiększ $f$ i każdy $y_i$. Przy wyjściu wyzeruj $C$
+i wejdź do stanu początkowego $\Pprog$.
+Po $t$ pełnych obrotach mamy $t\le m$, $f=y_i=t$ i $x_i=u=C=0$.
+\item \emph{Symulacja.} Na granicy instrukcji można zakończyć fazę,
+resetując niewykorzystane $f$. W przeciwnym razie najpierw zmniejsz $f$
+i zwiększ $u$. Inkrementację $i$ realizuj przesunięciem jednostki
+z $y_i$ do $x_i$. W rozgałęzieniu wybierz niedeterministycznie:
+gałąź dodatnia przesuwa jednostkę z $x_i$ do $y_i$, a gałąź zerowa
+resetuje $x_i$, pozostawiając $y_i$. Czysta zmiana stanu też zużywa
+paliwo. W stanie zatrzymania wolno tylko zakończyć fazę.
+\item \emph{Grupowanie.} W jednym pełnym obrocie zmniejsz $u$
+i dla każdego $i$ usuń jedną jednostkę z wybranego $x_i$ lub $y_i$.
+Dopiero potem zwiększ $C$. Przy zakończeniu grupowania wyzeruj
+$f,u,x_i,y_i$, zwiększ $C$ jeszcze raz i wróć do $q_b$.
+Ostatnie zwiększenie występuje dokładnie raz na ukończony cykl.
+\end{enumerate}
+
+\begin{lemma}[przyrost wymusza poprawność]\label{lem:cycle}
+Cykl rozpoczęty z pojemnością $m$ kończy się z pojemnością najwyżej
+$m+1$. Powrót z dokładnie $m+1$ jest możliwy wtedy i tylko wtedy,
+gdy $\Pprog$ może wykonać co najmniej $m$ instrukcji.
+\end{lemma}
+\begin{proof}
+Rozważmy dowolny ukończony cykl. Niech $t$ oznacza liczbę obrotów
+rozdzielania, $l$ liczbę wykonanych instrukcji, a $h$ liczbę pełnych
+grup. Jeśli $\delta_i$ jest łączną utratą jednostek $x_i$ przy
+fałszywych wyborach gałęzi zerowej, to przed grupowaniem
+$x_i+y_i=t-\delta_i$. Zatem
+\begin{equation}\label{eq:mass}
+ h\le l\le t\le m,\qquad h\le t-\delta_i,
+ \qquad C_{\rm nowy}=h+1.
+\end{equation}
+Równość $C_{\rm nowy}=m+1$ wymaga $h=l=t=m$ i wszystkich
+$\delta_i=0$. Każdy zgadnięty test zera był więc prawdziwy.
+Niepoprawna gałąź dodatnia przy zerze blokowałaby dekrementację.
+Otrzymujemy rzeczywiste pierwsze $m$ instrukcji $\Pprog$.
+
+Odwrotnie, rozdzielmy całe $m$ i wybierzmy wierne $m$ instrukcji.
+Po $j<m$ instrukcjach każdy $x_i\le j<m$, więc inkrementacja
+ma dostępną jednostkę dopełnienia $y_i=m-x_i$. Żaden prawdziwy
+test zera nie traci masy. Po symulacji mamy $u=m$ i
+$x_i+y_i=m$ dla wszystkich $i$. Można wykonać $m$ pełnych grup
+i wrócić z $m+1$. Argument działa również dla $m=0$.
+\end{proof}
+
+\begin{lemma}[dokładna granica obserwacji]\label{lem:bound}
+Zdefiniujmy
+\[
+ \cov(n)\quad:\Longleftrightarrow\quad
+ \exists v\ ((q_b,0)\longrightarrow^*(q_o,v)\ \land\ v(C)\ge n).
+\]
+Jeśli $\Pprog$ nie kończy, to $\cov(n)$ dla każdego $n\in\N$.
+Jeśli kończy po $H$ instrukcjach, to $\cov(n)$ dokładnie dla
+$n\le H+1$.
+\end{lemma}
+\begin{proof}
+W przypadku nieskończonego obliczenia lemat \ref{lem:cycle} pozwala
+osiągać kolejno każdą pojemność. Przy zatrzymaniu po $H$ instrukcjach
+uczciwe cykle osiągają $H+1$. Z $m\le H$ dowolny cykl daje najwyżej
+$H+1$, a z $m>H$ nie może zwiększyć $m$. Indukcja po cyklach daje
+globalną granicę $H+1$. Stan $q_o$ jest osiągalny tylko z $q_b$ bez
+zmiany liczników; niedokończona makroinstrukcja nie prowadzi do $q_o$.
+\end{proof}
+
+\section{Pokrywalność jako słaba nierównoważność}\label{sec:compiler}
+
+Teraz $\Rmach$ może być dowolną skończoną maszyną resetującą w podanym
+modelu, z początkowym $(q_{\rm in},0)$ i stanem obserwacji $q_o$.
+Próg jest wektorem $v$. Chcemy sprawdzić, czy w $q_o$ można osiągnąć
+wektor co najmniej $v$, składowo.
+
+\subsection{Odwracanie minimalnych zapotrzebowań}
+Przez $\uparrow v$ oznaczamy zbiór wektorów co najmniej $v$.
+Poprzedniki takiego stożka przez pojedynczą instrukcję są następujące;
+niewymienione współrzędne pozostają bez zmian.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Operacja w przód na liczniku $i$ & Zapotrzebowanie wsteczne\\
+\midrule
+Inkrementacja & $v_i\mapsto\max(0,v_i-1)$\\
+Dekrementacja & $v_i\mapsto v_i+1$\\
+Reset & $v_i=0$: pozostaw $0$; $v_i>0$: brak poprzednika\\
+Brak operacji & $v_i\mapsto v_i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:backwards}
+Próg $v$ jest pokrywalny w $q_o$ wtedy i tylko wtedy, gdy w odwróconym
+grafie sterowania można przejść od $(q_o,v)$ do $(q_{\rm in},0)$
+operacjami z tabeli. Równoważność pozostaje prawdziwa, gdy nasycone
+zmniejszenie zastąpimy wyborem: nie zmieniaj wartości albo odejmij
+jeden, jeśli wartość jest dodatnia.
+\end{lemma}
+\begin{proof}
+Pierwsza część wynika przez podstawienie wyniku instrukcji do
+nierówności opisującej $\uparrow v$, a następnie przez indukcję po
+ustalonej skończonej ścieżce sterowania. Początkowy wektor zerowy
+należy do obliczonego stożka dokładnie wtedy, gdy jego podstawa jest zerem.
+
+Wariant opcjonalny dopuszcza wszystkie oryginalne przebiegi. Jeśli
+ma przebieg kończący się zerem, przejdźmy tę samą ścieżkę, zawsze
+wykonując rzeczywiste nasycone zmniejszenie. Nowy wektor jest na
+każdym etapie nie większy od opcjonalnego: inkrementacja i nasycone
+zmniejszenie są monotoniczne, a test zera zaliczony przez większy
+wektor zalicza również mniejszy. Końcowy wektor też jest zerowy.
+\end{proof}
+
+Dodajemy do odwróconego grafu świeży końcowy stan $q_\dagger$,
+bez wyjść, z jedyną krawędzią wejściową
+$q_{\rm in}\to q_\dagger$ bez operacji. Celem jest odtąd
+$(q_\dagger,0)$. Każdą pętlę sterowania rozbijamy świeżym stanem
+i dodatkową krawędzią bez operacji. Każda bazowa zmiana sterowania
+będzie zatem zmieniała typ na inny.
+
+\subsection{Pełna tabela reguł BPP}
+Typ dolny to $A$. Typy górne to:
+sterowania $Q_i$, liczniki $X_j$, dodatkowe sterowania $R_e$
+i znaczniki $U_e$ dla każdego opcjonalnego zmniejszenia $e$, oraz
+znacznik ochronny $K$. Rodziny typów są parami rozłączne.
+Zbiór wszystkich sterowań, włącznie z $R_e,Q_\dagger$, to $\Qset$.
+Każdy górny typ $Y$ ma reguły
+\[
+ Y\step{\beta_Y} A,\qquad Y\step\tau A,
+ \qquad\text{a ponadto}\qquad A\step\tau0.
+\]
+Etykiety $\beta_Y$ są widoczne, prywatne i parami różne.
+
+Każdy wiersz $(U,w,Z)$ poniższej tabeli otrzymuje własną świeżą
+widoczną etykietę $\ell$ i oznacza \emph{wszystkie} reguły
+\begin{equation}\label{eq:guard}
+ U\step\ell w,\qquad Y\step\ell Y+w\quad(Y\in Z).
+\end{equation}
+Zbiór $Z$ nazywamy zbiorem strażników. Nie jest on warunkiem
+legalności bazy! Baza pozostaje legalna; strażnik umożliwia
+Duplikatorowi szczególną odpowiedź. Etykieta ostatniego wiersza to $h$.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{.30\textwidth}lll}
+\toprule
+Operacja & $U$ & $w$ & $Z$\\
+\midrule
+Brak operacji $i\to j$ & $Q_i$ & $Q_j$ & $\Qset\setminus\{Q_i\}$\\
+Zwiększ $X$, $i\to j$ & $Q_i$ & $Q_j+X$ & $\Qset\setminus\{Q_i\}$\\
+Test $X=0$, $i\to j$ & $Q_i$ & $Q_j$ & $(\Qset\setminus\{Q_i\})\cup\{X\}$\\
+Początek zmniejszenia $e:i\to j$ & $Q_i$ & $R_e$ & $\Qset\setminus\{Q_i\}$\\
+Zużycie $X$ w fazie $e$ & $X$ & $U_e$ & $(\Qset\setminus\{R_e\})\cup\{U_e\}$\\
+Koniec fazy $e$ & $R_e$ & $Q_j$ & $\Qset\setminus\{R_e\}$\\
+Usunięcie znacznika $e$ & $U_e$ & $0$ & $\{R_e\}$\\
+Końcowy atak $h$ & $A$ & $K$ & wszystkie górne poza $Q_\dagger$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Każde wystąpienie instrukcji ma własne etykiety, nawet gdy dwa wiersze
+wyglądają identycznie. W odpowiednich wierszach górnych zawsze
+$U\notin Z$. Nie ma innych reguł. Jest to skończona zwykła BPP:
+każda reguła przepisuje dokładnie jeden token. Zapis $v$ w konfiguracji
+BPP oznacza teraz odpowiedni multizbiór typów licznikowych.
+
+\begin{theorem}[kompilacja pokrywalności]\label{thm:cover}
+W skonstruowanej gramatyce $G_{\rm r}$, dla każdego $v$,
+\[
+ A+Q_o+v\not\approx_{\rm r} Q_o+v
+ \quad\Longleftrightarrow\quad
+ \exists z\ ((q_{\rm in},0)\longrightarrow^*(q_o,z)\ \land\ z\ge v).
+\]
+Ta sama gramatyka działa jednocześnie dla wszystkich $v$.
+\end{theorem}
+
+\subsection{Od pokrycia do wygranej Spoilera}
+\begin{proof}[Dowód pierwszego kierunku]
+Z lematu \ref{lem:backwards} wybierzmy świadczący przebieg odwrócony.
+Spoiler realizuje go zawsze z lewej. W fazie $R_e$ zużywa zero albo
+jeden $X$, zgodnie z przebiegiem. Jeśli utworzył $U_e$, usuwa go zaraz
+po wyjściu z $R_e$. W źródle każdego tak zaplanowanego kroku jego
+strażnicy są nieobecni.
+
+Dopóki obie strony mają tę samą górę, ich liczności $A$ wynoszą $1,0$.
+Cichy prefiks odpowiedzi nie tworzy góry, więc nie może udostępnić
+strażnika. Odpowiedź na zaplanowaną etykietę musi użyć tej samej bazy.
+Każda cicha utrata górnego tokenu w prefiksie lub sufiksie pozostawia
+ubytek w górze względem zaplanowanego celu; ta sama baza nie wyrównuje
+takiego ubytku.
+
+Jeśli liczności pewnego górnego $Y$ różnią się, Spoiler powtarza
+$\beta_Y$ ze strony bogatszej w $Y$. Tylko $Y$ ma tę etykietę,
+a ciche ruchy nie zwiększają jego liczności. Każda odpowiedź zużywa
+co najmniej jedną kopię. Strona uboższa po skończonej liczbie kroków
+nie odpowie. Dlatego Duplikator, chcąc uniknąć takiej wygranej, musi
+zachować dokładnie wspólną górę i dolną różnicę $1,0$.
+
+Na końcu góra wynosi dokładnie $Q_\dagger$. Lewa strona wykonuje
+$A\step h K$. Prawa nie ma $A$ ani strażnika $h$. Może uzyskać
+$A$ tylko przez ciche poświęcenie $Q_\dagger$. Każda odpowiedź,
+jeśli istnieje, traci więc ten typ i przegrywa na prywatnym odczycie
+$\beta_{Q_\dagger}$. To daje wygraną przeciw wszystkim odpowiedziom.
+\end{proof}
+
+\subsection{Obrona przed dowolnymi atakami}
+Pozostaje ważniejszy kierunek: swobodny Spoiler nie może wykorzystać
+reguł pomocniczych, aby sfałszować przebieg. Poniższy dowód daje
+bezpośrednio strategię Duplikatora, gdy próg nie jest pokrywalny.
+
+\begin{proof}[Dowód drugiego kierunku]
+Duplikator utrzymuje parę
+\begin{equation}\label{eq:canonical}
+ (s+(l+1)A,\ s+lA),
+\end{equation}
+gdzie $s$ zawiera tylko górne typy, albo uzyskuje identyczność.
+Po identyczności zawsze kopiuje ataki. Przedtem stosuje przepis:
+\begin{enumerate}
+\item Na dowolny prawy atak lewa strona najpierw kasuje dodatkowy $A$
+i kopiuje ruch. Na lewy $A\step\tau0$ prawa stoi. Cele są identyczne.
+\item Na lewą górną bazę $U\step\ell w$ z obecnym $Y\in Z$
+prawa używa $Y\step\ell Y+w$, a potem $U\step\tau A$.
+Rachunek celów brzmi
+\[
+ s+lA\step\ell s+w+lA\step\tau s-U+w+(l+1)A.
+\]
+To cel lewego ataku. Źródło $U$ zostało zachowane, bo $U\notin Z$.
+\item Na lewy bazowy $h$ z obecnym strażnikiem wystarcza jego reguła
+$Y\step h Y+K$; znowu otrzymujemy identyczność.
+\item Inne górne ruchy kopiujemy dokładnie, włącznie z prywatnymi,
+cichymi i strażniczymi. Bazowe $h$ bez strażników kopiujemy, jeśli $l>0$.
+\end{enumerate}
+Jedyny wyjątek przepisu to lewy bazowy $h$ przy $l=0$ i braku
+strażników. Nie twierdzimy, że w tym momencie nie istnieje żadna
+legalna odpowiedź: chodzi o wyjątek z określonej obrony.
+
+Na każdej rundzie niezakończonej identycznością wielkość
+\begin{equation}\label{eq:potential}
+ \Phi=l+s(K)
+\end{equation}
+nie maleje. Kopiowane $A\to K$ zmniejsza $l$ i zwiększa $s(K)$.
+Kopiowane $K\to A$ działa odwrotnie. Każde inne górne $Y\to A$
+zwiększa $l$, a strażnicze $Y\step h Y+K$ zwiększa $s(K)$.
+Pozostałe ruchy nie zmniejszają żadnego składnika.
+
+W źródle wyjątku $\Phi=0$, gdyż $K$ jest strażnikiem $h$.
+Początkowo też $\Phi=0$. Każda skończona gałąź prowadząca do wyjątku
+musi więc mieć stale $\Phi=0$. Nie wystąpiło na niej kasowanie góry,
+wcześniejsze $h$ ani wyrównanie. Pozostają górne bazy bez strażników
+oraz reguły dodające $w$.
+
+Liczba tokenów sterowania na takiej gałęzi nie maleje. Dwa różne
+sterowania uniemożliwiają niewyrównującą zmianę któregokolwiek:
+drugie jest jej strażnikiem. Istniejące sterowania nie mogą zniknąć.
+Dwie kopie tego samego niekońcowego sterowania po pierwszej zmianie
+jednej kopii dają dwa różne typy. Zatem przed pierwszym wejściem do
+świeżego $Q_\dagger$ sterowanie musi być pojedyncze i żadna reguła
+dodająca sterowanie nie mogła zostać użyta.
+
+Przy pierwszym wejściu do $Q_\dagger$ wszystkie liczniki muszą już
+być zerowe. Istotnie, po tym wejściu każda baza zużywająca $X$ ma
+strażnika $Q_\dagger$. Dodanie innego sterowania uniemożliwiłoby
+wyjątek, a dodanie kolejnego $Q_\dagger$ nie pomaga skasować $X$.
+
+Przed pierwszym $Q_\dagger$ zmiany jedynego sterowania odtwarzają
+ścieżkę odwróconego programu. Testy zera są prawdziwe, bo niezerowy
+$X$ byłby strażnikiem. Zwiększenia są wykonane. Licznik może maleć
+tylko przez bazę $X\to U_e$ w fazie $R_e$. Pierwsze zużycie tworzy
+$U_e$, który strzeże drugiego; baza usuwająca $U_e$ jest w tej fazie
+strzeżona przez $R_e$. W jednej wizycie wykonuje się zatem zero albo
+jedno zużycie. Sztucznie dodane znaczniki mogą jedynie zablokować
+zużycie, nie umożliwiają dodatkowego. Wiersze dodające licznik dodają
+też sterowanie, co już wykluczyliśmy. Wiersze z $w=0$ nic nie dodają.
+
+Po pominięciu działań na samych znacznikach otrzymujemy ścieżkę
+opcjonalnego programu od $v$ do zera w $q_\dagger$. Lemat
+\ref{lem:backwards} daje pokrycie. Jeśli pokrycia nie ma, wyjątek jest
+więc nieosiągalny, a przepis odpowiada na każdy atak w nieskończoność
+lub przechodzi do identyczności. To pełna strategia Duplikatora.
+Równoważnie, przeciw wygrywającemu Spoilerowi przepis musiałby po
+skończenie wielu krokach napotkać wyjątek; nie zakładamy wspólnej
+granicy długości wszystkich gałęzi strategii.
+\end{proof}
+
+\begin{remark}[dlaczego nie kodujemy obowiązkowego dekrementu]
+Zastąpienie opcjonalnego zmniejszenia wiernym dekrementem bez zmiany
+konstrukcji jest \status{DISPROVED}. Dla programu „zmniejsz zerowy
+licznik, następnie zaakceptuj” Spoiler może pominąć $X\to U_e$
+i wyjść z fazy. W naszym dowodzie opcjonalność jest legalna wyłącznie
+dzięki lematowi \ref{lem:backwards}; nie symulujemy wprost dowolnej
+maszyny z testami zera przez te fazy.
+\end{remark}
+
+\section{Zamrożenie progu}\label{sec:frozen}
+
+Wybierzmy jeden licznik maszyny i odpowiadający mu typ $X$.
+W zastosowaniu będzie to licznik pojemności $C$ z sekcji
+\ref{sec:reset}. Zbudujemy nową gramatykę $G_{\rm f}$, w której
+parametr $n$ jest początkowo zakodowany przez token bez cichych ruchów.
+
+Do zbioru sterowań dodajemy świeży $I$, z regułami
+$I\step{\beta_I}A$ oraz $I\step\tau A$. We wszystkich starych
+wierszach używamy rozszerzonego $\Qset$; $I$ jest też strażnikiem $h$.
+Dodajemy typ $T$ bez reguł cichych i świeże widoczne etykiety $g,d$.
+Nowa baza i jej strażnicy to
+\begin{equation}\label{eq:frozen-gate}
+ I\step g Q_o,\qquad
+ Y\step g Y+Q_o\quad
+ (Y\in(\Qset\setminus\{I\})\cup\{T\}).
+\end{equation}
+Dodajemy ponadto $T\step h T+K$ oraz
+\begin{equation}\label{eq:readT}
+ T\step d X.
+\end{equation}
+To wszystkie nowe reguły. Typ $T$ nie ma prywatnego ruchu do $A$.
+Żadna reguła o innym źródle nie produkuje $T$, a obie jego reguły
+strażnicze zachowują dokładnie jedną kopię.
+
+\begin{lemma}[zamrożony parametr]\label{lem:frozen}
+Dla każdego $n\in\N$ w jednej gramatyce $G_{\rm f}$ zachodzi
+\[
+ A+I+nT\not\approx_{\rm f} I+nT
+ \quad\Longleftrightarrow\quad \cov(n),
+\]
+gdzie $\cov(n)$ oznacza pokrywalność progu $n$ wyróżnionego licznika.
+\end{lemma}
+\begin{proof}
+Jeśli próg jest pokrywalny, Spoiler wykonuje z lewej $n$ razy $d$,
+a następnie bazowe $g$. Po każdym $d$ odpowiedź musi zużyć jeden $T$
+i utworzyć $X$. Ciche ruchy nie tworzą góry ani $T$.
+Utratę górnego typu rozróżnia jego prywatna etykieta, jak poprzednio.
+Odpowiedzi zachowujące górę zachowują dolne liczności $1,0$.
+Po ostatnim $d$ nie ma $T$, a jedynym sterowaniem jest $I$;
+odpowiedź na $g$ z zachowaniem góry musi użyć bazy.
+Otrzymujemy parę z twierdzenia \ref{thm:cover} z progiem $nX$.
+Po tej bramce nie ma już $I,T$, więc nowe strażniki $h$ nie dają
+dodatkowych odpowiedzi na dalszy świadczący przebieg.
+
+Dla kierunku przeciwnego rozszerzamy obronę
+\eqref{eq:canonical}: wspólna część $s$ zawiera teraz także $T$.
+Nowe $d$ kopiujemy. Strzeżone $g$ wyrównujemy, używając strażnika
+i zamieniając zachowane źródło $I$ w $A$. Cicho kasowanym typem
+jest tutaj $I$, nie $T$. Na bazowe $h$ strzeżone przez $T$
+odpowiadamy przez $T\step h T+K$. Pozostałe przypadki są takie
+jak w poprzednim dowodzie. Potencjał $\Phi=l+s(K)$ nadal nie maleje.
+
+Jeśli dochodzimy do wyjątku obrony, przez całą niewyrównaną gałąź
+$\Phi=0$. Nie było utraty góry ani $h$. Argument o sterowaniu
+pozostaje ważny: aż do pierwszego $Q_\dagger$ sterowanie musi być
+pojedyncze. Początkowe $I$ może zmienić się bazowo tylko przez $g$.
+Ten krok musi nastąpić bez $T$, bo inaczej odpowiedź wyrówna strony.
+
+Sprawdźmy wszystkie możliwości przed takim pierwszym $g$.
+Reguła $T\step d X$ przenosi jedną jednostkę progu do $X$.
+Bazowe zużycie starego licznika jest strzeżone przez $I$.
+Stara baza zmiany sterowania nie ma źródła, gdy jedynym sterowaniem
+jest $I$. Reguła dodająca sterowanie, w tym strażnicze $g$, tworzy
+drugie sterowanie i uniemożliwia późniejszy wyjątek. Każda inna
+reguła dodająca licznik dodaje też sterowanie. Tworzenie i usuwanie
+samych znaczników $U_e$ nie zmienia ani $T$, ani liczników;
+strażnicze reguły z pustym $w$ są pętlami. Kasowania góry oraz $h$
+wykluczył już potencjał. Zatem przy przejściu przez $g$ mamy dokładnie
+$nX$ na licznikach, żadnego $T$ i ewentualne znaczniki faz.
+
+Po bramce dodatkowe znaczniki mogą jedynie zablokować opcjonalne
+zużycie $X$. Nie pozwalają zużyć dwóch jednostek w jednej fazie,
+bo $U_e$ strzeże drugiego zużycia, a $R_e$ strzeże skasowania $U_e$.
+Projekcja na sterowanie i liczniki daje więc przebieg opcjonalnego
+programu od $nX$ do zera. Nowe strażnicze $g$ dodaje sterowanie,
+a $d$ jest już niedostępne. Jak poprzednio, po pierwszym $Q_\dagger$
+nie można usunąć dodatniego licznika na niewyrównanej gałęzi.
+Z lematu \ref{lem:backwards} wynika $\cov(n)$.
+Gdy $\cov(n)$ nie zachodzi, wyjątek nigdy nie występuje i obrona
+jest strategią wygrywającą.
+\end{proof}
+
+\paragraph{Rola strażnika $T$.}
+Gdyby go usunąć z $g$, część parametru można byłoby odczytać dopiero
+po przejściu przez wcześniejszy test zera w programie. W obecnej
+konstrukcji próba przedwczesnego otwarcia daje dokładne wyrównanie:
+\[
+ I+r+lA\step g I+Q_o+r+lA\step\tau Q_o+r+(l+1)A,
+\]
+gdzie $r$ zawiera dostępną kopię $T$. Jest to cel lewego ataku
+z $I+r+(l+1)A$.
+
+\section{Wejścia bez ruchów cichych}\label{sec:interface}
+
+Sam zamrożony $T$ nie wystarcza: wejście $I$ można nadal usunąć
+w cichym sufiksie odpowiedzi. Budujemy więc gramatykę $G_0$
+z trzema cicho nieruchomymi typami $P,Q,T$.
+
+Do $G_{\rm f}$ dodajemy świeże $P,Q,Z,M_0$ i świeżą widoczną
+etykietę $\eta$. Zmieniamy \emph{tylko} regułę odczytu na
+$T\step d X+Z$ i dopisujemy
+\begin{equation}\label{eq:inner}
+\begin{aligned}
+ P&\step\eta M_0+I+A,& Q&\step\eta M_0+I,\\
+ Z&\step\eta M_0+I+A,\qquad&
+ M_0&\step\eta M_0+I,\\[-2pt]
+ &&M_0&\step\eta M_0+I+A.
+\end{aligned}
+\end{equation}
+Nowe typy nie mają innych reguł. Symbol $M_0$ będzie odróżniony
+od późniejszego, zewnętrznego $M$.
+
+\begin{lemma}[projekcja przy $M_0$]\label{lem:project0}
+Na konfiguracjach zawierających $M_0$ niech $\pi_0$ usuwa
+$P,Q,Z,M_0$, zachowując wszystkie typy $G_{\rm f}$. Wtedy
+\[
+ x\approx_0 y\quad\Longleftrightarrow\quad
+ \pi_0(x)\approx_{\rm f}\pi_0(y)
+ \qquad(x(M_0),y(M_0)>0).
+\]
+\end{lemma}
+\begin{proof}
+Rozszerzmy system $G_{\rm f}$ o globalne widoczne przejścia
+$z\step\eta z+I$ i $z\step\eta z+I+A$.
+Na obszarze z $M_0$ graf funkcji $\pi_0$ jest silną bisymulacją
+między systemami: każdy krok rzutuje się na odpowiedni krok,
+a każdy krok obrazu można podnieść. Dla $\eta$ oba podniesienia
+zapewnia obecny $M_0$. W zmienionym $d$ dodatkowy $Z$ znika
+w projekcji. Inne stare kroki działają na zachowanych tokenach.
+Obszar jest zamknięty na przejścia, bo $M_0$ nigdy nie znika.
+
+Graf projekcji pozwala przenosić słabe bisymulacje w obie strony:
+przeciwobraz bisymulacji jest bisymulacją, a obrazy par bisymilarnych
+też spełniają warunek dzięki podnoszeniu kroków. W rozszerzonym
+starym systemie równoważność zgadza się z $\approx_{\rm f}$
+na mocy lematu \ref{lem:add}. To dowodzi obu implikacji.
+\end{proof}
+
+\begin{lemma}[osłona przedwczesnego odczytu]\label{lem:shieldZ}
+$P+Z\approx_0 Q+Z$.
+\end{lemma}
+\begin{proof}
+Z tych konfiguracji dostępne są tylko kroki $\eta$.
+Na lewy atak z $P$ lub $Z$ prawa używa $Z$; na prawy atak z $Z$
+lewa także używa $Z$. Oba cele zawierają $M_0$ i mają projekcję $I+A$.
+Na prawy atak z $Q$ lewa używa $P$, a potem kasuje wytworzony $A$;
+obie projekcje to $I$. Stosujemy lemat \ref{lem:project0}.
+Dodając parę i jej odwrotność do $\approx_0$, otrzymujemy bisymulację.
+\end{proof}
+
+\begin{theorem}[dokładny interfejs]\label{thm:interface}
+Gramatyka $G_0$ spełnia dla wszystkich $n\in\N$
+\begin{equation}\label{eq:interface}
+ P+nT\approx_0 Q+nT
+ \quad\Longleftrightarrow\quad
+ A+I+nT\approx_{\rm f} I+nT
+ \quad\Longleftrightarrow\quad\neg\cov(n).
+\end{equation}
+Ponadto $P,Q,T$ nie mają reguł cichych. Jedyną regułą zmniejszającą
+liczność $T$ jest $T\step d X+Z$; inne reguły tego typu zachowują
+dokładnie jedną kopię, a inne źródła nie produkują $T$.
+\end{theorem}
+\begin{proof}
+Ostatnie własności wynikają wprost z pełnej listy reguł.
+Załóżmy najpierw równoważność pośrodku \eqref{eq:interface}.
+Do $\approx_0$ dołączamy pary
+\[
+ (P+nT+w,\ Q+nT+w)
+\]
+i ich odwrotności, dla wszystkich kontekstów $w$ z typów
+$G_{\rm f}$ bez $T$. Atak $\eta$ z wejścia dopasowuje drugie
+wejście; cele są równoważne przez lemat \ref{lem:project0}, założenie
+i kongruencję. Odczyt $d$ kopiujemy: powstaje wspólny $Z$, więc
+działa lemat \ref{lem:shieldZ} z pozostałym wspólnym kontekstem.
+Każdy ruch z $w$ lub strażniczy ruch z $T$ kopiujemy. Zmieniony
+kontekst nadal nie zawiera $T$, więc pozostajemy w tej rodzinie.
+Sprawdziliśmy obie strony i wszystkie źródła ataku.
+
+Odwrotnie, załóżmy $P+nT\approx_0 Q+nT$ i zaatakujmy z lewej
+$\eta$ do $M_0+I+A+nT$. Prawa strona jest cicho nieruchoma,
+a $\eta$ może wykonać tylko $Q$. Możliwe końce słabej odpowiedzi
+to dokładnie
+\[
+ M_0+I+nT,\qquad M_0+A+nT,\qquad M_0+nT.
+\]
+Dwa ostatnie nie mają słabego odczytu $\beta_I$, który ma lewy cel.
+Wytworzenie $I$ przez $M_0$ wymagałoby widocznego $\eta$, którego
+nie wolno użyć w odpowiedzi $\tau^*\beta_I\tau^*$.
+Pozostaje więc pierwszy cel. Lemat \ref{lem:project0} daje
+równoważność w $G_{\rm f}$, a lemat \ref{lem:frozen} kończy dowód.
+\end{proof}
+
+\begin{remark}[zamknięty podsystem]
+W $G_0$ wszystkie ciche kroki to stare $Y\to A$ i $A\to0$.
+Przypisanie wagi $2$ górnym typom wraz z $I$, a wagi $1$ typowi
+$A$ oraz typom cicho nieruchomym daje ściśle malejącą wagę każdego
+cichego kroku. Stąd każde ciche domknięcie i każdy zbiór słabych
+następców jednej etykiety są skończone. Nie oznacza to wspólnej
+granicy ich rozmiarów po wszystkich konfiguracjach.
+\end{remark}
+
+\section{Dwa wybory i odliczanie}\label{sec:countdown}
+
+W tej sekcji korzystamy wyłącznie z jawnego interfejsu twierdzenia
+\ref{thm:interface}. Wszystkie nowe typy i etykiety są rozłączne
+ze starymi. Równoważność po ostatnim rozszerzeniu oznaczamy $\approx'$.
+
+Dodajemy typy $F,R,D,B,M,S,J$ i świeże widoczne etykiety $a,b,c$.
+Zmieniamy starą regułę na
+\begin{equation}\label{eq:readB}
+ T\step d X+Z+B.
+\end{equation}
+Pozostałe stare reguły, w szczególności strażniki $T$, pozostają
+bez zmian. Pełna lista nowych reguł to
+\begin{equation}\label{eq:outer}
+\begin{array}{lll}
+ F\step c F+T,&F\step b M+P,&F\step b M+Q,\\
+ R\step c F+T,&R\step b M+Q,&\\
+ D\step c T,&D\step b M+P,&\\
+ B\step b M+P,&&\\
+ M\step c M+T,&M\step b M+P,&M\step b M+Q,\\
+ S\step\tau J,&S\step a F,&\\
+ J\step\tau J+D,&J\step a R.&
+\end{array}
+\end{equation}
+Nie ma innych nowych reguł. Każdy wiersz nadal przepisuje jeden token.
+
+\subsection{Intuicja, która będzie użyta w dowodzie}
+$F$ oferuje dwa wyjścia $b$: do starego $P$ lub starego $Q$.
+$R$ sam oferuje tylko wyjście do $Q$. Każdy zapasowy $D$ dostarcza
+brakującej możliwości wyjścia do $P$, ale może też zostać zużyty
+przez $c$, tworząc $T$. Spoiler, atakując z prawego zapasu, wymusza
+wtedy po jednej kopii $T$ również z lewej strony. Gdy zapas się
+wyczerpie, pozostaje dokładnie porównanie $P+nT$ z $Q+nT$.
+
+Przedwczesne skasowanie już zbudowanego $T$ przez $d$ tworzy $B$.
+Ten token przywraca brakujący wybór do $P$ także przy pustym zapasie.
+Nie ograniczamy więc Spoilerowi legalnych ataków; zapewniamy
+Duplikatorowi obronę przed odczytem w niewłaściwym momencie.
+Po wyjściu $b$ trwały $M$ pozwala zapomnieć zewnętrzne sterowanie.
+
+\subsection{Projekcja i dwa lematy osłonowe}
+\begin{lemma}[projekcja przy $M$]\label{lem:project}
+Na zamkniętym obszarze konfiguracji bez $S,J$, zawierających $M$,
+niech $\pi$ usuwa $F,R,D,B,M$ i zachowuje wszystkie stare typy.
+Wtedy
+\[
+ x\approx' y\quad\Longleftrightarrow\quad
+ \pi(x)\approx_0\pi(y).
+\]
+\end{lemma}
+\begin{proof}
+Dodajmy do starego systemu globalne przejścia
+\[
+ z\step c z+T,\qquad z\step b z+P,\qquad z\step b z+Q.
+\]
+Graf $\pi$ jest silną bisymulacją z tym systemem na wskazanym
+obszarze. Stare kroki podnoszą się przez stare tokeny, a dodatkowy
+$B$ w \eqref{eq:readB} znika pod projekcją. Każdy nowy krok ma
+jeden z trzech podanych obrazów, wszystkie trzy można zaś podnieść
+przez $M$. Token $M$ jest trwały. Obszar bez $S,J$ jest zamknięty,
+bo żadna reguła nie wytwarza tych typów.
+Tak jak w lemacie \ref{lem:project0} przenosimy bisymulacje w obie
+strony. Lemat \ref{lem:add} usuwa następnie świeże $b,c$.
+\end{proof}
+
+\begin{remark}[zakaz nieuprawnionego uproszczenia]
+Nie twierdzimy, że zmiana $T\step d X+Z$ na
+$T\step d X+Z+B$ zachowuje wszystkie stare równoważności.
+Taka ogólna zachowawczość jest \status{DISPROVED}:
+w gramatyce z $P\step d0$, $Q\step d0$, $T\step d0$ mamy
+$P\approx T$; po zmianie ostatniej reguły na $T\step dB$
+i dodaniu $B\step b M+P$ tylko $T$ ma ślad $db$.
+Właściwy dowód używa starej równoważności wyłącznie przez projekcję
+na obszarze z $M$.
+\end{remark}
+
+\begin{lemma}[absorpcja zapasu]\label{lem:absorb}
+Dla każdego $t\in\N$ zachodzi $F+tD\approx' F$.
+\end{lemma}
+\begin{proof}
+Do $\approx'$ dodajemy obie orientacje wszystkich par
+$(F+tD+w,F+w)$, gdzie $w$ nie zawiera $S,J$.
+Ruch z kontekstu kopiujemy. Na $c$ z $F$ odpowiada drugi $F$;
+oba konteksty zyskują $T$. Na $c$ z lewego $D$ odpowiada prawy $F$;
+zapas zmniejsza się o jeden, a kontekst znowu zyskuje $T$.
+Każde $b$ z wyróżnionego $F$ lub $D$ dopasowujemy takim wyjściem
+drugiej strony, które wybiera to samo $P$ albo $Q$.
+Oba cele mają $M$ i identyczną starą projekcję, więc są równoważne
+przez lemat \ref{lem:project}. To wszystkie przypadki.
+\end{proof}
+
+\begin{lemma}[osłona $B$]\label{lem:shieldB}
+Dla każdego $t\in\N$ zachodzi $F+B\approx' R+tD+B$.
+\end{lemma}
+\begin{proof}
+Sprawdzamy pary ze wspólnym kontekstem bez $S,J$ oraz ich odwrotności.
+Ruch kontekstu kopiujemy. Prawy $D\step cT$ dopasowujemy lewym
+$F\step cF+T$; otrzymujemy tę samą rodzinę z $t-1$ i wspólnym $T$.
+Ruch $c$ z $R$ dopasowujemy ruchem z $F$, a lewy $c$ z $F$
+ruchem z $R$. Oba cele mają wtedy $F$, różnią się co najwyżej
+$tD$ i są równoważne przez lemat \ref{lem:absorb}.
+
+Przy $b$ obie strony mają dostęp do obu obrazów: lewa przez $F$,
+prawa do $Q$ przez $R$, a do $P$ przez $B$ (również gdy $t=0$).
+Każdy atak $b$, także zużywający sam $B$ albo $D$, dopasowujemy
+wyjściem z tym samym obrazem $P$ lub $Q$. Cele zawierają $M$
+i mają identyczne projekcje. Stosujemy lemat \ref{lem:project}.
+Po takim wyjściu osłona $B$ nie musi już pozostać.
+\end{proof}
+
+\subsection{Dokładny test jednego parametru}
+\begin{theorem}[odliczanie]\label{thm:countdown}
+Dla każdego $n\in\N$ zachodzi
+\begin{equation}\label{eq:countdown}
+ F\approx' R+nD\quad\Longleftrightarrow\quad
+ P+nT\approx_0 Q+nT.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Najpierw załóżmy prawą stronę. Rozważmy rodzinę par
+\begin{equation}\label{eq:clean}
+ (F+kT+w,\ R+(n-k)D+kT+w),\qquad 0\le k\le n,
+\end{equation}
+gdzie $w$ jest dowolnym starym kontekstem $G_0$ bez $T$.
+Dołączamy obie orientacje tej rodziny do $\approx'$.
+Pokażemy warunek bisymulacji, rozpatrując wszystkie źródła kroku.
+\begin{enumerate}
+\item Prawy $D\step cT$ dopasowujemy przez lewy $F\step cF+T$.
+Przechodzimy do pary \eqref{eq:clean} z $k+1$.
+\item Prawy $R\step cF+T$ dopasowujemy przez lewy $F$.
+Lewy $F\step cF+T$ dopasowujemy przez prawy $R$.
+Po obu krokach cele różnią się wyłącznie dodatkowymi kopiami $D$
+przy $F$, więc stosujemy lemat \ref{lem:absorb} i kongruencję.
+\item Prawy $R\step bM+Q$ dopasowujemy lewym wyjściem do $Q$.
+Prawy $D\step bM+P$ dopasowujemy lewym wyjściem do $P$.
+Lewy wybór do $Q$ dopasowujemy przez $R$.
+Lewy wybór do $P$ przy $k<n$ dopasowujemy przez dostępny $D$.
+Każda z tych par celów zawiera $M$ i ma identyczną projekcję.
+\item Pozostaje lewy wybór do $P$ przy $k=n$.
+Prawa odpowiada przez $R$ do $Q$. Projekcje to
+$P+nT+w$ i $Q+nT+w$, równoważne przez założenie i kongruencję.
+Wszystkie przypadki $b$ zamyka lemat \ref{lem:project}.
+\item Stary ruch z $w$ kopiujemy. Stara reguła o źródle innym
+niż $T$ nie produkuje $T$, więc nowy kontekst jest dopuszczalny.
+Ruch $T$ zachowujący ten typ również kopiujemy; tylko wspólny
+kontekst się zmienia.
+\item Destrukcyjny odczyt $T\step d X+Z+B$ kopiujemy.
+Po obu stronach powstaje wspólny $B$, więc cele są równoważne
+przez lemat \ref{lem:shieldB} z pozostałym wspólnym kontekstem.
+\end{enumerate}
+Nowe $F,R,D$ nie mają cichych kroków. Powyższa lista obejmuje
+również ciche kroki starego kontekstu. Zatem skonstruowaliśmy
+bisymulację; dla $k=0,w=0$ otrzymujemy lewą stronę.
+
+Dla kierunku przeciwnego załóżmy $F\approx' R+nD$.
+Spoiler wykonuje z prawej kolejno $n$ kroków $D\step cT$.
+Każda odpowiedź z lewej musi być $F\step cF+T$:
+$c$ jest świeże, a obecne $F,R,D,T$ nie mają cichych ruchów.
+Nie ma więc niepustych cichych prefiksów ani sufiksów.
+Otrzymujemy równoważną parę
+\[
+ F+nT\quad\text{i}\quad R+nT.
+\]
+Teraz lewa wykonuje $F\step bM+P$.
+Z prawej jedynym dopasowaniem jest $R\step bM+Q$;
+także po nim obecne $M,Q,T$ są cicho nieruchome.
+Cele to dokładnie $M+P+nT$ i $M+Q+nT$.
+Lemat \ref{lem:project} daje prawą stronę \eqref{eq:countdown}.
+Dla $n=0$ pierwsza sekwencja jest pusta i od razu wykonujemy $b$.
+\end{proof}
+
+\section{Jeden korzeń i dowód nierozstrzygalności}\label{sec:root}
+
+\begin{lemma}[egzystencjalna bramka]\label{lem:root}
+W pełnej gramatyce z \eqref{eq:outer}
+\[
+ S\approx' J\quad\Longleftrightarrow\quad
+ \exists n\in\N\;(F\approx' R+nD).
+\]
+\end{lemma}
+\begin{proof}
+Jeśli $S\approx' J$, rozpatrzmy silny lewy atak $S\step aF$.
+Słabe odpowiedzi z $J$ to \emph{dokładnie} cele $R+nD$:
+cichy prefiks powtarza $J\step\tau J+D$ dowolną skończoną liczbę
+razy, następnie $J\step aR$ usuwa jedyny $J$. Typy $R,D$ nie mają
+cichych ruchów, więc sufiks jest pusty. Istnieje zatem wymagane $n$.
+
+Jeśli takie $n$ istnieje, do $\approx'$ dołączmy $(S,J)$ i $(J,S)$.
+Atak $S\step aF$ dopasowujemy odpowiedzią z tym $n$.
+Atak $S\step\tau J$ dopasowujemy postojem z prawej.
+Każdy silny atak z prawego $J$ można skopiować z lewej po
+$S\step\tau J$: dla produkcji zapasu dostajemy po obu stronach
+$J+D$, a dla $a$ po obu stronach $R$. To wszystkie reguły korzeni,
+więc otrzymana relacja jest bisymulacją.
+\end{proof}
+
+\begin{proof}[Dowód dolnej granicy w twierdzeniu \ref{thm:main}]
+Z danego $\Pprog$ konstruujemy maszynę z sekcji \ref{sec:reset},
+kompilację z sekcji \ref{sec:compiler}, zamrożenie, interfejs i końcową
+bramkę. Wszystkie etapy są skończonymi operacjami na opisach.
+Nie wykonujemy programu i nie szukamy czasu jego zatrzymania.
+
+Łącząc lemat \ref{lem:root}, twierdzenia \ref{thm:countdown}
+i \ref{thm:interface} oraz lemat \ref{lem:bound}, otrzymujemy
+\[
+\begin{aligned}
+ S\approx' J
+ &\ \Longleftrightarrow\ \exists n\;(F\approx' R+nD)\\
+ &\ \Longleftrightarrow\ \exists n\;(P+nT\approx_0 Q+nT)\\
+ &\ \Longleftrightarrow\ \exists n\;\neg\cov(n)\\
+ &\ \Longleftrightarrow\ \Pprog\text{ zatrzymuje się}.
+\end{aligned}
+\]
+Jeśli program kończy po $H$ instrukcjach, świadkami są dokładnie
+$n\ge H+2$. Jeśli nie kończy, nie ma świadka.
+Parametr $n$ nie jest potrzebny podczas budowy gramatyki:
+wybiera go Duplikator w słabej odpowiedzi na jeden atak.
+
+Przepis tworzy skończenie wiele typów i etykiet. Wszystkie reguły
+mają jedno źródło tokenowe, a $S,J$ są pojedynczymi typami.
+Redukcja jest więc redukcją wiele-do-jednego do zwykłego problemu
+BPP. Klasyczna $\Sigma^0_1$-trudność zatrzymania daje dolną granicę.
+\end{proof}
+
+\section{Górna granica i rola arytmetyki Presburgera}\label{sec:pa}
+
+\begin{theorem}[wynik z literatury]\label{thm:semidecision}
+Słaba bisymilarność skończonych BPP jest półrozstrzygalna.
+\end{theorem}
+Wynik pochodzi z pracy Esparzy \cite{esparza}; poniżej przypominamy
+mechanizm certyfikatu, aby wyjaśnić pozorny konflikt z nierozstrzygalnością.
+Korzysta on z dwóch faktów: kongruencje na $\N^d$ są semiliniowe
+\cite{eilenberg}, a relacje słabych przejść BPP mają efektywne
+opisy presburgerowskie \cite{esparza,hofman}.
+
+\begin{proof}[Argument certyfikatowy]
+Dla ustalonej gramatyki o $d$ typach relacja $\approx$ jest
+kongruencją na $\N^d$ przez lemat \ref{lem:basic}. Ma więc pewną
+formułę Presburgera. Enumerujemy formuły $E(p,q)$ w $2d$ zmiennych.
+Dla każdej rozstrzygamy: symetrię, zawieranie podanej pary wejściowej
+oraz, dla każdej etykiety $a$, zdanie
+\[
+\begin{split}
+ \forall p,q,u\quad
+ E(p,q)\land\operatorname{Step}_a(p,u)
+ \ \Longrightarrow\qquad\qquad\\[-2pt]
+ \exists v\bigl(\operatorname{Weak}_a(q,v)\land E(u,v)\bigr).
+\end{split}
+\]
+Relacje $\operatorname{Step}_a$ i $\operatorname{Weak}_a$ są
+efektywnie definiowalne w tej arytmetyce; dla $\tau$ druga oznacza
+domknięcie ciche. Testy są rozstrzygalne. Przyjęty kandydat jest
+bisymulacją, zatem potwierdza prawdziwą odpowiedź. Gdy para jest
+bisymilarna, enumeracja znajdzie co najmniej formułę pełnej relacji
+$\approx$. Półalgorytm zatrzymuje się dokładnie na instancjach dodatnich.
+\end{proof}
+
+W połączeniu z dolną granicą z sekcji \ref{sec:root} daje to
+$\Sigma^0_1$-zupełność, kończąc dowód twierdzenia \ref{thm:main}.
+
+\begin{corollary}[niejednostajność]\label{cor:nonuniform}
+Dla każdej ustalonej skończonej gramatyki $G$ istnieje algorytm
+rozstrzygający $p\approx_G q$ przy zmiennych $p,q$. Nie istnieje
+jednak algorytm, który z dowolnej gramatyki $G$ wyznacza pełną formułę
+Presburgera relacji $\approx_G$.
+\end{corollary}
+\begin{proof}
+Dla ustalonego $G$ można wpisać istniejącą formułę $\approx_G$
+na stałe w program i rozstrzygać jej wartości. To twierdzenie
+o istnieniu algorytmu, nie metoda jego wyznaczenia z $G$.
+Jednolita konstrukcja formuły pozwoliłaby rozstrzygać pełny problem,
+wbrew twierdzeniu \ref{thm:main}.
+\end{proof}
+
+Kolejność kwantyfikatorów jest zasadnicza:
+\[
+ \forall G\ \exists\varphi_G\quad\text{nie daje obliczalnej funkcji}
+ \quad G\longmapsto\varphi_G.
+\]
+Nie przeczy temu także istnienie strategii Duplikatora definiowalnej
+w arytmetyce Presburgera dla ustalonej gramatyki. Samo istnienie
+opisu nie wyznacza jednolitej procedury znalezienia go.
+
+\section{Zakres kontroli, ograniczenia i dalsza ocena}
+
+\paragraph{Sprawdzone elementy.}
+Niezależna kontrola przed przygotowaniem manuskryptu objęła trzy części:
+(1) bilans cyklu, rachunek zapotrzebowań i pełną obronę kanoniczną;
+(2) zamrożenie, ruchy przedstartowe i wszystkie ciche sufiksy bramki;
+(3) projekcję końcową, absorpcję, osłonę i obie implikacje odliczania.
+Sprawdzono $m=0$, $n=0$, zatrzymanie bez wykonania instrukcji,
+utknięte makroinstrukcje, sztuczne znaczniki i wiele kopii sterowania.
+
+\paragraph{Decyzje metodologiczne.}
+Nie używamy skończonych eksperymentów jako dowodu.
+Nie używamy szkicu z innymi generatorami zamieszczonego w dalszej
+części wcześniejszych notatek o zamrożeniu. Nie wywodzimy twierdzenia
+z pomocniczej gry o ograniczonym zbiorze ataków. Wszystkie strategie
+obrony sprawdzono dla swobodnych silnych ataków z obu stron;
+lemat \ref{lem:basic} przenosi wynik do konwencji słabych ataków.
+
+\paragraph{Czego wynik nie mówi.}
+Nie otrzymujemy jednej stałej gramatyki z nierozstrzygalną relacją
+między jej konfiguracjami. Gramatyka zależy od programu.
+Nie wykazujemy tutaj analogicznego wyniku dla normowanych BPP,
+bisymilarności branching ani wariantów zachowujących dywergencję.
+Nie twierdzimy, że sama nierozstrzygalność wyklucza istnienie
+presburgerowskich strategii. Nie deklarujemy ustalenia pierwszeństwa
+publikacyjnego. Ocena niezależnego recenzenta oraz formalizacja
+pozostają zadaniami poza zakresem tego dokumentu.
+
+\paragraph{Najkrótsza ścieżka sprawdzania dowodu.}
+Najpierw należy sprawdzić obronę kanoniczną w sekcji
+\ref{sec:compiler}: to miejsce chroniące przed nieplanowanymi ruchami.
+Następnie należy sprawdzić zakaz przejścia przez $g$ z niezużytym $T$
+oraz listę cichych sufiksów w sekcji \ref{sec:interface}.
+Na końcu wystarczy skontrolować rodzinę \eqref{eq:clean} i dokładność
+zbioru odpowiedzi $R+nD$ w lemacie \ref{lem:root}.
+Pozostałe kroki składają te równoważności bez zmiany kwantyfikatorów.
+
+\appendix
+\section{Mapa zależności i oznaczeń}
+
+\begin{center}\small
+\begin{tabular}{p{.28\textwidth}p{.63\textwidth}}
+\toprule
+Etap & Wymagane wcześniejsze wyniki\\
+\midrule
+Granica $H+1$ & Bilans masy \eqref{eq:mass}; poprawność uczciwego cyklu\\
+Kompilacja progu & Dokładni poprzednicy stożków; opcjonalność; prywatne odczyty;
+potencjał $\Phi$; pojedynczość sterowania\\
+Zamrożenie & Kompilacja; rozszerzona obrona; strażnik $T$ przy $g$\\
+Interfejs $P,Q,T$ & Zamrożenie; projekcja $M_0$; osłona $Z$\\
+Odliczanie & Interfejs; projekcja $M$; absorpcja $D$; osłona $B$\\
+Jedna para & Odliczanie; dokładne słabe cele korzenia $J$\\
+$\Sigma^0_1$-zupełność & Jedna para; klasyczny problem stopu;
+znana półdecyzja BPP\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\begin{tabular}{lp{.72\textwidth}}
+\toprule
+Symbol & Znaczenie\\
+\midrule
+$\Pprog,\Rmach$ & Program deterministyczny i wynikowa maszyna resetująca\\
+$C,f,u,x_i,y_i$ & Liczniki maszyny, nie dodatkowe reguły wielotokenowe BPP\\
+$A,K$ & Dolny token oraz ochronny znacznik końcowy\\
+$Q_i,Q_\dagger,R_e$ & Sterowania BPP, w tym świeży koniec i faza zmniejszenia\\
+$X_j,U_e$ & Liczniki zapotrzebowania i znaczniki pojedynczego zużycia\\
+$I,T$ & Wejście do odwróconego programu i zamrożona jednostka progu\\
+$P,Q,Z,M_0$ & Dwa cicho nieruchome wejścia, osłona wewnętrzna i trwały projektor\\
+$F,R,D,B,M$ & Dwa stany odliczania, zapas, osłona zewnętrzna i projektor\\
+$S,J$ & Pojedyncze tokeny końcowej instancji problemu\\
+$\beta_Y,h,g,d,\eta,a,b,c$ & Parametrycznie świeże etykiety; jedyną cichą etykietą jest $\tau$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Pochodzenie materiału i odtwarzanie PDF}
+
+Poniższe pliki identyfikują wcześniejsze notatki projektu; znajomość
+ich treści nie jest potrzebna do przeczytania dowodu w tym artykule.
+Wszystkie ścieżki podano względem katalogu głównego repozytorium.
+\begin{enumerate}
+\item \file{WORKSPACE/examples/gramatyka-diagonalna-006.md}, części 1--2:
+kompilacja programu do pojemności i dokładny próg $H+2$.
+\item \file{WORKSPACE/proof_attempts/maszyny-resetujace-006.md}:
+pełna tabela i obrona kanoniczna dla pokrywalności.
+\item \file{WORKSPACE/lemmas/zamrozony-prog-maszyny-resetujacej.md}:
+zamrożenie i cicho nieruchome wejścia, bez późniejszego szkicu.
+\item \file{WORKSPACE/proof_attempts/dwa-wybory-i-odliczanie.md}:
+końcowa konstrukcja wskazana przez użytkownika.
+\item \file{WORKSPACE/logs/artykul-nierozstrzygalnosc.md}:
+zakres audytu i przygotowania niniejszego wydania.
+\end{enumerate}
+Względem tych notatek zmieniono nazwy kolidujących obiektów:
+znacznik ochronny to tutaj $K$, bilety faz to $U_e$, zamrożony token
+to $T$, wewnętrzna litera otwarcia to $\eta$, a wewnętrzny trwały
+token to $M_0$. Nie utożsamiamy ich z zewnętrznymi $P,D,b,M$.
+
+Źródłem niniejszego dokumentu jest plik
+\file{nierozstrzygalnosc-slabej-bisymilarnosci-bpp.tex} w katalogu
+\file{WORKSPACE/articles/}. Polecenie
+\begin{center}\file{bash WORKSPACE/articles/build-pdf.sh}\end{center}
+odtwarza PDF przy zainstalowanym XeLaTeX i wskazanych pakietach.
+Skrypt tworzy lokalny format, nie wymaga modyfikacji systemowej
+instalacji TeX i zachowuje diagnostykę osobno od artykułu.
+
+\begin{thebibliography}{9}
+\bibitem{minsky}
+Marvin L. Minsky.
+\emph{Computation: Finite and Infinite Machines}.
+Prentice-Hall, 1967.
+
+\bibitem{eilenberg}
+Samuel Eilenberg, Marcel P. Schützenberger.
+\emph{Rational sets in commutative monoids}.
+Journal of Algebra 13 (1969), 173--191.
+\href{https://doi.org/10.1016/0021-8693(69)90070-2}{doi:10.1016/0021-8693(69)90070-2}.
+
+\bibitem{esparza}
+Javier Esparza.
+\emph{Petri Nets, Commutative Context-Free Grammars, and Basic Parallel Processes}.
+Fundamenta Informaticae 31(1) (1997), 13--25.
+\href{https://doi.org/10.3233/FI-1997-3112}{doi:10.3233/FI-1997-3112}.
+\href{https://archive.model.in.tum.de/um/bibdb/esparza/FUND.pdf}{Kopia autorska}.
+
+\bibitem{hofman}
+Piotr Hofman, Patrick Totzke.
+\emph{Approximating Weak Bisimilarity of Basic Parallel Processes}.
+Electronic Proceedings in Theoretical Computer Science 89 (2012), 99--113.
+\href{https://doi.org/10.4204/EPTCS.89.8}{doi:10.4204/EPTCS.89.8}.
+\href{https://arxiv.org/abs/1208.2751}{arXiv:1208.2751}.
+
+\bibitem{czerwinski}
+Wojciech Czerwiński, Piotr Hofman, Sławomir Lasota.
+\emph{Decidability of Branching Bisimulation on Normed Commutative Context-Free Processes}.
+Theory of Computing Systems 55 (2014), 136--169.
+\href{https://doi.org/10.1007/s00224-013-9505-9}{doi:10.1007/s00224-013-9505-9}.
+\end{thebibliography}
+\end{document}
