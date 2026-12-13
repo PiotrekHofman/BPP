@@ -2,12 +2,13 @@
 \documentclass[a4paper,11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[polish]{babel}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[polish]{babel}
 \usepackage[margin=22mm,top=19mm,bottom=20mm]{geometry}
 \usepackage{array,booktabs,tabularx,xcolor}
 \definecolor{akcent}{HTML}{18574F}
 \usepackage[unicode,colorlinks,linkcolor=akcent,urlcolor=akcent,citecolor=akcent]{hyperref}
+\usepackage{docmute}
 \hypersetup{pdftitle={Dziesięć hipotez o presburgerowskiej randze Spoilera w BPP}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt plus 1pt minus 1pt}
@@ -34,15 +35,24 @@ randze Spoilera w BPP\par}
 \end{center}
 
 \textbf{Wynik.}
-Globalny certyfikat wymiaru $m$ istnieje dokładnie wtedy, gdy każdą
-półprostą z wybranej skończonej rodziny obejmuje certyfikat tego samego
-wymiaru (\HH{9}). Dowodzimy istnienia
-globalnej rangi skalarnej przy samym cichym kasowaniu oraz przy co najwyżej
-jednym typie nieograniczonym w postaciach normalnych. Przy bisymilarności
-identycznościowej wyprowadzamy certyfikat z warstwy bez najwyższego typu.
-Dla dwóch typów wystarcza jeden certyfikat obejmujący sąsiednie potęgi niższego typu
-(s.~\pageref{wyn:os}). Istnienie rangi dla każdej gramatyki pozostaje
-otwarte (\HH{10}).
+Hipoteza o istnieniu dla każdej gramatyki globalnej rangi PA o wartościach
+w $\N$ jest obalona (dowód na s.~\pageref{wynik:brak-rangi-w-N}).
+W obu grach każda gramatyka dwutypowa ma globalną rangę skalarną
+definiowalną w arytmetyce Presburgera (s.~\pageref{wynik:dwa-pelny}).
+Dla każdego $m\ge1$ podajemy gramatykę na $3m+1$ typach, której
+globalny certyfikat w obu grach wymaga dokładnie $m+1$ współrzędnych PA.
+Wymiar $m$ nie obejmuje nawet nieskończonego podzbioru par
+$((n+1)A,nA)$ jednym certyfikatem (s.~\pageref{wynik:hierarchia-wymiarow}).
+Prostszy przykład dla wymiaru dwa ma na tej osi liczbę rund
+$n^2+O(n)$ (s.~\pageref{wynik:kwadrat}).
+Przy trzech typach i $3A\not\eqw4A$ do rangi globalnej wystarcza
+jeden certyfikat obejmujący różne liczności dwóch wyższych typów
+(s.~\pageref{wynik:trzy-koszt}).
+Dla dowolnej gramatyki \HH{9} sprowadza istnienie rangi ustalonego
+wymiaru do skończenie wielu półprostych. Wersję wektorową \HH{10}
+obala jedna gramatyka i jedna półoś, której żaden certyfikat PA
+w skończonym wymiarze nie przecina nieskończenie wiele razy
+(s.~\pageref{wynik:brak-rangi-wektorowej}).
 
 \textbf{Wspólne założenia H1--H10.}
 Gramatyka BPP $G$ ma $d\ge1$ typów i skończenie wiele reguł
@@ -88,7 +98,7 @@ Każdy certyfikat skalarny spełnia $h_V^G(z)\le r(z)+1$ dla każdego $z\in U$.
 \HH{7} & Odjęcie kontekstu, nasycenie i skończona suma zachowują wymiar & dowód dla L\\
 \HH{8} & Granica liniowa dla $h_V$ na $\D_G$ jest równoważna granicom na wybranych półprostych & dowód\\
 \HH{9} & Przy ustalonym $m$ lokalne certyfikaty dla tych półprostych są równoważne globalnemu & dowód\\
-\HH{10} & Każda $G$ dopuszcza wymiar $m$ wspólny dla certyfikatów wszystkich wybranych półprostych & otwarta\\
+\HH{10} & Każda $G$ ma globalną rangę PA o wartościach w $\N$ & obalona\\
 \bottomrule
 \end{tabularx}
 
@@ -564,10 +574,37 @@ Z \HH{6} otrzymujemy go w S przy tym samym $m$.
 \end{proof}
 
 \newpage
-\section*{Pozostała hipoteza i granice argumentu}
-\hyp{10}{Każda gramatyka dopuszcza wspólny wymiar certyfikatów dla wszystkich wybranych półprostych}{Otwarta}
-\textbf{Wersja wektorowa.} Dla gramatyk ze wspólnych założeń i rodziny
-$\mathcal L_G$ skonstruowanej przed \HH{8} hipoteza ma postać
+\section*{Ranga w liczbach naturalnych i rozszerzenie wektorowe}
+\hyp{10}{Każda gramatyka ma globalną rangę presburgerowską o wartościach w liczbach naturalnych}{Obalona w obu grach}
+\phantomsection\label{wynik:brak-rangi-w-N}
+Ustalmy wariant gry $V\in\{\SL,\LL\}$. Pytamy, czy dla każdej gramatyki
+$G$ istnieje funkcja $r:\D_G\to\N$ spełniająca $\cert_V^1(\D_G,r)$.
+
+\begin{proof}[Dowód przez sprzeczność]
+Weźmy gramatykę czterotypową ze s.~\pageref{wynik:kwadrat}
+i pary $z_n=((n+1)A,nA)$. Dla każdego $n$ należą one do $\D_G$,
+bo opisana tam strategia silnych ataków wymusza wygraną. Z kolei
+strategia Duplikatora nawet przeciw słabym atakom z obu stron daje
+$h_V(z_n)\ge n(n-1)+2$ dla każdego $n\ge1$.
+Przypuśćmy, że dla tej gramatyki istnieje $r$. Po każdej odpowiedzi
+na atak wskazany przez certyfikat wartość $r$ maleje co najmniej o jeden,
+więc $h_V(z_n)\le r(z_n)+1$.
+
+Funkcja $f(n)=r(z_n)$ ma graf PA przez podstawienie liniowe, więc
+jest ograniczona przez $C(1+n)$ dla pewnej stałej $C$.
+Istotnie, jej graf jest sumą skończenie wielu zbiorów liniowych
+\cite{GS}. W każdym takim zbiorze okres $(u,v)$ z $u=0$ musi mieć
+$v=0$ przez jednowartościowość. Dla $u>0$ ilorazy $v/u$ mają
+wspólną skończoną granicę, bo jest tylko skończenie wiele okresów.
+Uwzględniając punkty bazowe, dostajemy podane oszacowanie.
+Nierówności $n(n-1)+2\le h_V(z_n)\le C(1+n)+1$ są sprzeczne dla dużych $n$.
+Ten sam argument działa dla wykładniczej dolnej granicy w przypadku
+$m=1$ ze s.~\pageref{wynik:hierarchia-wymiarow}.
+\end{proof}
+
+\textbf{Hipoteza wektorowa, obalona w obu grach.} Dopuszczamy teraz wartości w $\N^m$
+z porządkiem leksykograficznym. Dla rodziny $\mathcal L_G$ zdefiniowanej
+przed \HH{8} tę hipotezę można zapisać jako
 \[
 \begin{gathered}
  \forall G\quad \exists m\in\N_{\ge1}\quad \forall\ell\in\mathcal L_G
@@ -576,12 +613,99 @@ $\mathcal L_G$ skonstruowanej przed \HH{8} hipoteza ma postać
                  \forall n\in\N\ \ell(n)\in U_\ell\ \bigr].
 \end{gathered}
 \]
-Wymiar $m$ może zależeć od $G$. Dla każdej półprostej wybiera się
+Wymiar $m$ może zależeć od $G$. Odwrócenie kwantyfikatorów do
+$\exists m\,\forall G$ daje zdanie fałszywe
+(s.~\pageref{wynik:hierarchia-wymiarow}).
+Dla każdej półprostej wybiera się
 jedną dziedzinę i jeden graf PA przed wyborem $n$.
-\textbf{Wersja skalarna} wymaga, aby powyższe zdanie zachodziło
-z $m=1$ dla każdej $G$. Na mocy \HH{9} wersje te są odpowiednio
-równoważne istnieniu globalnego certyfikatu w pewnym skończonym
-wymiarze oraz istnieniu globalnego certyfikatu skalarnego dla każdej $G$.
+Na mocy \HH{9} powyższe zdanie jest równoważne istnieniu globalnego
+certyfikatu w pewnym skończonym wymiarze dla każdej $G$.
+Podstawienie $m=1$ daje pierwotną hipotezę skalarną.
+
+\phantomsection\label{wynik:brak-rangi-wektorowej}
+\paragraph{Jedna gramatyka dla wszystkich wymiarów.}
+Deterministyczny program można efektywnie przetłumaczyć na gramatykę
+spełniającą założenia H10 i półoś $z_n=(A+Q+nX,Q+nX)$.
+Jeżeli program wykona dokładnie $H$ instrukcji i stanie, to $z_n$
+jest nierównoważna dla $n\le H+1$ i równoważna dla $n\ge H+2$.
+Jeżeli działa bez końca, każda para na osi jest nierównoważna.
+Istnienie certyfikatu PA w jakimkolwiek skończonym wymiarze, którego
+dziedzina przecina oś nieskończenie wiele razy, można półrozpoznać
+przez wyliczanie formuł i sprawdzanie spadku oraz warunku
+$\forall b\,\exists n\ge b\ (z_n\in U)$.
+Gdyby dla każdego programu niekończącego się taki certyfikat istniał,
+otrzymalibyśmy półalgorytm dla niekończenia. Zatem dla pewnej jednej
+gramatyki każdy certyfikat gry L obejmuje tylko skończenie wiele punktów
+osi. Każdy certyfikat S dopuszcza swoje silne ataki także w L.
+Skończony przepis budowy pojedynczego świadka wraz z dowodem kompilacji
+podaje \nolinkurl{WORKSPACE/examples/gramatyka-diagonalna-006.md}.
+
+\paragraph{Jeden wymiar do sprawdzenia dla ustalonej gramatyki.}
+\label{wynik:kompresja-wymiaru}
+Jeżeli $G$ ma $d$ typów, to istnienie globalnego certyfikatu PA
+w pewnym skończonym wymiarze jest równoważne istnieniu takiego
+certyfikatu w wymiarze $2d+1$. Dotyczy to obu wariantów gry.
+
+\begin{proof}
+Ogólniej, niech $f:U\to\N^k$ ma graf PA, gdzie $U\subseteq\N^q$.
+Skonstruujemy osadzenie PA obrazu $f$ z porządkiem leksykograficznym
+w $\{0,\ldots,L\}\times\N^q$ z tym samym porządkiem.
+Zapiszmy graf jako sumę $L$ zbiorów liniowych. W jednym z nich
+niech $(u_j,v_j)$ będą okresami, z częściami wejściowymi $u_j$
+i wyjściowymi $v_j$. Każda wymierna zależność między $u_j$ zachodzi
+z tymi samymi współczynnikami między $v_j$. Po usunięciu mianowników
+i przeniesieniu ujemnych wyrazów na drugą stronę dostajemy bowiem
+dwa punkty tego składnika o tym samym wejściu. Jednowartościowość
+$f$ daje równe wyjścia. Zatem przestrzeń rozpięta przez $v_j$
+ma wymiar co najwyżej $q$.
+
+Niech $C_i$ będzie rzutem $i$-tego składnika na wyjście. Przeglądamy
+współrzędne w kolejności leksykograficznej i zachowujemy współrzędną,
+gdy jej funkcjonał na przestrzeni rozpiętej przez okresy wyjściowe
+jest liniowo niezależny od wcześniej zachowanych. Pierwszą współrzędną,
+na której różnią się dwa punkty $C_i$, musieliśmy zachować, gdyż
+wszystkie wcześniejsze funkcjonały znikają na ich różnicy.
+Po dopełnieniu zerami otrzymujemy więc projekcję $\pi_i$ osadzającą
+$C_i$ w $\N^q$ z zachowaniem porządku.
+
+Dla $x$ z całego obrazu weźmy najmniejszy leksykograficznie
+$y\in C_i$ spełniający $x\le_{\rm lex} y$, o ile taki punkt istnieje.
+Minimum istnieje w każdym niepustym podzbiorze $\N^k$ i jego graf
+opisuje formuła PA. Ustalmy $e_i(x)=(0,\pi_i(y))$ w tym przypadku
+oraz $e_i(x)=(1,0,\ldots,0)$ w przeciwnym. Każde $e_i$ jest
+niemalejące. Jeżeli $x<_{\rm lex}x'$ i $x\in C_i$, to
+$e_i(x)<_{\rm lex}e_i(x')$. Suma współrzędna
+$E(x)=\sum_{i=1}^{L} e_i(x)$ ściśle zachowuje porządek.
+Na najwcześniejszej współrzędnej zmiany któregokolwiek składnika
+co najmniej jeden składnik rośnie i żaden nie maleje.
+Pierwsza współrzędna $E$ jest najwyżej $L$.
+
+Stosujemy $E\circ f$ do rangi na parach konfiguracji, czyli przy
+$q=2d$. Wszystkie dotychczasowe ataki świadczące o spadku nadal
+obniżają rangę po każdej odpowiedzi. Kierunek odwrotny wynika
+ze skończoności $2d+1$.
+\end{proof}
+
+Skończony prefiks w osadzeniu może być potrzebny. Funkcja PA
+$f(2n)=(0,n)$, $f(2n+1)=(1,n)$ ma obraz typu porządkowego
+$\omega\cdot2$, który nie osadza się w $\N$. Ten przykład dotyczy
+osadzania obrazu funkcji. Optymalna granica wymiaru rang dla BPP
+pozostaje osobnym pytaniem.
+
+Aby obalić hipotezę wektorową, wystarczy zatem jedna gramatyka na $d$
+typach bez certyfikatu w wymiarze $2d+1$. Przykłady z
+s.~\pageref{wynik:hierarchia-wymiarow} potrzebują $m+1$ współrzędnych
+przy $d=3m+1$ i mają jawne certyfikaty. Drugi sposób polegałby
+na wymuszeniu na jednej półprostej wyboru ataku, którego nie może
+dokonywać żadna wygrywająca strategia pozycyjna PA. Dla dowolnego
+kandydata $r$ relacja „atak jest legalny i każda odpowiedź prowadzi
+do dziedziny z mniejszą wartością $r$” jest PA, gdyż relacje ruchów
+i porządek leksykograficzny są PA. Jeśli $r$ jest certyfikatem,
+w każdej pozycji jego dziedziny możemy więc wybrać najmniejszy
+leksykograficznie kod takiego ataku. Otrzymujemy jedną strategię PA
+wygrywającą na całej dziedzinie. Przykład na
+s.~\pageref{wynik:nieokresowy-atak} realizuje ten mechanizm
+w abstrakcyjnej grze osiągalności. Implementacja w BPP pozostaje otwarta.
 
 \textbf{Jak daleko sięga dowód.}
 Dla ustalonej $\ell\in\mathcal L_G$ argument o skończonym drzewie z
@@ -596,8 +720,10 @@ W \HH{10} trzeba objąć wszystkie te punkty jednym certyfikatem.
 skończonych pojemności spełnia $H_a(X)\ne H_a(\beta)$ dla danego
 kształtu wycisku, gdyż addytywność zachowuje tę różnicę w każdym
 wspólnym kontekście. \HH{4} pokazuje parę poza zasięgiem nawet
-wszystkich testów śladowych. Dla ogólnego wycisku nie znaleźliśmy
-ani wymaganego certyfikatu, ani gramatyki wykluczającej jego istnienie.
+wszystkich testów śladowych. Dla ogólnego wycisku pozostaje otwarte istnienie certyfikatu
+w pewnym skończonym wymiarze.
+Dla $d\le2$ skalarna wersja jest udowodniona (\HH{1} i twierdzenie
+ze s.~\pageref{wynik:dwa-pelny}).
 
 \textbf{Dwie próby uproszczenia gry.}
 Pierwsza polega na zdefiniowaniu funkcji tylko na samej półprostej.
@@ -617,16 +743,6 @@ Słabe wyniki z $3X$ to $0,X,2X,3X$. Oba końce przedziału prowadzą
 do par o rangach $1$ i $2$, mniejszych niż początkowa $3$ (\HH{1}).
 Wewnętrzna odpowiedź $X$ daje jednak parę identyczną. Zatem test
 samych ekstremów uznałby przegrywający atak za świadectwo spadku.
-
-\textbf{Co mogłoby obalić wersję skalarną.}
-Skalarna ranga PA jest ograniczona liniowo i jeśli jej wartość wynosi
-$t$, Spoiler wygrywa w najwyżej $t+1$ rundach (ranga może wynosić
-zero przed ostatnim atakiem). Równość
-$\limsup_{n\to\infty}h(\ell(n))/(1+n)=\infty$ na jednej
-z półprostych z \HH{8} wykluczyłaby więc rangę skalarną.
-Dla rang leksykograficznych po
-spadku wcześniejszej współrzędnej późniejsza może wzrosnąć, więc
-ten argument ich nie wyklucza.
 
 \textbf{Zależności.}
 \HH{1} i \HH{2} dają dokładne rangi w rozłącznych układach liczników.
@@ -921,11 +1037,675 @@ konfiguracje. Z $(3A,2A)$ po $a$ można otrzymać $(X+2A,X+A)$.
 Jeśli teraz Spoiler ponownie zagra $A\xrightarrow{a}X$ z lewej,
 odpowiedź $X\xrightarrow{a}2X$ doprowadzi do identycznych stron
 $2X+A$, choć obie strony uzyskały maksymalną liczbę $X$.
-Gramatyka ta ma rangę skalarną z \HH{3}. Ogólny krok wymagany
-na osi $A$ nadal polega na zbudowaniu jednego certyfikatu, który
-obsłuży również odpowiedzi wytwarzające $X$.
+Gramatyka ta ma rangę skalarną z \HH{3}. Dowód dla dowolnego alfabetu
+na s.~\pageref{wynik:dwa-pelny} uwzględnia odpowiedzi wytwarzające
+$X$, wybierając docelową liczbę $X$ osobno dla każdego poziomu.
 
 \newpage
+\subsection*{Jedna wydzielona współrzędna przy dowolnej liczbie typów}
+\phantomsection\label{wynik:przedzial-kontrola}
+Niech $A$ będzie najniższym typem. Zapis $(s,n)$ oznacza konfigurację
+o $n$ kopiach $A$ i wektorze pozostałych liczności $s\in\N^{d-1}$.
+Dla etykiety $a$, także $\tau$, i wektorów $s,t$ połóżmy
+\[
+ E_n(s,a,t)=\{r\in\N:(s,n)\wstep{a}(t,r)\}.
+\]
+\textbf{Lemat o przedziałach.}
+Dla $n\ge1$ niepustość $E_n(s,a,t)$ nie zależy od $n$.
+Gdy $E_1(s,a,t)$ jest niepusty, oznaczmy $\delta(s,a,t)=\max E_1(s,a,t)-1$.
+Wtedy $\delta(s,a,t)\ge-1$ oraz
+\[
+ E_n(s,a,t)=[0,n+\delta(s,a,t)]\cap\N
+ \qquad(n\ge1).
+\]
+Ponadto $r\in E_0(s,a,t)$ pociąga $r+1\in E_1(s,a,t)$, więc
+$r\le\delta(s,a,t)$. Graf częściowej funkcji $\delta$ jest PA
+(wartość całkowitą można kodować przez $\delta+1$).
+
+\begin{proof}
+W lesie wykonania słabego kroku jedyna ewentualna akcja widoczna leży
+w drzewie jednego korzenia. Spośród $n$ początkowych $A$ można więc
+odłożyć $n-1$ takich, których drzewa są wyłącznie ciche. Ponieważ
+$A$ jest najniższy, każde z tych drzew kończy się zerem lub pojedynczym
+$A$. Usunięcie ich zachowuje końcowe sterowanie $t$ i obniża liczbę
+końcowych $A$ o najwyżej $n-1$. Odwrotnie, do dowolnego wykonania z
+$(s,1)$ można dołożyć $n-1$ nietkniętych tokenów $A$. Maksima istnieją
+przez skończoność zbioru słabych celów z jednej konfiguracji. Ciche
+skasowanie wybranych $A$ na końcu wypełnia cały przedział. Dodanie
+jednego nietkniętego $A$ do kroku z $(s,0)$ daje podane zawieranie
+dla $n=0$. Definiowalność wynika z relacji słabego kroku w PA oraz
+z definicji maksimum.
+\end{proof}
+
+\textbf{Warunek konieczny dla rozróżniania wszystkich potęg $A$.}
+Utwórzmy graf na $\N^{d-1}$ z krawędzią $s\xrightarrow{a}t$ kosztu
+$\delta(s,a,t)$ dla każdego niepustego $E_1(s,a,t)$. Jeśli koszty
+wszystkich skończonych dróg z wektora zerowego są ograniczone z dołu
+przez $-b$, $b\in\N$, to $(b+1)A\eqw(b+2)A$. W szczególności gdy
+bisymilarność jest identycznością, dla każdego $h\in\N$ pewna skończona
+droga z zera ma koszt mniejszy niż $-h$.
+
+\begin{proof}
+Dla każdego osiągalnego $s$ niech $c_s$ będzie najmniejszym kosztem
+drogi z zera do $s$. Minimum istnieje przez całkowitość i założone
+ograniczenie. Mamy $c_0=0$, gdyż drogę o ujemnym koszcie z zera do
+zera można by powtarzać. Niech $T_s=1+b+c_s\ge1$. Dla każdej
+krawędzi z osiągalnego $s$ zachodzi $T_t\le T_s+\delta(s,a,t)$.
+Do identyczności dołączmy pary $((s,n),(s,m))$ z osiągalnym $s$ i
+$n,m\ge T_s$. Na słaby atak do $(t,r)$ obrońca może odpowiedzieć
+do tego samego celu, gdy $r<T_t$, albo do $(t,T_t)$, gdy $r\ge T_t$.
+Rzeczywiście, $m+\delta(s,a,t)\ge T_t$ i lemat daje wszystkie
+liczności od zera do tej granicy. Obie orientacje są symetryczne.
+Otrzymujemy bisymulację zawierającą wskazaną parę potęg. Progi służą
+tu do dowodu bisymilarności, więc nie potrzebujemy ich definiowalności w PA.
+\end{proof}
+
+\textbf{Implikacja odwrotna przy rozróżnialności pozostałych liczności.}
+Załóżmy, że $(s,n)\eqw(t,m)$ zawsze pociąga $s=t$. Jeżeli koszty dróg
+z zera są nieograniczone z dołu, to dla wszystkich $n>m$ zachodzi
+$nA\not\eqw mA$. Weźmy drogę z zera i skróćmy ją przy pierwszym koszcie
+skumulowanym mniejszym od $-m$. Ponieważ $\delta\ge-1$, ten koszt
+wynosi dokładnie $-m-1$. Po prefiksie o koszcie $e$ Spoiler chce mieć
+$n+e$ kopii $A$. Przed każdym krokiem jest to liczba dodatnia, więc
+może zagrać do maksimum na wybranym poziomie. Gdyby para początkowa
+była bisymilarna, odpowiedź do pary bisymilarnej musiałaby za każdym
+razem dopasować wektor pozostałych liczności. Po tym samym prefiksie
+miałaby najwyżej $m+e$ kopii $A$. Wynika to indukcyjnie z lematu,
+również gdy źródło odpowiedzi ma już zero kopii $A$. Na końcu
+otrzymalibyśmy co najwyżej $-1$ kopii, co jest niemożliwe.
+
+\textbf{Dlaczego poszukiwanie samych cykli nie wystarcza.}
+Już dla dwóch typów weźmy reguły
+\[
+ A\xrightarrow{a}X,\quad X\xrightarrow{b}A,\quad
+ X\xrightarrow{\tau}A,\quad A\xrightarrow{\tau}0 .
+\]
+Na każdej krawędzi $i\to j$ koszt wynosi $i-j$. Wszystkie ruchy
+zachowują łączną liczbę tokenów poza kasowaniem $A$. Te kasowania
+można pominąć bez zmiany końcowej liczby $X$, uzyskując maksimum. Każdy zamknięty spacer ma
+koszt zero, lecz $k$ kolejnych krawędzi $a$ zwiększających poziom o jeden
+daje z zera koszt $-k$. Liczby $X$ rozróżnia pojemność $H_b(iX+nA)=i$,
+więc także warunek poprzedniego wniosku jest spełniony. W tym przykładzie
+ubytek można powtarzać na kolejnych poziomach. Przy dowolnej liczbie
+typów pozostaje wykazać, jak dla każdego $n$ wybierać drogę i malejącą
+rangę PA oraz jak objąć tym samym certyfikatem odpowiedzi o innym wektorze
+pozostałych liczności.
+
+\subsection*{Powtarzalny odcinek o ujemnym koszcie}
+\phantomsection\label{wynik:droga-ujemna}
+Używamy grafu kosztów $\delta(s,a,t)$ z lematu o przedziałach
+(s.~\pageref{wynik:przedzial-kontrola}). Sterowaniem nazywamy wektor
+liczności wszystkich typów poza najniższym $A$.
+
+\textbf{Twierdzenie.}
+Niech w grze L istnieje certyfikat $\cert_{\LL}^m(S,F)$ obejmujący
+każdą parę o różnych sterowaniach. Niech z zera prowadzi skończona
+droga do $t_0$, skąd istnieje odcinek
+\[
+ t_0\xrightarrow{a_0}t_1\xrightarrow{a_1}\cdots
+       \xrightarrow{a_{L-1}}t_L=t_0+u,\qquad
+ L\ge1,\quad u\in\N^{d-1}.
+\]
+Jeżeli drugi przebieg tego odcinka ma ujemny koszt, tj.
+\[
+ \sum_{i=0}^{L-1}\delta(t_i+u,a_i,t_{i+1}+u)<0,
+\]
+to bisymilarność jest identycznością i obie gry mają globalny
+certyfikat PA wymiaru $m$. Przy $u=0$ wystarczy zatem osiągalny
+zamknięty spacer o ujemnym koszcie.
+
+\begin{proof}
+\emph{Stałość kosztu kolejnych przebiegów.}
+Dodanie wspólnych nieruszanych tokenów zachowuje krok. Jeżeli
+$v\in\N^{d-1}$ i $s_j\ge1$ dla każdego $j$ z $v_j>0$, to także
+\[
+ E_1(s+v,a,t+v)=E_1(s,a,t).
+\]
+W kierunku od lewej usuwamy wspólne tokeny kolejno. Aby usunąć token
+typu $X$, wybieramy końcowy liść $X$ i przeszczepiamy na niego drzewo
+innego początkowego korzenia $X$. Taki korzeń istnieje, bo przed każdym
+usunięciem są co najmniej dwa. Las ma po jednym $X$ mniej na początku
+i na końcu, a te same akcje widoczne. Dotyczy to również ruchu cichego.
+Zatem przy przesunięciu odcinka o $ku$, $k\ge1$, koszty są takie same
+jak przy przesunięciu o $u$. Stosujemy równość z $s=t_i+u$,
+$v=(k-1)u$. Drugi przebieg istnieje przez dołożenie tokenów do
+pierwszego. Nie trzeba zakładać, że sterowania $t_i$ zawierają
+początkowo wszystkie typy występujące w $u$.
+
+\emph{Ranga wzdłuż drogi.}
+Pierwszy przebieg dołączamy do dojścia z zera. Każde źródło krawędzi
+tego wydłużonego dojścia daje jedną fazę z ustalonym sterowaniem.
+Po nim następuje $L$ faz okresowych. Fazę $i$ realizują sterowania
+$t_i+ku$, $k\ge1$, $0\le i<L$. Po fazie $L-1$ wracamy do fazy $0$
+z przesunięciem większym o $u$. Każdej fazie $i$ odpowiada więc
+ustalony koszt $d_i$ i faza następna $i'$. Na części okresowej
+$\sum_i d_i\le-1$. Istnieją całkowite stałe $e_i\ge1$ dla wszystkich
+faz, takie że
+\[
+                     e_i-e_{i'}\ge1+L d_i.
+\]
+Istotnie, na okresie wymuszamy równości kolejno aż do ostatniej
+krawędzi. Ostatnia nierówność wynika z $L+L\sum_i d_i\le0$.
+Na dojściu wyznaczamy stałe wstecz z równości. Na końcu dodajemy do
+wszystkich tę samą stałą, aby otrzymać dodatnie wartości.
+
+Niech $W$ składa się z par o wspólnym sterowaniu realizującym
+przynajmniej jedną fazę i o różnych licznościach $A$. Dla $z\in W$
+niech $f(z)$ będzie minimum liczb $L\min(p_A,q_A)+e_i$ po fazach
+realizowanych w jego sterowaniu. Dziedzina i minimum są PA, bo każdy
+zbiór sterowań fazy jest singletonem albo zbiorem
+$\{t_i+ku:k\ge1\}$ ze stałym wektorem $u$.
+
+Wybieramy fazę osiągającą minimum. Ze strony o większej liczności
+$n>\ell$ kopii $A$ Spoiler gra do maksymalnego celu danej krawędzi,
+z $n+d_i$ kopiami $A$. Atak jest możliwy nawet przy $n=1$, ponieważ
+$d_i\ge-1$. Każda odpowiedź o zgodnym sterowaniu docelowym ma co
+najwyżej $\ell+d_i$ kopii $A$. Dla $\ell=0$ jest to dokładnie
+oszacowanie $r\le\delta$ z lematu o przedziałach. Jeśli $\ell+d_i<0$,
+żadna taka odpowiedź nie istnieje. W przeciwnym razie obie strony
+pozostają różne, osiągają fazę $i'$ i
+\[
+                 f(z')\le L(\ell+d_i)+e_{i'}\le f(z)-1 .
+\]
+Dotyczy to także dodatnich kosztów na dojściu lub na okresie.
+Każda odpowiedź o innym sterowaniu daje parę w $S$.
+
+Weźmy wagę $P(z)=w(p)+w(q)$ z \HH{3}, której przyrost w rundzie
+jest najwyżej $2D$. Jak w \HH{9}, istnieje całkowite $C\ge1$ z
+$F_1(z)\le C(1+P(z))$ na $S$. Wybierzmy całkowite $K>2CD$.
+Na $S$ zachowujemy $F$, a na $W\setminus S$ kładziemy
+\[
+ R(z)=\bigl(C(1+P(z))+K f(z),0,\ldots,0\bigr).
+\]
+Jeśli wynik nadal należy do $W\setminus S$, spadek $f$ przeważa
+przyrost $P$. Gdy wynik jest w $S$, jego pierwsza współrzędna jest
+najwyżej $C(1+P(z)+2D)<R_1(z)$, bo $f(z)\ge1$. W $S$ działa
+dotychczasowy atak. Malejąca ranga dowodzi zarazem nierównoważności
+każdej pary z $S\cup W$. Sterowanie zerowe realizuje pierwszą fazę,
+więc $W$ zawiera wszystkie różne pary czystych potęg $A$ w obu
+orientacjach.
+
+\emph{Przejście na wszystkie pary.}
+Dla każdego wyższego typu $X$ połóżmy
+$h_X=\max\{j:X\wstep{\tau}jA\}$ i
+$M(s)=\sum_{X>A}s_Xh_X$. Maksima istnieją przez skończoność cichych
+zbiorów celów i możliwość skasowania każdego typu. Rozdzielenie
+cichego lasu między korzenie pokazuje, że maksymalnym czystym celem
+z $(s,n)$ jest $(n+M(s))A$. Z pary o tym samym $s$ i licznościach
+$n>\ell$ atakujemy cicho do tego celu. Jeżeli odpowiedź zachowuje
+jakikolwiek wyższy token, sterowania są różne, a więc wynik leży w $S$.
+W przeciwnym przypadku odpowiedź ma co najwyżej $\ell+M(s)$ kopii
+$A$, więc wynik jest różną parą czystych potęg.
+
+Każda różna para spoza $S\cup W$ ma zatem słaby atak, którego
+wszystkie odpowiedzi leżą w $S\cup W$. Przypisujemy jej najmniejszy
+leksykograficznie wektor większy od rang wszystkich odpowiedzi na
+pewien taki atak. Atak bez odpowiedzi dopuszcza wektor zerowy.
+Wektor istnieje przez skończoność zbioru odpowiedzi, a jego graf
+jest PA. Otrzymujemy certyfikat obejmujący każdą różną parę, co
+dowodzi także identyczności bisymilarności. Do gry S przechodzimy
+przez \HH{6}.
+\end{proof}
+
+\paragraph{Skończony test dla odcinka złożonego z jednego kroku.}
+\phantomsection\label{wynik:test-nosnika}
+Nośnikiem sterowania $s$ nazywamy zbiór $\operatorname{supp}(s)=\{i:s_i>0\}$.
+Dla każdego widocznego $a$ i słabego wyniku pojedynczego tokenu
+$A\wstep{a}(u,0)$ rozważmy test $\delta(u,a,2u)=-1$.
+Istnieje odcinek złożony z jednej krawędzi, spełniający warunek
+twierdzenia o ujemnym drugim przebiegu, dokładnie wtedy, gdy przechodzi
+co najmniej jeden z tych skończenie wielu testów. Wystarczy wtedy użyć
+odcinka $0\xrightarrow{a}u$, bez żadnej drogi dojścia.
+
+Aby to wykazać, weźmy dowolną krawędź kosztu $-1$ ze sterowania $s$
+do $t$. Z $(s,1)$ można dojść do $(t,0)$, ale żaden krok do sterowania
+$t$ nie może pozostawić nawet jednego $A$. Akcja widoczna leży zatem
+w drzewie początkowego $A$. W przeciwnym razie można zachować ten
+token. Dotyczy to także wykluczenia ujemnej krawędzi cichej. Niech
+$(u,0)$ będzie wynikiem z samego tego drzewa. Mamy $u\le t$.
+Wykonując tylko aktywne drzewo, otrzymujemy krawędź $s\xrightarrow{a}s+u$.
+Wszystkie pozostałe drzewa są ciche i prowadzą z $(s+u,0)$ do $(t,0)$.
+Gdyby w kroku do $s+u$ można było pozostawić $A$, zachowalibyśmy go
+również przy odtworzeniu tych cichych drzew, wbrew kosztowi $-1$ do $t$.
+Zatem $\delta(s,a,s+u)=-1$.
+
+Dla ustalonego słabego wyniku $A\wstep{a}(u,0)$ zbiór
+$\{s:\delta(s,a,s+u)=-1\}$ jest domknięty w dół, bo dodawanie
+wspólnego kontekstu zachowuje krok i jego końcową liczbę $A$.
+Zależy on wyłącznie od nośnika $s$ na mocy usuwania wspólnych tokenów
+w dowodzie powyższego twierdzenia. Gdy
+$\operatorname{supp}(t)\subseteq\operatorname{supp}(s)$, również
+$\operatorname{supp}(u)\subseteq\operatorname{supp}(s)$, więc
+$\delta(u,a,2u)=-1$. Jeśli wcześniej żaden test nie przeszedł, każda
+ujemna krawędź musi zatem wprowadzać typ nieobecny w swoim źródle.
+W szczególności ujemny drugi przebieg pojedynczej krawędzi
+$s+v\to s+2v$, $v\ge0$, przechodzi test dla pewnego $u$, gdyż końce
+mają równe nośniki. Odwrotnie, przejście testu daje żądany drugi
+przebieg krawędzi $0\to u$.
+
+\textbf{Wariant z zadanym certyfikatem na osi.}
+Przy tym samym założeniu o certyfikacie dla różnych sterowań zamiast
+drogi wystarczy certyfikat wymiaru $m$ obejmujący każdą parę
+$((n+1)A,nA)$ dla $n\ge0$. Istotnie, w takiej parze atak świadczący
+o spadku musi pochodzić z większej strony. Atak z mniejszej można
+dokładnie odtworzyć po skasowaniu jednego $A$ z większej, otrzymując
+parę identyczną. Dla $k>n$ można z $kA$ najpierw zejść cicho do
+$(n+1)A$ i wykonać ten sam atak, z tym samym zbiorem odpowiedzi
+z $nA$. Po symetryzacji i jednokrotnym rozszerzeniu o takie poprzedniki
+otrzymujemy certyfikat na dziedzinie obejmującej wszystkie różne pary
+potęg $A$. Bierzemy sumę z certyfikatem dla różnych sterowań przez
+\HH{7} i stosujemy ostatni akapit dowodu o cichym przejściu do
+maksymalnego czystego celu.
+
+\paragraph{Rodzina z dowolnie wieloma typami.}
+Dla $k\ge1$ weźmy typy $A<X_1<\cdots<X_k$ i reguły
+\[
+ A\xrightarrow{a}X_1+\cdots+X_k,\qquad A\xrightarrow{\tau}0,
+ \qquad X_i\xrightarrow{b_i}A,\qquad X_i\xrightarrow{\tau}A
+ \quad(1\le i\le k),
+\]
+gdzie wszystkie litery $a,b_1,\ldots,b_k$ są różne. Piszmy
+$p=(s,n)$ i $q=(t,\ell)$. Poniższy wzór daje rangę na wszystkich
+różnych parach w obu grach.
+\[
+ r(p,q)=
+ \begin{cases}
+ \displaystyle\min_{i:s_i\ne t_i}\min(s_i,t_i),&s\ne t,\\[3pt]
+ 2+\max_i s_i+2\min(n,\ell),&s=t,\quad n\ne\ell .
+ \end{cases}
+\]
+Przy $s\ne t$ wybieramy indeks osiągający minimum i gramy $b_i$
+ze strony o większej liczności $X_i$. Każda odpowiedź zużywa co
+najmniej jeden $X_i$, więc ta współrzędna nadal odróżnia strony
+i daje mniejszą wartość rangi. Przy $s=t$ gramy $a$ ze strony
+z większą liczbą $A$, zachowując wszystkie poprzednie kopie $X_i$.
+Odpowiedź na poziomie $s+(1,\ldots,1)$ musi także zachować każdą
+z tych kopii, bo tylko jeden ruch $a$ może wytworzyć po jednej nowej.
+Musi zatem zużyć początkowy $A$. Minimum liczby $A$ spada o co
+najmniej jeden, a maksimum liczby $X_i$ rośnie o jeden. Przy innym
+poziomie odpowiedzi ranga wynosi co najwyżej $1+\max_i s_i$.
+Odcinek z twierdzenia składa się tu z jednej krawędzi $a$ i przesuwa
+wektor liczności o $(1,\ldots,1)$ przy każdym przebiegu.
+
+\subsection*{Trzy typy i koszt trzech jednostek}
+\phantomsection\label{wynik:trzy-koszt}
+Niech typami będą $A$ oraz dwa wyższe typy $B,C$, z dowolnymi regułami
+spełniającymi wspólne założenia. Jeżeli pewna droga z zerowego sterowania
+ma koszt co najwyżej $-3$, istnieje osiągalny odcinek o nieujemnym
+przesunięciu, którego drugi przebieg ma ujemny koszt.
+Zatem jeśli ponadto w L istnieje certyfikat danego wymiaru $m$
+obejmujący wszystkie pary o różnych licznościach $B$ lub $C$, obie
+gry mają globalny certyfikat wymiaru $m$. Przy nierównoważności
+samych $3A$ i $4A$ założenie o drodze kosztu $\le-3$
+zachodzi automatycznie.
+
+\begin{proof}
+Dla każdego legalnego przemieszczenia silnej reguły o etykiecie $a$
+oznaczmy przez $g$ zmianę sterowania i przypiszmy mu wagę słabej
+krawędzi $\delta(s,a,s+g)$. Drogi z tych przemieszczeń wystarczają.
+Dla słabej krawędzi $s\xrightarrow a t$ rozbijamy na silne ruchy
+realizację maksimum $(s,1)\wstep a(t,1+\delta(s,a,t))$.
+Na każdym przemieszczeniu waga ogranicza z góry rzeczywisty przyrost
+liczby $A$ (również ze źródła z zerem, przez lemat o przedziałach).
+Suma wag jest więc co najmniej $\delta(s,a,t)$. Z dowolnie dużego
+zapasu $A$ można zrealizować kolejno słabe maksima wszystkich tych
+przemieszczeń. Powstała ścieżka ma te same sterowania krańcowe i tę
+samą jedyną akcję widoczną albo jest cicha. Stąd suma wynosi dokładnie
+$\delta(s,a,t)$. Pusta realizacja ma koszt zero.
+
+Dla ustalonej reguły waga $\delta(s,a,s+g)$ nie maleje przy
+dodaniu wspólnego kontekstu do źródła i celu. Jest ona stała dla
+źródeł o tym samym nośniku, w których reguła jest dostępna.
+Istotnie, można odjąć $s-\chi_{\mathrm{supp}(s)}$ wspólnych tokenów
+za pomocą lematu o usuwaniu kopii. Ujemna współrzędna $g$ to co
+najwyżej ubytek jednego tokenu źródłowego reguły, zatem po odjęciu
+kontekstu cel pozostaje nieujemny.
+
+Każdy krok z $A$ uznajmy za urodzenie nowego drzewa w lesie sterowań,
+z początkowymi tokenami równymi jego wyższej prawej stronie. Krok z
+$B$ lub $C$ przypiszmy do drzewa, w którym przepisuje token. Każdy
+taki krok ma koszt nieujemny, ponieważ początkowy $A$ można zachować.
+W jednym drzewie tylko urodzenie może więc mieć koszt ujemny, wtedy
+równy $-1$. Ponieważ koszt całego lasu wynosi co najwyżej $-3$,
+co najmniej trzy drzewa wnoszą każde po $-1$ i wszystkie ich
+późniejsze kroki kosztują zero. Zachowajmy tylko trzy takie drzewa,
+w pierwotnej kolejności ruchów. Usunięcie obcego kontekstu nie zwiększa
+kosztu. Urodzenia nadal mają więc wagę $-1$, a kroki ich wyższych
+potomków wagę zero. Projekcja jest legalna, bo każdy wymagany wyższy
+token pochodzi z tego samego zachowanego drzewa.
+
+Jeżeli któreś drzewo w tej drodze wygasa (wszystkie jego wyższe
+tokeny znikają), samo to drzewo daje osiągalny zamknięty spacer
+z zera do zera o koszcie $-1$. Dalej niech każde pozostaje niepuste.
+Jeśli ujemne urodzenie $A\xrightarrow a\alpha$ w sterowaniu $s$
+wytwarza wyższe typy tylko z nośnika $s$, można od razu powtarzać tę
+regułę. Nośnik źródła nie zmienia się, więc koszt nadal wynosi $-1$.
+Zatem wystarczy zająć się przypadkiem, że każde urodzenie wprowadza
+typ nieobecny na starcie. Dolna liczność w $\alpha$ wynosi zero,
+bo dodatnia dałaby koszt nieujemny.
+
+Drugie urodzenie następuje na niepustej osi, nazwijmy ją osią $B$.
+Wprowadza co najmniej jeden $C$. Do chwili trzeciego urodzenia istnieją
+co najmniej dwa niepuste drzewa. Jeśli trzecie następuje ponownie na
+osi $B$, po drugim musiał zniknąć ostatni $C$. Tuż przed usunięciem
+tego tokenu jest dokładnie jeden $C$ i co najmniej jeden $B$.
+Reguła usuwająca ma więc postać $C\to qB$ dla $q\ge0$, z pewną
+etykietą. Nie wytwarza żadnego $A$, bo ma koszt zero. Działa z kosztem
+zero wszędzie, gdzie $B,C$ są oba obecne. Po drugim urodzeniu można
+zatem przepisać nią wszystkie nowo powstałe $C$, zachowując
+początkowe $B$. Otrzymujemy z powrotem oś $B$ z nieujemnym
+przyrostem, a suma kosztów wynosi $-1$. Koszt drugiego przebiegu jest
+taki sam, bo źródło urodzenia pozostaje na dodatniej osi $B$, a źródła
+przepisań $C$ w dodatnim wnętrzu.
+
+Jeśli trzecie urodzenie następuje na osi $C$, między urodzeniami
+musiał zniknąć ostatni $B$ w obecności co najmniej jednego $C$.
+Dostajemy tak samo regułę $B\to qC$ kosztu zero na całym
+dodatnim wnętrzu. Trzecie urodzenie wytwarza $B$. Zamykamy więc
+odcinek z tego urodzenia i kolejnych przepisań $B\to qC$ na osi
+$C$ z nieujemnym przyrostem, znów z kosztem $-1$ na każdym
+przebiegu. Wszystkie użyte sterowania początkowe są osiągalne
+z zera. Twierdzenie ze s.~\pageref{wynik:droga-ujemna} daje teraz
+globalną rangę przy założonym certyfikacie różnych sterowań.
+Ostatnia teza wynika z warunku koniecznego ze
+s.~\pageref{wynik:przedzial-kontrola}, bo ograniczenie wszystkich
+kosztów przez $-2$ od dołu pociąga $3A\eqw4A$.
+\end{proof}
+
+\textbf{Próg kosztu $-3$ jest ostry.}
+Dla $A\xrightarrow a C$, $C\xrightarrow a2C$, $C\xrightarrow rB$,
+$B\xrightarrow r2B$, $A\xrightarrow\tau0$ oraz $B,C\xrightarrow\tau A$
+droga $0\xrightarrow a C\xrightarrow r B\xrightarrow a B+C$ ma koszt $-2$.
+Połóżmy $P(s)=\mathbf1_{s_B>0}+\mathbf1_{s_C>0}$. Na przemieszczeniu
+silnej reguły $s\to t$ zachodzi $\delta+P(t)-P(s)\ge0$.
+Ujemne $a$ wprowadza pierwszy $C$. Utratę typu przy cichej zamianie na
+$A$ pokrywa koszt co najmniej jeden. Jeżeli $C\to B$ usuwa ostatni $C$,
+to albo wprowadza pierwszy $B$, albo przy obecnym $B$ słaba realizacja
+$B\xrightarrow r2B$ i $C\xrightarrow\tau A$ daje koszt co najmniej jeden.
+Pozostałe ruchy nie zmniejszają $P$ i mają koszt nieujemny.
+Przez wykazane rozbicie to oszacowanie sumuje się też na drogach słabych.
+Wszystkie drogi z zera mają więc koszt co najmniej $-2$, co wyklucza
+odcinek o stale ujemnym koszcie kolejnych powtórzeń.
+
+\subsection*{Dwa typy i dowolny alfabet widoczny}
+\phantomsection\label{wynik:dwa-pelny}
+\textbf{Twierdzenie.}
+Dla każdej gramatyki dwutypowej spełniającej wspólne założenia H1--H10 istnieje
+globalny certyfikat skalarny PA w obu grach.
+
+\begin{proof}
+Niech $A<X$. Jeżeli bisymilarność utożsamia jakiekolwiek dwie różne
+konfiguracje, twierdzenie o jednym typie nieograniczonym rozstrzyga
+przypadek, jak w dowodzie twierdzenia ze s.~\pageref{wyn:os}.
+Możemy więc założyć, że bisymilarność jest identycznością.
+Piszemy $p=iX+nA$. Gdy $X$ nie może cicho wytworzyć $A$, stosujemy
+twierdzenie o samym kasowaniu. W przeciwnym razie $X\wstep\tau A$
+i $h=\max\{j:X\wstep\tau jA\}\ge1$.
+
+Oznaczmy przez $E$ litery dostępne z $A$. Są to dokładnie litery
+widocznych reguł z $A$, gdyż jedyna jego reguła cicha kasuje token.
+Jeżeli pewne $a\in E$ spełnia $H_a(A)<\infty$, pojemność jest dodatnia
+i stosujemy wniosek skalarny dla osi $A$. Załóżmy zatem, że
+$H_a(A)=\infty$ dla wszystkich $a\in E$.
+
+\emph{Gdy żadna litera nie liczy kopii $X$.}
+Załóżmy chwilowo, że $H_b(X)=\infty$ dla każdej
+$b\in\Sigma_G\setminus E$. Dla każdej $a\in E$ mamy
+$A\wstep a A$. Pierwsze $a$ ze ścieżki o słowie $aa$ kończy
+w niezerowym stanie, a z każdego niezerowego stanu można cicho
+wyizolować $A$. Dla $b\notin E$ zachodzi $X\wstep b X$.
+Po pierwszym $b$ na ścieżce $bb$ musi pozostać token $X$, gdyż z samych
+$A$ nie można wykonać $b$. Zbędne tokeny kasujemy.
+Rozważmy podział na singletony $0,A,\ldots,hA,X$, blok
+$\{nA:n\ge h+1\}$ oraz blok stanów zawierających $X$ i co najmniej
+jeszcze jeden token. Z każdego stanu ostatniego bloku można cicho
+dojść do $X+A$. Ten stan słabo wraca do siebie przy każdej literze
+(zachowujemy $X$ dla $a\in E$ lub $A$ dla $b\notin E$) oraz cicho.
+Następnie może cicho osiągnąć przedstawiciela \emph{każdego} bloku,
+w tym $(h+1)A$. Ostatni blok ma więc ze wszystkich swych stanów dla
+każdej etykiety dokładnie te same bloki celów.
+Z $nA$ przy $n\ge h+1$ ruchy ciche osiągają wszystkie bloki złożone
+z samych $A$. Dotyczy to również $a\in E$, którego żadna reguła z $A$
+nie wytwarza $X$, gdyż $A\wstep a A$. Jeśli któraś reguła z $A$
+o etykiecie $a$ wytwarza $X$, można po niej wejść do ostatniego bloku
+(zostaje dodatkowy token, bo $n\ge2$), a dalej cicho do każdego
+bloku. Inne litery nie są dostępne z $nA$. Podział daje bisymulację,
+w szczególności $(h+1)A\eqw(h+2)A$, wbrew identyczności.
+
+Pozostaje więc $b\in\Sigma_G\setminus E$ z $H_b(X)<\infty$.
+Każdą regułę $b$ wykonuje $X$ i żadna nie zwraca $X$, bo inaczej
+można by tę regułę powtarzać. Na wszystkich parach o różnych
+liczbach $X$ już działa certyfikat
+\[
+ r_X(p,q)=\min(p_X,q_X).
+\]
+Gdy $p_X>q_X$, gramy silne $b$ z $p$ i pozostawiamy $p_X-1$ kopii
+$X$. Jeżeli $q_X=0$, odpowiedzi nie ma. W przeciwnym razie każda
+odpowiedź pozostawia co najwyżej $q_X-1<p_X-1$ kopii, bo zużywa
+jedną kopię na $b$, a cicho nie można produkować $X$. To zachowuje
+nierówność i obniża $r_X$. Druga orientacja jest symetryczna.
+
+Ponieważ bisymilarność jest identycznością, lemat ze
+s.~\pageref{wynik:przedzial-kontrola} daje drogę ze sterowania $0$
+o koszcie co najwyżej $-2$. Jeżeli któraś osiągalna ujemna krawędź
+zaczyna się przy $i>0$ kopiach $X$, jej cel ma nośnik zawarty
+w nośniku źródła. Test ze s.~\pageref{wynik:test-nosnika} daje wtedy
+powtarzalny odcinek złożony z jednej krawędzi. W przeciwnym przypadku
+każda osiągalna ujemna krawędź wychodzi z $0$. Rozetnijmy drogę
+w kolejnych odwiedzinach $0$. Po ostatnim powrocie koszt wynosi
+co najmniej $-1$, bo tylko pierwsza krawędź tego ogona może mieć
+koszt ujemny. Jeden z pełnych powrotów do $0$ ma więc koszt ujemny.
+W obu przypadkach twierdzenie ze s.~\pageref{wynik:droga-ujemna}
+i certyfikat $r_X$ dają globalną rangę skalarną.
+\end{proof}
+
+\paragraph{Przypadek całego alfabetu dostępnego z $A$.}
+\phantomsection\label{wynik:dwa-alfabet}
+Jeżeli $X\wstep\tau A$, alfabet jest niepusty i $H_a(A)=\infty$
+dla każdej jego litery, dokładne klasy bisymilarności to $\{0\}$ i
+zbiór konfiguracji niezerowych. Każda z nich może cicho pozostawić
+jeden $A$. Na każdą literę ma więc słaby cel niezerowy przez
+$A\wstep a A$, a następnie może skasować wszystko. Zero nie ma ruchu
+widocznego, więc jedna runda w L rozróżnia te dwie klasy.
+
+\paragraph{Przykład strategii wracającej do poziomu zero.}
+Niech jedynymi regułami będą
+\[
+ A\xrightarrow{a}X,\qquad X\xrightarrow{a}2X,\qquad X\xrightarrow{b}0,
+ \qquad X\xrightarrow{\tau}A,\qquad A\xrightarrow{\tau}0.
+\]
+Tutaj $H_a(A)=\infty$ i $H_b(A)=0$. Na poziomie $0$ ruch $a$ do
+poziomu $1$ ma koszt $-1$. Na dodatnim poziomie próbę powtórzenia tego
+ubytku przez $A\xrightarrow{a}X$ Duplikator może dopasować regułą
+$X\xrightarrow{a}2X$, zachowując wszystkie swoje $A$.
+Obie gry mają na wszystkich różnych parach rangę
+\[
+ r(p,q)=
+ \begin{cases}
+ \min(p_X,q_X),&p_X\ne q_X,\\
+ i+2+2\min(p_A,q_A),&p_X=q_X=i.
+ \end{cases}
+\]
+Przy różnych licznościach $X$ gramy $b$ z większej z nich.
+Przy równych gramy z większej liczby $A$. Dla $i=0$ wybieramy
+$A\xrightarrow{a}X$, a dla $i>0$ wybieramy $X\xrightarrow{b}0$.
+W tym drugim przypadku odpowiedź zachowująca $i-1$ kopii $X$ zużywa
+jedną kopię na $b$. Nie może już żadnej zamienić na dodatkowe $A$.
+W pierwszym przypadku odpowiedź na poziomie $1$ zużywa co najmniej
+jedno $A$. Daje to ścisły spadek według powyższego wzoru, także przy
+odpowiedziach o innej liczbie $X$, dla których obowiązuje pierwsza gałąź.
+Wszystkie wskazane ataki są silne.
+
+\paragraph{Efektywne znalezienie certyfikatu.}
+Przy ustalonej gramatyce, wariancie gry i wymiarze $m$ można przeglądać
+formuły PA $R(p,q,\gamma)$, gdzie $\gamma\in\N^m$.
+Dla każdej kładziemy $U=\{(p,q):\exists\gamma\ R(p,q,\gamma)\}$.
+Sprawdzamy w PA, czy $R$ jest jednowartościowa, czy na $U$ spełnia
+warunek spadku po wszystkich odpowiedziach oraz czy dopełnienie $U$
+jest symetryczną słabą bisymulacją. Relacje słabego kroku są efektywnie
+PA. Dla każdego typu wyliczamy skończone zbiory jego cichych i słabych
+widocznych celów. W konfiguracji ogólnej rozdzielamy początkowe tokeny
+według wybranego celu za pomocą liczności całkowitych. W kroku widocznym
+dokładnie jeden token wybiera cel widoczny, a pozostałe wybierają ciche.
+
+Jeśli test przejdzie, dopełnienie $U$ zawiera tylko pary bisymilarne,
+a spadek w porządku dobrze ufundowanym wymusza wygraną Spoilera na $U$.
+Zatem $U=\D$ i znaleziony certyfikat jest globalny. Odwrotnie, graf
+każdego globalnego certyfikatu przejdzie ten test, bo dopełnieniem
+jego dziedziny jest bisymilarność. Dla każdej
+gramatyki dwutypowej poszukiwanie przy $m=1$ kończy się więc zwróceniem
+formuły rangi. Ogólnie jest to procedura częściowa.
+
+\subsection*{Eliminacja typów z niższym przedstawicielem}
+\phantomsection\label{wynik:redukcja-generatorow}
+\textbf{Twierdzenie.}
+Niech $J$ będzie niepustym podzbiorem typów gramatyki $G$. Załóżmy,
+że każdy $X\notin J$ jest bisymilarny z konfiguracją z typów niższych
+od $X$. Istnieje wtedy gramatyka $G_J$ na typach $J$ spełniająca te
+same wspólne założenia H1--H10, o izomorficznym grafie słabych krawędzi
+na klasach. Dla każdego $m\ge1$ i każdego wariantu gry obie gramatyki
+jednocześnie dopuszczają globalny certyfikat wymiaru $m$.
+
+\begin{proof}
+Zastępując wybrane typy w kolejności rosnącej, ustalamy dla każdego
+$X\notin J$ przedstawiciela na $J$. Niech $e$ będzie wynikającym
+stąd odwzorowaniem addytywnym, które zachowuje każdy typ z $J$.
+Kongruencja daje $p\eqw e(p)$ dla każdego $p$. Nie wymagamy,
+by wszystkie stany na $J$ były normalne.
+
+Tworzymy gramatykę $G_J$, dodając reguły
+$T\xrightarrow a e(v)$ dla $T\in J$ i $T\wstep a v$ w $G$,
+z pominięciem cichych pętli. Zbiór słabych celów każdego singletonu
+jest skończony, bo ciche reguły
+ściśle zmniejszają wagę z \HH{3}, a jeden krok widoczny powiększa
+ją najwyżej o stałą. Każda niepusta cicha ścieżka z $T$ daje tylko
+typy niższe od $T$ i podstawienie $e$ zachowuje tę własność.
+Każdy $T\in J$ ma w $G_J$ regułę cichego kasowania. Rozkład na drzewa
+początkowych tokenów pokazuje, że każdy słaby krok $w\wstep a v$
+w $G$ z konfiguracji $w$ na $J$ ma w $G_J$ krok z $w$ do $e(v)$.
+W drugą stronę każda reguła w kontekście indukuje słabą krawędź
+na klasach $G$, zatem czyni to także każdy słaby krok w $G_J$.
+W konsekwencji relacja między systemami
+\[
+                  p\mathrel R w\quad\Longleftrightarrow\quad p\eqw_G w
+                  \qquad(w\text{ na }J)
+\]
+jest bisymulacją w grze L. Istotnie, krok z $p$ można najpierw
+odtworzyć z $w$ w $G$ i przekształcić podanym rozkładem w krok
+$G_J$. Krok $G_J$ daje z kolei słabą krawędź klas, którą można
+odtworzyć z $p$ w $G$. Ponieważ $R$ wiąże każdy $p$ z $e(p)$
+i każdy $w$ z sobą samym, przechodniość bisymilarności na sumie
+rozłącznej obu systemów daje
+\[
+             p\eqw_G q\quad\Longleftrightarrow\quad
+                       e(p)\eqw_{G_J}e(q).
+\]
+Ilorazy obu grafów słabych krawędzi są więc izomorficzne. W każdą
+stronę najpierw nasycamy certyfikat w L przez \HH{7} i następnie
+składamy jego rangę z $e$ na obu stronach lub ograniczamy do stanów
+na $J$. Otrzymujemy równoważność istnienia globalnych certyfikatów
+każdego wymiaru, także w S na mocy \HH{6}.
+\end{proof}
+
+\textbf{Wniosek o liczbie potrzebnych typów.}
+W szczególności możemy przyjąć $J=\{X:\nu(X)=X\}$. Jeżeli
+$\nu(X)\ne X$, minimalność leksykograficzna wymusza, że
+$\nu(X)$ ma tylko typy niższe od $X$. Gdy $J$ jest puste,
+wszystkie konfiguracje są bisymilarne z $0$. Gdy $|J|=1$ lub
+$|J|=2$, wynik \HH{1} lub twierdzenie ze s.~\pageref{wynik:dwa-pelny}
+daje rangę skalarną dla $G$ przy dowolnym alfabecie, także dla
+gramatyk niespełniających prawa skracania.
+
+\textbf{Wniosek przy prawie skracania.}
+Niech $I$ będzie zbiorem typów nieograniczonych w postaciach normalnych.
+Typ $T$ należy do $I$ dokładnie wtedy, gdy $nT$ jest normalne dla
+każdego $n\ge0$. Lemat \emph{Normalność konfiguracji z typów nieograniczonych}
+z notatki \emph{Strategy and ideas to explore} mówi, że każdy multizbiór
+typów z $I$ jest normalny. Przy założeniu
+\[
+              p+c\eqw q+c\quad\Longrightarrow\quad p\eqw q
+\]
+możemy usunąć wszystkie typy poza $I$. Istotnie, dla $X\notin I$ wybierzmy $n\ge1$, dla którego $nX$ nie jest normalne.
+Wtedy $\nu(nX)=jX+u$ z $j<n$ i $u$ złożonym z typów niższych od $X$,
+bo minimum jest leksykograficznie mniejsze od $nX$. Skracając $jX$,
+dostajemy $(n-j)X\eqw u$. Z lewej strony można cicho wyizolować
+pojedyncze $X$, także pustym ruchem dla $n-j=1$. Z $u$ musi więc istnieć
+cicha odpowiedź do klasy $X$. Każdy jej wynik nadal składa się wyłącznie
+z typów niższych od $X$.
+
+Po eliminacji każdy $e(p)$ składa się wyłącznie z typów nieograniczonych.
+Jest zatem normalny i równy $\nu(p)$. W konsekwencji bisymilarność w $G_I$
+jest identycznością. Dla $I=\varnothing$ wszystkie konfiguracje są
+bisymilarne z $0$. Przy $|I|\le2$ otrzymujemy więc globalny certyfikat
+skalarny dla dowolnego alfabetu. Jeśli żadna reguła widoczna nie tworzy
+typu wyższego od przepisywanego, ten warunek zachowują słabe kroki
+z singletonu oraz podstawienie $e$. Wniosek ze s.~\pageref{wyn:warstwa-x}
+daje wtedy rangę skalarną dla dowolnego $|I|$.
+
+\textbf{Granica eliminacji.}
+Dla reguł $X\xrightarrow{a}X$, $X\xrightarrow{\tau}0$ wszystkie
+niezerowe liczności są bisymilarne i rozróżnia je od zera akcja $a$.
+Mamy $X\eqw 2X$ i $X\not\eqw0$. Typ $X$ jest ograniczony w postaciach
+normalnych, lecz nie ma przedstawiciela z niższych typów. Samo
+ograniczenie liczności nie uprawnia do usunięcia generatora.
+
+\newpage
+\input{EXAMPLES/Kwadratowa liczba rund i ranga dwuwymiarowa.tex}
+
+\newpage
+\input{EXAMPLES/Hierarchia wymiarów rang presburgerowskich.tex}
+
+\subsection*{Bloki z produkcją do niższych typów}
+\phantomsection\label{wynik:kaskada}
+Można osłabić w \HH{2} zarówno warunek zamknięcia obu bloków, jak
+i warunek rozłączności alfabetów, zachowując wymiar certyfikatu.
+Podzielmy typy na dolny blok $B$, zamknięty na wszystkie reguły, i górny
+$C$, którego reguły mogą wytwarzać tokeny w obu blokach. Niech $P_C$
+będzie projekcją reguł o źródle w $C$ na $C$. Niech $G_C$ zachowuje
+z $P_C$ wszystkie reguły ciche i wszystkie litery nieobecne w dolnej
+gramatyce $G_B$.
+
+\textbf{Twierdzenie.}
+Załóżmy, że bisymilarność w $G_C$ jest identycznością i że dla każdej
+dolnej litery $a$ pełna projekcja $P_C$ nie ma żadnej słabej pętli
+$s\wstep{a}s$. Drugi warunek zachodzi w szczególności przy rozłącznych
+alfabetach. Wtedy $(s,p)\eqw_G(t,q)$ dokładnie wtedy, gdy $s=t$
+i $p\eqw_{G_B}q$, przy zapisie górnej współrzędnej jako pierwszej.
+Jeżeli $G_B,G_C$ mają globalne certyfikaty w wymiarze $m$, to również
+$G$ ma globalny certyfikat w tym wymiarze w obu grach.
+
+\begin{proof}
+W grze L każdy górny atak w $G_C$ można rozegrać w $G$, pomijając
+wygenerowane dolne tokeny. Rzut odpowiedzi na górę jest legalny,
+bo ewentualna litera widoczna jest prywatna dla $C$. Zatem przy
+$s\ne t$ można rozróżnić górne stany. Przy $s=t$ gramy w dolnym
+bloku. Jeżeli odpowiedź zachowała górę $s$, jej akcja widoczna
+musiała zajść na dole, inaczej dawałaby zakazaną pętlę w $P_C$.
+Żaden cichy krok nie mógł zmienić góry, bo ściśle zmniejszyłby
+jej wektor leksykograficznie. Otrzymaliśmy więc legalną odpowiedź
+w $G_B$ albo dwie rozróżnialne góry. W drugą stronę zamknięcie $B$
+i kongruencja pozwalają do $p\eqw_{G_B}q$ dodać wspólne $s$.
+
+Niech $F_C,F_B$ będą certyfikatami w L. Na różnych górach bierzemy
+$F_C(s,t)$. Przy równych górach dodajemy do pierwszej współrzędnej
+$F_B(p,q)$ liczbę $K(1+w(s))$, gdzie $w$ jest dodatnią wagą malejącą
+na cichych regułach góry. W jednej odpowiedzi z $s$ do $t$ mamy
+$w(t)\le w(s)+D$ dla stałej $D$. Pierwsza współrzędna $F_C$ jest
+ograniczona liniowo w obu argumentach. Możemy więc wybrać całkowite
+$K$ tak, by $K(1+w(s))$ ściśle przewyższało ją na każdej takiej
+różnej parze gór, w obu orientacjach. Przy zgodnej odpowiedzi dodany
+składnik jest stały i spada $F_B$, a przy niezgodnej spada pierwsza
+współrzędna. Do S przechodzimy przez \HH{6}.
+\end{proof}
+Możemy zatem złożyć dowolnie wiele bloków o najwyżej dwóch typach,
+z produkcją w dół i rozłącznymi alfabetami, jeżeli projekcja każdego
+bloku poza najniższym ma bisymilarność identycznościową. Twierdzenie
+dwutypowe daje wówczas globalny certyfikat skalarny. Założenie
+o górnej projekcji ma znaczenie. Dla dolnych reguł $A\xrightarrow b0$,
+$A\xrightarrow\tau0$ oraz górnych $X\xrightarrow aA$,
+$Y\xrightarrow a0$, $X\xrightarrow\tau0$, $Y\xrightarrow\tau0$
+projekcje $X,Y$ są bisymilarne, a w pełnej grze rozróżnia je słowo $ab$.
+
 \subsection*{Certyfikat z maksymalnego zysku w kolejnych fazach}
 Ustalmy $k\ge1$, podalfabety $E_1,\ldots,E_k\subseteq\Sigma_G$ oraz
 całkowite wagi $c_j(a)$ dla $a\in E_j$, z $c_j(\tau)=0$.
@@ -995,7 +1775,243 @@ ustaloną segmentację słowa na fazy można zastosować do każdej jego realiza
 W szczególności para z \HH{4} ma równe obserwacje dla każdej listy faz.
 
 \newpage
+\section*{Od rozróżnienia ścieżek do rangi malejącej w pojedynczej rundzie}
+\phantomsection\label{wynik:parikh-cert}
+Ustalmy wariant $V\in\{\SL,\LL\}$ i certyfikat $\cert_V^m(S,F)$ o symetrycznej
+dziedzinie $S$. Piszmy $p\leadsto_\mu u$, jeśli istnieje skończona ścieżka
+silna z $p$ do $u$, na której liczności poszczególnych etykiet widocznych
+tworzą wektor $\mu\in\N^{\Sigma_G}$. Liczba kroków cichych jest dowolna.
+Niech $J(S)$ będzie sumą $S$ oraz zbioru par spełniających, po ewentualnej
+zamianie stron, warunek
+\[
+   \exists \mu,u\quad p\leadsto_\mu u
+   \quad\land\quad
+   \forall v\;\bigl(q\leadsto_\mu v\ \Longrightarrow\ (u,v)\in S\bigr).
+\]
+Wektor zapamiętuje liczbę wystąpień każdej litery. Obrońca może tu nawet
+przestawić ich kolejność, jak w grze Parikha \cite[def.~3.1]{HT}.
+
+\textbf{Twierdzenie.}
+Na $J(S)$ istnieje certyfikat PA tego samego wymiaru $m$, który zachowuje
+$F$ na $S$. W szczególności dowolna ustalona skończona liczba takich
+rozszerzeń certyfikatu skalarnego ponownie daje certyfikat skalarny.
+
+\begin{proof}
+Na $J(S)\setminus S$ oznaczmy przez $d(z)$ najmniejszą długość ścieżki
+atakującego wśród wszystkich powyższych świadectw w obu orientacjach,
+licząc także kroki ciche. Liczba ta jest dodatnia. Dla pustej ścieżki
+obrońca mógłby pozostać na miejscu, więc para należałaby do $S$.
+Relacja osiągalności BPP z zadanymi licznościami etykiet, włącznie z $\tau$,
+jest efektywnie PA \cite[lem.~3.6]{HT}. Sumując te liczności po stronie
+atakującego, otrzymujemy długość. U obrońcy kwantyfikujemy liczbę kroków
+cichych egzystencjalnie w definicji $\leadsto_\mu$. Minimum $d$ i cała
+dziedzina $J(S)$ są zatem PA.
+
+Wybierzmy najkrótsze świadectwo i zagrajmy jego pierwszy silny krok.
+Po każdej słabej odpowiedzi sufiks pozostaje świadectwem. Istotnie, do
+każdej ścieżki obrońcy o wektorze widocznym sufiksu możemy dopisać z przodu
+właśnie udzieloną odpowiedź. Otrzymujemy z pierwotnego stanu obrońcy
+ścieżkę o wektorze $\mu$ do tego samego końca $v$, więc $(u,v)\in S$.
+Zatem nowa para $z'$ należy do $S$ lub $d(z')\le d(z)-1$.
+Świadectwo wyklucza bisymilarność początkowej pary, bo w przeciwnym razie
+można by dopasować krok po kroku całą ścieżkę do $v\eqw u$, co przeczy
+$S\subseteq\D$.
+
+Niech $P,D$ będą wagą pary i stałą z \HH{3}, a $C\ge1$ niech spełnia
+$F_1(z)\le C(1+P(z))$ na $S$. Taka stała istnieje przez liniowe
+ograniczenie wzrostu skalarnej funkcji PA użyte w \HH{9}.
+Dla całkowitego $K>2CD$ rozszerzmy $F$ poza $S$ wzorem
+\[
+ R(z)=\bigl(C(1+P(z))+K d(z),0,\ldots,0\bigr).
+\]
+Po jednej rundzie $P(z')\le P(z)+2D$. Poza $S$ ubytek co najmniej $K$
+przeważa przyrost pierwszego składnika. Przy wejściu do $S$ mamy
+$F_1(z')\le C(1+P(z)+2D)<R_1(z)$, bo $d(z)\ge1$.
+Na $S$ pozostaje dotychczasowy atak. Dowód działa w obu wariantach.
+\end{proof}
+
+\textbf{Zastosowanie do rodziny celów.}
+Niech $T_\theta$ będzie rodziną PA zbiorów konfiguracji, a $S$ niech
+zawiera każdą parę, w której dokładnie jedna strona należy do $T_\theta$,
+dla każdego $\theta$. Przypuśćmy, że dla pewnych $\theta$ i
+$E\subseteq\Sigma_G$ jedna strona może osiągnąć $T_\theta$ ścieżką
+o etykietach w $E\cup\{\tau\}$, a druga nie może. Wtedy para należy
+do $J(S)$. Bierzemy wektor widoczny ścieżki osiągającej cel. Każda
+odpowiedź o tym wektorze używa tylko liter z $E$ i kończy poza
+$T_\theta$. Parametr i podalfabet mogą zależeć od pary.
+
+\textbf{Kiedy to wystarcza do \HH{10}.}
+Na półprostej $\ell(n)=(p+ne,q+ne)$ z \HH{9} wystarczy, aby jeden
+certyfikat w L obejmował $\ell(n)$ dla nieograniczonego zbioru indeksów.
+Dla każdego $i$ wybieramy taki $n\ge i$. Odjęcie wspólnego kontekstu
+$(n-i)e$ w \HH{7} obejmuje $\ell(i)$ jednym certyfikatem na $S^-$.
+Można również rozpocząć od rodziny certyfikatów $(S_t,F_t)$ w tym samym
+wymiarze, jeżeli jeden graf PA z parametrem $t$ opisuje całą rodzinę
+i zbiór dopuszczalnych parametrów jest PA. Na sumie dziedzin bierzemy
+minimum leksykograficzne po wszystkich dopuszczalnych $t$ dla danej
+pary. Minimum istnieje w $\N^m$, jest PA, a po ataku wybranym dla
+parametru osiągającego minimum ten sam parametr świadczy o spadku
+po każdej odpowiedzi. Jest to parametryczna wersja sumy z \HH{7}.
+
+Przykład parzystych i nieparzystych indeksów z notatki
+\emph{Przenoszenie strategii Spoilera} sprawdza rolę wyboru strony.
+Dla $X\xrightarrow a0$, $X\xrightarrow\tau0$ jedna funkcja
+$r(iX,jX)=\min(i,j)$ dla $i\ne j$ działa na obu podciągach.
+Spoiler gra $a$ z większej strony. Każda odpowiedź z mniejszej
+zużywa co najmniej jeden token, a przy zerowej liczności odpowiedzi
+brakuje. Wybór strony może więc zależeć od pary przy jednym grafie rangi PA.
+
+Jeżeli dla każdej z wybranych półprostych choćby nieograniczony podciąg
+obejmuje ustalona skończona iteracja $J$ od znanego symetrycznego
+certyfikatu w L, to \HH{7} i \HH{9} dają certyfikat globalny.
+Liczba iteracji może zależeć od półprostej. Wymiary skończenie wielu
+certyfikatów wyrównujemy zerami na końcu. Nie uzyskaliśmy jednak
+takiego objęcia dla dowolnej gramatyki. Punktowe istnienie skończonych
+drzew strategii pozwala, by potrzebna głębokość rosła z $n$.
+Nawet $J(\varnothing)$ pomija parę $X,Y$ z \HH{4}, gdyż zbiory jej
+śladów są równe. Para ta należy do $J(J(\varnothing))$ przez atak
+$Y\xrightarrow a E$ i odróżnienie każdego wyniku odpowiedzi za pomocą
+$b$ lub $c$. Poniżej podajemy rodzinę, w której jeden taki krok
+od odpowiedniej dziedziny początkowej obejmuje wszystkie różne pary.
+
+\newpage
+\subsection*{Jedna rodzina celów dla dowolnej liczby typów}\label{wynik:cele-rodzina}
+Ustalmy $k\ge1$, typy $B<A_1<\cdots<A_k$ i alfabet
+$\Sigma=\{b,a_1,\ldots,a_k,c_1,\ldots,c_k\}$ o parami różnych literach.
+Gramatykę określają reguły indeksowane przez $1\le i\le k$ oraz $x\in\Sigma$
+\[
+ B\xrightarrow{\tau}0,\quad B\xrightarrow b0,\quad B\xrightarrow{c_i}A_i,
+ \qquad A_i\xrightarrow{\tau}B,\quad A_i\xrightarrow{a_i}2B,
+ \quad A_i\xrightarrow{x}A_i .
+\]
+Każda konfiguracja zawierająca którykolwiek $A_i$ ma język śladów $\Sigma^*$
+dzięki pętlom na tym tokenie. Mimo to skonstruujemy skalarny certyfikat
+na wszystkich parach różnych konfiguracji. W szczególności dowiedzie to,
+że słaba bisymilarność w tej rodzinie jest identycznością.
+
+Niech $N_A(p)=\sum_{j=1}^k p_{A_j}$, $M_0(p)=|p|$ oraz
+$M_i(p)=|p|+p_{A_i}$ dla $1\le i\le k$. Mają one wspólną interpretację
+za pomocą celów $T_t=\{jB:j\ge t\}$, $t\in\N$.
+Największe $t$, dla którego $p$ może cicho dojść do $T_t$, wynosi $M_0(p)$,
+gdyż ciche kroki nie zwiększają rozmiaru, a każdą kopię $A_j$ można zamienić w $B$.
+Gdy dopuszczamy także literę
+$a_i$, największe takie $t$ wynosi $M_i(p)$. Aby je osiągnąć, zamieniamy
+każdy $A_i$ przez $a_i$ w $2B$, a każdy inny $A_j$ cicho w $B$. Żaden
+krok $\tau$ lub $a_i$ nie zwiększa $M_i$, a dla $jB$ mamy $M_i(jB)=j$.
+Wektor $(M_0,\ldots,M_k)$ wyznacza konfigurację, gdyż
+$p_{A_i}=M_i(p)-M_0(p)$ i $p_B=M_0(p)-N_A(p)$.
+
+\textbf{Ranga.} Dla $p\ne q$ przyjmijmy $r(p,q)=0$, jeśli dokładnie
+jedna z liczb $N_A(p),N_A(q)$ jest dodatnia, oraz $r(sB,tB)=\min(s,t)$ dla $s\ne t$.
+Gdy $N_A(p),N_A(q)>0$, połóżmy
+\[
+ r(p,q)=
+ \min_{\substack{(u,v)\in\{(p,q),(q,p)\},\ 0\le i\le k\\ M_i(u)>M_i(v)}}
+       \bigl(N_A(u)+M_i(v)\bigr).
+\]
+Minimum jest niepuste, bo wektor wartości $M_i$ odróżnia strony. Wzór
+jest PA jako minimum skończenie wielu warunkowo dostępnych funkcji liniowych.
+
+\begin{proof}[Spadek po wszystkich odpowiedziach]
+Gdy dokładnie jedna strona zawiera typ $A_j$, Spoiler gra z niego
+$a_1$ bez odpowiedzi. Przy dwóch różnych liczbach kopii $B$ gra
+$b$ z większej strony. Każda odpowiedź z mniejszej zużywa przynajmniej
+jeden $B$ i pozostawia mniej tokenów niż po stronie atakującej.
+
+W pozostałym przypadku wybierzmy $(u,v),i$ osiągające minimum. W $u$
+weźmy dowolny obecny $A_j$. Jeśli $j=i$, gramy $A_i\xrightarrow{a_i}2B$,
+a jeśli $j\ne i$ (w szczególności przy $i=0$), gramy $A_j\xrightarrow{\tau}B$.
+Otrzymujemy $N_A(u')=N_A(u)-1$ oraz $M_i(u')=M_i(u)$. Dla każdej słabej
+odpowiedzi $M_i(v')\le M_i(v)$, bo przy $i=0$ odpowiedź jest cicha,
+a przy $i>0$ używa tylko $\tau$ i ewentualnie jednej litery $a_i$.
+Nadal $M_i(u')>M_i(v')$. Jeśli $N_A(u'),N_A(v')>0$, ten sam
+indeks i orientacja dają $r(u',v')\le N_A(u)-1+M_i(v)$. W przeciwnym
+razie $r(u',v')$ wynosi zero lub, przy dwóch czystych konfiguracjach,
+$M_i(v')\le M_i(v)$. Obie granice są ściśle mniejsze od $r(u,v)$,
+gdyż $N_A(u)\ge1$. Użyliśmy wyłącznie silnych ataków, więc ten sam
+wzór jest certyfikatem w S i w L.
+\end{proof}
+
+\newpage
+\subsection*{Globalna ranga przy nieograniczonej liczbie zmian strony}
+\phantomsection\label{wynik:zmiany-cert}
+Weźmy gramatykę $B,C,D$ z notatki \emph{Nieograniczona liczba zmian strony
+w słabej grze bisymulacyjnej BPP}. Jej reguły widoczne to
+\[
+ B\xrightarrow a C,\quad C\xrightarrow a D,\quad C\xrightarrow b B,
+ \quad C\xrightarrow c C,\quad D\xrightarrow a D,\quad D\xrightarrow b C .
+\]
+Cicho można wykonać $B\to C$, $C\to D$ lub skasować dowolny token.
+\textbf{Twierdzenie.} Dla tej gramatyki istnieje globalna ranga skalarna PA
+w obu grach.
+
+\begin{proof}
+W L zacznijmy od $Y=\{(p,q):p_B\ne q_B\}$ z parametrem
+$f(p,q)=\max(p_B,q_B)$. Strategia z sekcji 2 przywołanej notatki
+ma następującą własność. Z $z\in Y$, $f(z)=s$, w najwyżej czterech
+rundach wymusza wygraną lub powrót do $Y$ z parametrem $s-1$.
+Istotnie, większa strona cicho izoluje $sB$. Jeśli druga zachowała
+$s-1$ kopii $B$ i ma zarazem $C$ oraz drugi token spoza $B$, Spoiler
+gra z tej strony $cac$ bez zużycia $B$. Oba $c$ wykonuje ten sam $C$,
+a środkowe $a$ drugi token. Dopasowanie z $sB$ wymaga
+dwóch różnych kopii $B$: jedyną pierwszą $c$ na jednym tokenie może
+wykonać $C$, po kolejnym $a$ z tego samego tokenu zostaje $D$ bez $c$.
+W pozostałych przypadkach gramy $ac$ z $sB$, zachowując $s-1$ kopii
+$B$. Przy $s-1$ kopiach po stronie odpowiedzi jej część poza $B$ nie
+może sama wykonać $ac$ (jest pusta, składa się z samych $D$ lub z jednego
+$C$). Odpowiedź zachowuje więc co najwyżej $s-2$ kopii $B$; to samo
+ograniczenie zachodzi, jeśli już na początku miała ich mniej.
+
+Pozycje pośrednie mogą mieć równe liczności $B$. Uwzględnimy je w
+dziedzinie rangi. Dla $t\ge0$ niech $T_0(t)=\{z\in Y:f(z)\le t\}$ i
+$T_{i+1}(t)=T_0(t)\cup\mathcal A_{\LL}(T_i(t))$, gdzie poprzednik
+ataku liczymy na całej $\D$. Nierówność liczności $B$ daje
+nierównoważność stron przez powtarzanie powyższego bloku do wygranej.
+Każda pozycja pośrednia osiągalna w bloku jest także wygrywająca, skoro
+można dokończyć blok i zastosować tę samą strategię. Zatem
+$z\in T_4(f(z)-1)$ dla każdego $z\in Y$.
+Na symetrycznym $U=\bigcup_{t\ge0}T_4(t)$ wybieramy najmniejszy
+leksykograficznie klucz $(t,i)$ z $0\le i\le4$, $z\in T_i(t)$.
+Wszystkie zbiory $T_i(t)$ są PA jednostajnie w $t$, są też zagnieżdżone
+względem $i$. Klucz minimalny ma $i>0$, bo $i=0$ dawałoby
+$t=f(z)\ge1$ i dostępny klucz $(t-1,4)$. Wobec tego istnieje atak do
+$T_{i-1}(t)$, a liczba $5t+i$ jest certyfikatem na $U\supseteq Y$.
+
+Wykażemy, że $J(U)$ obejmuje każdą różną parę. Gdy $p_B=q_B=s$ i
+$p_C>q_C$, weźmy $j=q_C+1$. Spoiler może wykonać $b^j$ z $p$ tak,
+by otrzymać $s+j$ kopii $B$, wykorzystując $j$ początkowych $C$.
+Aby uzyskać tyle samo $B$ z $q$, każda akcja $b$ musiałaby zamienić
+$C$ w $B$, bez cichej utraty choćby jednego $B$. Przy takim przebiegu
+nie powstaje żaden nowy $C$, więc $q_C<j$ to wyklucza. Każda
+odpowiedź o tym wektorze widocznym kończy zatem w parze z $Y$.
+Jeśli liczby $B,C$ są parami równe, a $|p|>|q|$, Spoiler może ponawiać
+$b$, aż wszystkie tokeny w $p$ staną się $B$. Żadna odpowiedź
+nie zwiększa rozmiaru $q$. Zamiana stron pokrywa odwrotne nierówności.
+Twierdzenie o $J(U)$ i \HH{6} kończą dowód.
+\end{proof}
+
+\textbf{Ograniczenie próby rozpoczętej od pustego zbioru.}
+Ta sama gramatyka wymaga w S co najmniej $n-1$ zmian atakowanej strony
+na pewnej gałęzi z $(nB,(n-1)B+C)$, jak wykazano w sekcji 3 tamtej notatki.
+Z $J^j(\varnothing)$ dla $j\ge1$ wystarczyłoby najwyżej $j-1$ zmian.
+Spoiler rozgrywa ścieżkę stanowiącą świadectwo po jednej stronie do końca.
+Jeżeli uda się na całą odpowiedzieć, następną parę obejmuje
+$J^{j-1}(\varnothing)$. W ostatnim bloku odpowiedź na całą ścieżkę
+jest niemożliwa. Zatem żadne ustalone $j$ nie obejmuje w ten sposób
+całej $\D$, mimo udowodnionego globalnego certyfikatu skalarnego.
+
+\textbf{Kontrola obliczeniowa.}
+Dla $|p|,|q|\le4$ jest $35$ stanów i $1190$ uporządkowanych par różnych
+stanów. Żadna reguła tej gramatyki nie zwiększa liczby tokenów, więc można
+wyliczyć wszystkie legalne odpowiedzi bez obcinania dziedziny następców.
+Wyliczenie poprzedników na tym obszarze dla $0\le t\le4$ potwierdziło
+zawieranie $Y\subseteq U$, spadek kodu $5t+i$ na każdej z $1178$ par
+w tak otrzymanym $U$ i pokrycie pozostałych par przez świadectwa $b^j$
+dla $0\le j\le8$. Dowód dla dowolnych konfiguracji podano wyżej.
+
+\newpage
 \section*{Dlaczego same oszacowania liczbowe nie zamykają dowodu}
+\phantomsection\label{wynik:nieokresowy-atak}
 \textbf{Kontrmodel poza BPP.}
 W jednej grze z ruchami definiowalnymi w PA można jednocześnie uzyskać
 liniowe ograniczenie wysokości na \emph{wszystkich} pozycjach, dokładną
@@ -1052,7 +2068,8 @@ Sprzeczność działa w każdym ustalonym wymiarze $m$.
 \end{proof}
 W tym modelu jedna reguła odczytuje parzystość całej liczności i
 przekształca ją w jej połowę. Reguła BPP działa na pojedynczym
-tokenie. Status \HH{10} dla BPP pozostaje więc otwarty.
+tokenie. Niezależny dowód dla zwykłej BPP podano na
+s.~\pageref{wynik:brak-rangi-wektorowej}.
 
 \begin{thebibliography}{2}\small
 \bibitem{HT} P.~Hofman, P.~Totzke, \emph{Approximating Weak Bisimilarity of

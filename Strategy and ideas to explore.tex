@@ -45,6 +45,16 @@ porządkowe, które ściśle maleją po rundzie gry zgodnej ze strategią
 wygrywającą Spoilera.
 
 \subsection{Kierunki badań}
+Ogólna hipoteza liniowego wzrostu jest obalona. W notatce
+\emph{Kwadratowa liczba rund i ranga dwuwymiarowa} gramatyka
+czterotypowa ma na półprostej $((n+1)A,nA)$ wysokość $n^2+O(n)$
+w obu grach. Dwie współrzędne PA dają tam globalny certyfikat.
+Notatka \emph{Ścisła hierarchia wymiarów rang presburgerowskich}
+podaje dla każdego $m\ge1$ przykład wymagający dokładnie $m+1$
+współrzędnych. Stąd skończony wymiar w ogólnej hipotezie musi
+zależeć od gramatyki.
+Poniższe podejścia do oszacowania liniowego zachowują zastosowanie
+w podklasach, między innymi dla dwóch typów.
 \begin{itemize}
 \item \textbf{Kierunki badania hipotezy liniowego wzrostu.}
 Najbardziej obiecujące są: (i) znaleźć promień w dziedzinie strategii
@@ -770,11 +780,14 @@ Po dodaniu jednego $X$ prawy koniec tego odcinka rośnie o dwa. Nie można tu
 przesunąć progu i celów o ten sam indeks jak w dowodzie dla jednego
 nieograniczonego typu.
 
-\paragraph{Otwarte oszacowanie.}
-Dla dwóch typów pozostaje udowodnić $L_n=O(n+1)$, gdy bisymilarność jest
-identycznością, $h\ge1$ i pewna widoczna reguła z $A$ tworzy $X$.
-Wtedy gra rozpoczęta na osi $A$ może ją opuścić, a późniejsza cicha zamiana
-$X$ może ponownie zwiększyć liczbę $A$.
+\paragraph{Rozstrzygnięcie dla dwóch typów.}
+Twierdzenie \emph{Dwa typy i dowolny alfabet widoczny} w notatce
+\emph{Hipotezy o randze presburgerowskiej} daje globalny certyfikat
+skalarny $r$ w obu grach, również gdy widoczna reguła z $A$ tworzy $X$.
+Na nierównoważnych parach półprostej mamy
+$L_n\le 1+r((n+1)A,nA)=O(n+1)$, bo funkcja skalarna PA rośnie co
+najwyżej liniowo. Warunek~2 twierdzenia~\ref{dt:redukcja} jest więc
+spełniony dla każdej rozważanej gramatyki dwutypowej.
 
 \subsection{Warunek presburgerowski}
 Alternatywną, mocniejszą przesłanką byłoby wykazanie, że graf kanonicznej
