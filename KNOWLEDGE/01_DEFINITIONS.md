@@ -4,7 +4,15 @@
 
 **Gra i relacja $\approx$.** W każdej rundzie Spoiler wybiera stronę pary i wykonuje atak. W wariancie **S** atak jest krokiem silnym, a w **L** słabym. Duplikator w obu wariantach odpowiada z drugiej strony słabym krokiem o tej samej etykiecie. Brak odpowiedzi daje wygraną Spoilerowi. Jeśli Spoiler nie może zaatakować albo gra trwa bez końca, wygrywa Duplikator. Zwykła **słaba bisymilarność** $\approx$ jest największą symetryczną relacją, w której na każdy silny atak istnieje słaba odpowiedź prowadząca do kolejnej pary w tej relacji. Przyjmujemy wersję bez osobnego warunku dla nieskończonych ciągów cichych.
 
+**Silna bisymulacja.** Symetryczna relacja, w której każdy silny krok, także z etykietą $\tau$, można dopasować jednym silnym krokiem o tej samej etykiecie do powiązanych celów. Stany są silnie bisymilarne, gdy łączy je taka relacja. Nie jest to gra S, w której odpowiedzi Duplikatora pozostają słabe.
+
 **Pozycyjna strategia PA Spoilera.** Z aktualnej uporządkowanej pary konfiguracji wybiera stronę, etykietę i cel legalnego ataku. Graf tego wyboru jest definiowalny w arytmetyce Presburgera. Taki opis pozwala obliczyć następny atak. Pytanie, czy dana strategia wygrywa z danej pary, dotyczy wszystkich możliwych odpowiedzi w całym dalszym przebiegu.
+
+**Pozycyjna strategia PA Duplikatora.** Po otrzymaniu aktualnej pary, strony, etykiety i celu legalnego ataku wybiera konfigurację końcową legalnej słabej odpowiedzi. Graf wyboru na rozważanej dziedzinie jest PA; dziedzina ma obejmować wszystkie osiągane przy tej strategii wyzwania mające legalną odpowiedź. Brak odpowiedzi oznacza przegraną, nie obowiązek zwrócenia fikcyjnej konfiguracji. Nie wymaga się PA-kodu całej ścieżki odpowiedzi i nie udostępnia się wewnętrznej ścieżki słabego ataku.
+
+**Gwarancja i lokalne optimum Duplikatora — definicje.** W ustalonym wariancie i z ustalonej pary gwarancja strategii to liczba rund, którą przetrwa przeciw wszystkim zachowaniom Spoilera, bez wliczania rundy niedopasowanej. Wynosi $\infty$ dokładnie dla strategii wygrywającej, także przy zakończeniu brakiem ataku. Optimum lokalne to osiągane maksimum tych gwarancji od danego startu. Nie jest to żądanie maksymalizacji po każdym późniejszym ataku ani wyboru jedną formułą odpowiedzi dla każdego wejściowego horyzontu $h$.
+
+**Aperiodyczny graf — definicja lokalna.** W wynikach o Duplikatorze oznacza skończoną kombinację boolowską liniowych równości i nierówności, bez kwantyfikatorów i kongruencji. Równoważnie jest skończoną unią zbiorów punktów naturalnych wielościanów wymiernych. Sama rezygnacja z symbolu kongruencji w pełnej PA nie wystarcza: $\exists k\ n=k+k$ nadal wyraża parzystość.
 
 **PROVED.** W obu wariantach Duplikator wygrywa dokładnie z par $p\approx q$. Dopasowania kolejnych silnych kroków realizujących jeden słaby atak składają się w słabą odpowiedź. [Źródła i dowody](../WORKSPACE/lemmas/rangi.md)
 

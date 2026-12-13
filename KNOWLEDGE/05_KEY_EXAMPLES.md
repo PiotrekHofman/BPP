@@ -53,3 +53,34 @@ W zapisie reguł \(X\xrightarrow a u\mid v\) pionowa kreska oddziela dwie prawe 
 ### 11. Dwie litery na jednej półprostej
 
 **K22 · PROVED.** Program na zmianę zwiększa pierwszy licznik i przenosi go jednostka po jednostce do drugiego, po czym robi to samo z zamienionymi rolami. Każde takie przeniesienie trwa dłużej od poprzedniego. W gramatyce z jednym korzeniem poprawna litera przy przejściu od zapotrzebowania $n$ do $n-1$ oznacza kolor instrukcji programu po $n-1$ krokach. Na obronie wybierającej $n$ w tym miejscu jest po obu stronach dokładnie po $n$ tokenów licznika i po $n$ tokenów bufora. Żadna formuła PA nie wybierze poprawnej litery dla każdego $n$. Plik reguł zawiera 113 typów i 9055 zwykłych produkcji. [Wszystkie reguły](<../EXAMPLES/Brak presburgerowskiej strategii Spoilera.bpp>) · [Dowód](../WORKSPACE/lemmas/jedna-para-bez-strategii-pa.md) · [Generator tabeli](../WORKSPACE/experiments/gramatyka_bez_strategii_pa.py)
+
+### 12. Parzystość wymuszona na wygrywającym Duplikatorze
+
+**K24 · PROVED — cały przykład.** Reguły są następujące:
+
+$$
+\begin{array}{lll}
+B\xrightarrow b0,&B\xrightarrow\tau0,&
+C\xrightarrow c0,\quad C\xrightarrow\tau0,\\
+D\xrightarrow bC,&D\xrightarrow cB,&D\xrightarrow\tau B\mid C,\\
+X\xrightarrow\tau2B\mid2C,&
+P\xrightarrow\tau2B\mid(B+C),&
+Q\xrightarrow\tau2B\mid D,\\
+Z\xrightarrow\tau Z+X\mid0.&&
+\end{array}
+$$
+
+Typ $D$ zachowuje się silnie jak $B+C$, a $P$ jak $Q$. Addytywne podstawienie $h(D)=B+C$, $h(Q)=P$, z pozostałymi typami bez zmian, sprawia, że równość $h(p)=h(q)$ jest silną bisymulacją. Zatem Duplikator wygrywa z $(Z+P,Z+Q)$.
+
+W L Spoiler najpierw przechodzi cicho z lewej do $nX+P$. Jedyna bisymilarna odpowiedź to $nX+Q$. Następnie atakuje do $(n+1)B+(n+1)C$. Dla parzystego $n$ rozwija $P$ do $B+C$, dla nieparzystego do $2B$, a kopie $X$ odpowiednio dzieli między kolory. Jedyną wygrywającą odpowiedzią jest
+
+$$
+\begin{cases}
+nB+nC+D,&n\text{ parzyste},\\
+(n+1)B+(n+1)C,&n\text{ nieparzyste}.
+\end{cases}
+$$
+
+Maksymalne długości śladów $b^*$, $c^*$ oraz wszystkich śladów widocznych wymuszają obie odpowiedzi. W drugiej rundzie trzeba zachować całą pojemność $2n+2$, więc nie wolno nic skasować. Pozostawienie $D$ dostarcza po jednej jednostce każdego koloru; rozwinięcie $Q$ do $2B$ daje obie liczności parzyste. Dla $n=0$ odpowiedzią jest $D$.
+
+Wszystkie argumenty grafu, łącznie z testowanym końcem $nB+nC+D$, są afiniczne w $n$, ale przynależność do grafu musi rozpoznawać parzystość. Wyklucza to fragment liniowy bez kwantyfikatorów i kongruencji. W S wystarczy natomiast pierwsza legalna silna reguła odpowiedzi zachowująca równość obrazów przez $h$. Jej wybór ma taki liniowy graf i wygrywa na jądrze $h$, w tym z podanego korzenia; nie twierdzimy, że obejmuje całą słabą bisymilarność. [Pełny dowód jedyności i obu stron gry](../WORKSPACE/lemmas/strategie-duplikatora-pa.md)
