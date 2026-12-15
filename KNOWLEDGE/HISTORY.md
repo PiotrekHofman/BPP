@@ -1,5 +1,11 @@
 # Historia stanu wiedzy
 
+## 15 grudnia 2026 · Samodzielny artykuł PDF o K21
+
+**Decyzja redakcyjna; bez nowego twierdzenia ani zmiany statusów.** Przygotowano polski [manuskrypt PDF](../WORKSPACE/articles/nierozstrzygalnosc-slabej-bisymilarnosci-bpp.pdf) z pełnym łańcuchem redukcji: program → próg maszyny resetującej → K16 → zamrożenie → odliczanie → para pojedynczych tokenów. Dołączono [źródło LaTeX](../WORKSPACE/articles/nierozstrzygalnosc-slabej-bisymilarnosci-bpp.tex) i skrypt odtwarzający skład. To wewnętrzny manuskrypt roboczy, nie publikacja po zewnętrznej recenzji ani dowód FORMALLY VERIFIED.
+
+Trzy niezależne kontrole źródeł nie wykazały luki wymagającej zmiany konstrukcji. Osobni Curator, Mathematical Editor i Intuition Builder sprawdzili zakres, zapis oraz objaśnienia. Końcowy Knowledge Auditor przeczytał całą kolekcję i artykuł; wskazany brak protokołu wydania uzupełniono, a uwagi redakcyjne rozwiązano. Wpis dodano po zamknięciu tych ustaleń. KNOWLEDGE otrzymuje jedynie odsyłacz do pełnego opracowania; matematyczna treść K21 i pozostałe wyniki pozostają bez zmian. [Zakres kontroli i ograniczenia](../WORKSPACE/logs/artykul-nierozstrzygalnosc.md).
+
 ## 13 grudnia 2026 · Obliczalność progów kontekstu
 
 **K25 · PROVED — rozszerzenie z K16.** Pełny próg obcięcia wspólnego kontekstu nie ma jednolitej obliczalnej majoranty z opisu gramatyki, już w oryginalnej dwuwarstwowej rodzinie H10. Pierwsze trafienie na zakodowanej osi ma indeks $H+2$ przy zatrzymaniu programu po $H$ instrukcjach; próg obcięcia musiałby ograniczać ten czas. Wniosek zależy od K16, nie od K21. Zarazem najmniejszy próg blokowy w tej samej rodzinie wynosi zawsze 1: dodatkowy wspólny token $A$ wyrównuje każdą parę, którą można wyrównać jakimkolwiek kontekstem. **OPEN:** obliczalność dopuszczalnego progu blokowego oraz jego minimum dla ogólnych BPP. Z podanej poprawnej formuły PA pełnej bisymilarności można obliczyć oba progi. [Dowody G4–G5](../WORKSPACE/lemmas/gestosc-zbioru-wygrywajacego.md#6-nieobliczalność-pełnego-progu-z-gramatyki)

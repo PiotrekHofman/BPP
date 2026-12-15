@@ -11,6 +11,7 @@
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{fancyhdr}
+\usepackage{xurl}
 \usepackage[unicode,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 \hypersetup{pdftitle={Nierozstrzygalność słabej bisymilarności BPP},pdfauthor={Projekt BPP — manuskrypt roboczy},pdfsubject={Pełna redukcja przez próg, zamrożenie i odliczanie}}
 \pagestyle{fancy}
@@ -36,11 +37,11 @@
 \newcommand{\Pprog}{\mathcal P}
 \newcommand{\Rmach}{\mathcal R}
 \newcommand{\status}[1]{\textsf{#1}}
-\newcommand{\file}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\file}[1]{{\small\nolinkurl{#1}}}
 \title{Nierozstrzygalność słabej bisymilarności BPP\\[4pt]
 \large Redukcja przez próg, zamrożenie i odliczanie}
 \author{Opracowanie na podstawie notatek projektu BPP}
-\date{13 grudnia 2026\\[4pt]\small Manuskrypt roboczy do niezależnej oceny}
+\date{15 grudnia 2026\\[4pt]\small Manuskrypt roboczy do niezależnej oceny}
 
 \begin{document}
 \maketitle
@@ -68,6 +69,7 @@ nie zastępują one recenzji matematycznej. Nie deklarujemy statusu
 dowodzenia. Przesłanki z literatury są wyraźnie wskazane. Żaden wynik
 eksperymentalny nie jest używany jako przesłanka dowodu.
 
+\newpage
 \tableofcontents
 \newpage
 
@@ -346,12 +348,12 @@ Każdy górny typ $Y$ ma reguły
 \]
 Etykiety $\beta_Y$ są widoczne, prywatne i parami różne.
 
-Każdy wiersz $(U,w,Z)$ poniższej tabeli otrzymuje własną świeżą
+Każdy wiersz $(U,w,\mathcal Z)$ poniższej tabeli otrzymuje własną świeżą
 widoczną etykietę $\ell$ i oznacza \emph{wszystkie} reguły
 \begin{equation}\label{eq:guard}
- U\step\ell w,\qquad Y\step\ell Y+w\quad(Y\in Z).
+ U\step\ell w,\qquad Y\step\ell Y+w\quad(Y\in\mathcal Z).
 \end{equation}
-Zbiór $Z$ nazywamy zbiorem strażników. Nie jest on warunkiem
+Zbiór $\mathcal Z$ nazywamy zbiorem strażników. Nie jest on warunkiem
 legalności bazy! Baza pozostaje legalna; strażnik umożliwia
 Duplikatorowi szczególną odpowiedź. Etykieta ostatniego wiersza to $h$.
 
@@ -359,7 +361,7 @@ Duplikatorowi szczególną odpowiedź. Etykieta ostatniego wiersza to $h$.
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{p{.30\textwidth}lll}
 \toprule
-Operacja & $U$ & $w$ & $Z$\\
+Operacja & $U$ & $w$ & $\mathcal Z$\\
 \midrule
 Brak operacji $i\to j$ & $Q_i$ & $Q_j$ & $\Qset\setminus\{Q_i\}$\\
 Zwiększ $X$, $i\to j$ & $Q_i$ & $Q_j+X$ & $\Qset\setminus\{Q_i\}$\\
@@ -374,7 +376,7 @@ Końcowy atak $h$ & $A$ & $K$ & wszystkie górne poza $Q_\dagger$\\
 \end{center}
 Każde wystąpienie instrukcji ma własne etykiety, nawet gdy dwa wiersze
 wyglądają identycznie. W odpowiednich wierszach górnych zawsze
-$U\notin Z$. Nie ma innych reguł. Jest to skończona zwykła BPP:
+$U\notin\mathcal Z$. Nie ma innych reguł. Jest to skończona zwykła BPP:
 każda reguła przepisuje dokładnie jeden token. Zapis $v$ w konfiguracji
 BPP oznacza teraz odpowiedni multizbiór typów licznikowych.
 
@@ -432,13 +434,13 @@ Po identyczności zawsze kopiuje ataki. Przedtem stosuje przepis:
 \begin{enumerate}
 \item Na dowolny prawy atak lewa strona najpierw kasuje dodatkowy $A$
 i kopiuje ruch. Na lewy $A\step\tau0$ prawa stoi. Cele są identyczne.
-\item Na lewą górną bazę $U\step\ell w$ z obecnym $Y\in Z$
+\item Na lewą górną bazę $U\step\ell w$ z obecnym $Y\in\mathcal Z$
 prawa używa $Y\step\ell Y+w$, a potem $U\step\tau A$.
 Rachunek celów brzmi
 \[
  s+lA\step\ell s+w+lA\step\tau s-U+w+(l+1)A.
 \]
-To cel lewego ataku. Źródło $U$ zostało zachowane, bo $U\notin Z$.
+To cel lewego ataku. Źródło $U$ zostało zachowane, bo $U\notin\mathcal Z$.
 \item Na lewy bazowy $h$ z obecnym strażnikiem wystarcza jego reguła
 $Y\step h Y+K$; znowu otrzymujemy identyczność.
 \item Inne górne ruchy kopiujemy dokładnie, włącznie z prywatnymi,
@@ -740,10 +742,12 @@ brakującej możliwości wyjścia do $P$, ale może też zostać zużyty
 przez $c$, tworząc $T$. Spoiler, atakując z prawego zapasu, wymusza
 wtedy po jednej kopii $T$ również z lewej strony. Gdy zapas się
 wyczerpie, pozostaje dokładnie porównanie $P+nT$ z $Q+nT$.
+Zmiana strony ataku jest istotna: odliczamy z prawej, testujemy z lewej.
 
 Przedwczesne skasowanie już zbudowanego $T$ przez $d$ tworzy $B$.
 Ten token przywraca brakujący wybór do $P$ także przy pustym zapasie.
-Nie ograniczamy więc Spoilerowi legalnych ataków; zapewniamy
+Token $B$ nie odtwarza zużytego progu. Nie ograniczamy więc
+Spoilerowi legalnych ataków; zapewniamy
 Duplikatorowi obronę przed odczytem w niewłaściwym momencie.
 Po wyjściu $b$ trwały $M$ pozwala zapomnieć zewnętrzne sterowanie.
 
@@ -767,7 +771,7 @@ obszarze. Stare kroki podnoszą się przez stare tokeny, a dodatkowy
 $B$ w \eqref{eq:readB} znika pod projekcją. Każdy nowy krok ma
 jeden z trzech podanych obrazów, wszystkie trzy można zaś podnieść
 przez $M$. Token $M$ jest trwały. Obszar bez $S,J$ jest zamknięty,
-bo żadna reguła nie wytwarza tych typów.
+bo żadna reguła dostępna w tym obszarze nie wytwarza tych typów.
 Tak jak w lemacie \ref{lem:project0} przenosimy bisymulacje w obie
 strony. Lemat \ref{lem:add} usuwa następnie świeże $b,c$.
 \end{proof}
@@ -878,7 +882,7 @@ Lemat \ref{lem:project} daje prawą stronę \eqref{eq:countdown}.
 Dla $n=0$ pierwsza sekwencja jest pusta i od razu wykonujemy $b$.
 \end{proof}
 
-\section{Jeden korzeń i dowód nierozstrzygalności}\label{sec:root}
+\section[Jeden korzeń i nierozstrzygalność]{Jeden korzeń i dowód nierozstrzygalności}\label{sec:root}
 
 \begin{lemma}[egzystencjalna bramka]\label{lem:root}
 W pełnej gramatyce z \eqref{eq:outer}
@@ -1092,7 +1096,7 @@ token to $M_0$. Nie utożsamiamy ich z zewnętrznymi $P,D,b,M$.
 Źródłem niniejszego dokumentu jest plik
 \file{nierozstrzygalnosc-slabej-bisymilarnosci-bpp.tex} w katalogu
 \file{WORKSPACE/articles/}. Polecenie
-\begin{center}\file{bash WORKSPACE/articles/build-pdf.sh}\end{center}
+\begin{center}{\small\texttt{bash\ WORKSPACE/articles/build-pdf.sh}}\end{center}
 odtwarza PDF przy zainstalowanym XeLaTeX i wskazanych pakietach.
 Skrypt tworzy lokalny format, nie wymaga modyfikacji systemowej
 instalacji TeX i zachowuje diagnostykę osobno od artykułu.

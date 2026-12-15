@@ -12,5 +12,6 @@
 | [literature](literature/) | Źródła pierwotne, kopie lokalne i bibliografia |
 | [discussions](discussions/) | Decyzje o doborze materiału i wcześniejsze syntezy |
 | [logs](logs/) | Zakres niezależnego sprawdzenia wyników |
+| [articles](articles/) | Samodzielne manuskrypty, źródła LaTeX i wersje PDF do czytania |
 
 Względne dowiązania w tych katalogach prowadzą do wcześniejszych oryginałów. Każdy dokument TeX ma jedną edytowalną treść. Nowe notatki zawierają statusy twierdzeń. Dokumenty archiwalne zachowują własną notację i podlegają sprawdzeniu przed włączeniem wyników do [syntezy](../KNOWLEDGE/00_OVERVIEW.md).
